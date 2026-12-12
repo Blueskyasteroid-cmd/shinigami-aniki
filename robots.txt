@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blueskyasteroid-cmd.github.io/shinigami-aniki/sitemap.xml
