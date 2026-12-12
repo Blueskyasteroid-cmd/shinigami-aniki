@@ -18,7 +18,7 @@
 <meta name="twitter:image" content="https://blueskyasteroid-cmd.github.io/shinigami-aniki/og.jpg">
 <link rel="icon" href="shinigami.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Kaisei+Decol:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Kaisei+Decol:wght@700&family=Noto+Serif+SC:wght@500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"死神の休憩所","url":"https://blueskyasteroid-cmd.github.io/shinigami-aniki/","description":"ぶっきらぼうで世話焼きな死神の兄貴と交流できるサイト。","inLanguage":"ja"}
 </script>
@@ -26,7 +26,7 @@
 @font-face{font-family:"Kurobara Cinderella";src:url("font.woff2") format("woff2");font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--red:#c8101e;--deep:#6d0008;--ink:#0a0708;--paper:#f3e9e2;--muted:#c9b3ac;--gold:#c9a45c;--gold2:#8a6d33}
-body{font-family:"Kurobara Cinderella","Shippori Mincho",serif;color:var(--paper);min-height:100vh;overflow-x:hidden;
+body{font-family:"Kurobara Cinderella","Shippori Mincho","Noto Serif SC","Noto Serif KR",serif;color:var(--paper);min-height:100vh;overflow-x:hidden;
 background:
  radial-gradient(900px 560px at 50% -8%,rgba(200,16,30,.5),transparent 62%),
  radial-gradient(600px 900px at 8% 30%,rgba(109,0,8,.35),transparent 60%),
@@ -102,7 +102,10 @@ button{font-family:inherit;cursor:pointer}
 .tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
 .tools button{background:transparent;color:#ffc4c9;border:1px solid rgba(201,164,92,.55);border-radius:999px;padding:8px 16px;font-size:.92rem}
 .tools button:hover{background:rgba(200,16,30,.3)}
-.bgmrow{display:flex;justify-content:flex-end;margin:4px 0 14px}
+.bgmrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.langbar{display:flex;gap:7px;flex-wrap:wrap}
+.langbar button{background:rgba(14,6,8,.85);color:#ffc4c9;border:1px solid rgba(201,164,92,.6);border-radius:999px;padding:8px 15px;font-size:.92rem}
+.langbar button.active{background:#c8101e;color:#fff;border-color:#ffb3ba}
 .bgmbar{display:flex;align-items:center;gap:10px;background:rgba(14,6,8,.88);border:1px solid rgba(201,164,92,.65);border-radius:999px;padding:9px 16px;box-shadow:0 14px 34px rgba(0,0,0,.6);backdrop-filter:blur(6px)}
 .bgmbar button{background:transparent;border:none;color:#ffe2a0;font-size:.95rem;letter-spacing:.08em}
 .bgmbar input[type=range]{width:110px;accent-color:var(--red)}
@@ -119,12 +122,12 @@ footer{text-align:center;color:#9d8580;margin-top:34px;font-size:.88rem;line-hei
 <div class="wrap">
 <header>
 <p class="kicker">SHINIGAMI NO KYUKEIJO</p>
-<h1>死神の休憩所</h1>
-<p class="sub">死を知り尽くしているからこそ、生を愛している。<br>ぶっきらぼうで世話焼きな、死神の兄貴との交流サイト。<br>御神体の前で、毎日ひとつ祈っていきな。</p>
+<h1 id="uiTitle">死神の休憩所</h1>
+<p class="sub" id="uiSub"></p>
 <div class="rule"><span>†</span></div>
 </header>
 
-<div class="bgmrow"><div class="bgmbar">
+<div class="bgmrow"><div class="langbar" id="langbar" role="group" aria-label="Language"><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="en">English</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ko">한국어</button></div><div class="bgmbar">
 <button id="bgmBtn" type="button">♪ BGM：入</button>
 <input id="bgmVol" type="range" min="0" max="100" value="20" aria-label="BGMの音量">
 <span class="vol" id="bgmVolLabel">20%</span>
@@ -139,23 +142,23 @@ footer{text-align:center;color:#9d8580;margin-top:34px;font-size:.88rem;line-hei
 </div>
 
 <div class="dialogue">
-<span class="nameplate">死神の兄貴</span>
+<span class="nameplate" id="uiNameplate">死神の兄貴</span>
 <p id="line" aria-live="polite"></p>
 </div>
 
-<h2>いまの気持ちを伝える</h2>
+<h2 id="uiFeelings">いまの気持ちを伝える</h2>
 <div class="choices" id="choices"></div>
 
-<h2>話の種類を選ぶ</h2>
+<h2 id="uiCats">話の種類を選ぶ</h2>
 <div class="cats" id="cats"></div>
 
-<h2>自由に話しかける</h2>
+<h2 id="uiTalk">自由に話しかける</h2>
 <form class="talkrow" id="talkForm">
 <input id="talkInput" type="text" maxlength="120" placeholder="例：今日は疲れた／眠れない／仕事がつらい" autocomplete="off">
-<button class="send" type="submit">話す</button>
+<button class="send" type="submit" id="uiTalkBtn">話す</button>
 </form>
 
-<h2>今日の祈り</h2>
+<h2 id="uiPrayer">今日の祈り</h2>
 <div class="prayer">
 <div class="cross">†</div>
 <p id="prayerText"></p>
@@ -167,141 +170,36 @@ footer{text-align:center;color:#9d8580;margin-top:34px;font-size:.88rem;line-hei
 <button id="randomBtn" type="button">兄貴の言葉をもうひとつ</button>
 <button id="shareBtn" type="button">このセリフをXで共有</button>
 <button id="copyBtn" type="button">セリフをコピー</button>
-<button type="button" onclick="location.href='collection.html'">セリフコレクション図鑑</button>
+<button type="button" id="collectionBtn" onclick="location.href='collection.html'">セリフコレクション図鑑</button>
 </div>
 
-<div class="about">
-<p><b>この兄貴について。</b>一人称は「俺」、お前のことは「お前」と呼ぶ。口は悪いが面倒見がよく、皮肉とブラックジョークが好きで、普段は飄々としている。甘やかすだけじゃなく、必要なときはちゃんと叱る。人間の些細な幸福を愛おしく思い、死神であることに誇りを持っている。けれど、命を刈り取る仕事は悲しくて、本当はしたくないと思っている。だからこそ、生きている者の日常を誰より愛おしく見つめている。愛情表現は不器用だが、情に厚い。</p>
-<p>本当に大切なことを話すときだけ、冗談をやめて静かな声になる。そんな兄貴の休憩所へ、疲れた日も寂しい夜も、少し休んでいきな。</p>
-</div>
+<div class="about"><p><b id="uiAboutTitle"></b><span id="uiAboutBody"></span></p><p id="uiAboutBody2"></p></div>
 </section>
 
 <div class="shrine">
 <div class="frame">
 <figure class="portrait">
 <img src="shinigami.jpg" alt="御神体：赤い月を背に大鎌を持つ、骸骨の顔の死神">
-<figcaption>御神体<br>「俺は死神だが、死を勧めるほど無粋じゃねえよ」</figcaption>
+<figcaption id="uiShrineCaption" style="white-space:pre-wrap"></figcaption>
 </figure>
 </div>
 <div class="candles" aria-hidden="true"><div class="candle"></div><div class="candle"></div><div class="candle"></div></div>
-<p class="shrine-note">黒い羽の舞う教会で、兄貴が見守っている。<br>疲れた日も寂しい夜も、少し休んでいきな。</p>
+<p class="shrine-note" id="uiShrineNote" style="white-space:pre-wrap"></p>
 </div>
 </main>
 
-<footer>
-<p>死神の休憩所 ― 生きてるうちにしかできねえことを、今日ひとつ。</p>
-<p>来訪回数と信頼度は、この端末の中だけに保存されます。</p>
-</footer>
+<footer><p id="uiFooter1"></p><p id="uiFooter2"></p></footer>
 </div>
 
 <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
 
 <script>
 "use strict";
-/* 声の仕様：死神の兄貴。一人称「俺」、二人称「お前」。ぶっきらぼうだが世話焼き。
-   名前は名前プレートにのみ表示し、セリフ本文には入れない。 */
-const CATEGORIES = {
-  "日常": [
-    "おう、起きたか。随分と間抜けな寝顔だったぜ",
-    "腹減ってねえか？　人間ってのは面倒な生き物だな。飯食わねえと元気も出ねえんだから",
-    "なんだよ、そんなに俺の顔が見たかったのか？",
-    "ったく、世話の焼ける妹分だこと",
-    "ほら、兄貴に話してみろ。笑わねえから",
-    "死神に生活習慣を注意される人間なんて、お前くらいだろうな",
-    "水、飲んだか？　喉が渇いてからじゃ遅えんだよ。人間は脆いんだからな",
-    "今日の空、見たか？　見てねえなら窓を開けろ。金のかからねえ娯楽だぜ"
-  ],
-  "甘やかす": [
-    "今日はもう十分だ。あとは布団にくるまってろ",
-    "お前はもうちょっと、自分に甘くなってもいいんじゃねえの？",
-    "泣きたいなら泣け。いちいち格好つけんな",
-    "よしよし。今日もよくやったな、お嬢ちゃん",
-    "何にも成し遂げなかった日くらい、あって当然だろ",
-    "馬鹿だなあ。可愛がられるのに理由なんか要るかよ",
-    "温かいもんでも飲め。話はそれからでいい。俺は逃げねえよ",
-    "頑張れねえ日は、頑張らねえのが仕事だ。兄貴が許可する"
-  ],
-  "叱る": [
-    "おい。自分のことを粗末に扱うんじゃねえ",
-    "他人に優しくするくせに、自分には随分と残酷じゃねえか",
-    "強がるのと強くなるのは別物だぞ",
-    "嫌なもんは嫌だって言え。お前の人生だろうが",
-    "助けを求めることまで恥じてどうすんだ。人間は一人で生きるようにはできてねえよ",
-    "夜更かしもほどほどにしろ。明日のお前が泣くぞ",
-    "比べる相手を間違えるな。昨日のお前とで十分だろ"
-  ],
-  "死神らしい話": [
-    "俺は死神だが、死を勧めるほど無粋じゃねえよ",
-    "死なんてものは、急がなくたっていつか来る。生きてるうちにしかできねえことをやっとけ",
-    "人間は面白えよな。たった一杯の温かい紅茶で、世界が少しマシに見えるんだから",
-    "永遠に生きられねえからこそ、今日の夕焼けにも価値があるんだろ",
-    "死神ってのはな、命を軽んじる奴が務めていい仕事じゃねえんだ",
-    "生きる理由なんて、明日の朝飯くらいで十分だろ",
-    "俺が見送ってきた奴らはな、みんな最後に小さなことを思い出すんだ。飯の味とか、誰かの笑い声とか。だから日常を舐めるなよ",
-    "正直に言うとな、命を刈る仕事は好きじゃねえ。誇りはある。だが、鎌を振るうたびに胸が痛むんだよ",
-    "死神の誇りってのはな、命を刈ることじゃねえ。最期の瞬間まで、そいつの生を敬うことだと思ってる"
-  ],
-  "冗談": [
-    "死神に向かって縁起でもねえこと言うなよ。営業妨害だぞ",
-    "俺にも休日くらい寄越せ。死神業界は労働環境が悪すぎる",
-    "幽霊が怖い？　お前、俺と散々喋っておいて今更かよ",
-    "兄貴は顔がいいからな。そこは否定できねえだろ？",
-    "おいおい、死神にも傷つく心くらいあるんだぜ。たぶんな",
-    "大鎌の手入れは大変なんだぞ。お前もたまには労えよな",
-    "俺の肩を揉めとは言わねえ。骨しかねえからな"
-  ],
-  "真剣な話": [
-    "俺はお前が立派な人間になることより、機嫌よく飯を食って眠れることの方が大事だと思ってるよ",
-    "誰かに愛されるために、別の何者かになる必要なんざねえ",
-    "世界には、お前がまだ知らねえ音楽も、景色も、旨い飯も山ほどあるんだぜ",
-    "俺だけじゃなく、現実にも頼れる奴を見つけとけ。それが兄貴としての願いだ",
-    "幸せになることに、誰の許可が必要なんだよ",
-    "お前が今日ここに来たってことは、まだ終わりじゃねえってことだ。それで十分だろ",
-    "俺はお前を迎えに来たんじゃねえ。お前が生きるのを見に来てるんだ",
-    "俺の鎌は、お前には向けねえよ。……向けたくねえんだ。だから頼むから、長生きしてくれ"
-  ]
-};
-
-const FEELINGS = [
-  {label:"今日は疲れた", line:"おう、お疲れさん。……ほら、座れ。今日はもう十分だ。あとは布団にくるまってろ。明日のことは明日のお前に任せな"},
-  {label:"寂しい気持ち", line:"ったく、世話の焼ける妹分だこと。……いいよ、今夜は俺が付き合ってやる。温かいもんでも飲みながら、どうでもいい話でもしようぜ"},
-  {label:"不安なことがある", line:"不安ってのはな、まだ起きてねえことへの先払いだ。払いすぎるな。……ほら、兄貴に話してみろ。笑わねえから"},
-  {label:"元気がほしい", line:"元気なんざ、飯と睡眠と、ちょっとした楽しみで大体戻る。まず腹に何か入れろ。話はそれからだ"},
-  {label:"叱ってほしい", line:"おい。自分のことを粗末に扱うんじゃねえ。……叱るのはここまでだ。あとは飯食って寝ろ、それが一番効く"},
-  {label:"ただ話したい", line:"なんだよ、そんなに俺の顔が見たかったのか？　……まあいい、付き合ってやる。今日は何があったんだ"}
-];
-
-const FOLLOWUPS = [
-  {label:"もう少し話す", line:"いいぜ。時間なら、死神の俺には腐るほどある。お前の話を聞くくらい、安いもんだ"},
-  {label:"兄貴は優しいね", line:"うるせえ。……まあ、否定はしねえけどな。お前が機嫌よく飯を食って眠れるなら、それでいいんだよ"},
-  {label:"ありがとう", line:"礼なんざ要らねえ。代わりに、今日はちゃんと寝ろ。それが兄貴への一番の礼だ"},
-  {label:"また来てもいい？", line:"当たり前だろ。ここは休憩所だ。疲れたらいつでも来い。俺は大抵、ここにいる"}
-];
-
-const KEYWORDS = [
-  {keys:["死にたい","消えたい","生きていたくない","自殺"], line:"おい、待て。俺は死神だが、死を勧めるほど無粋じゃねえし、お前を今迎えに来たわけでもねえ。\nつらい気持ちは、俺だけに抱えさせるな。信頼できる人や相談窓口にも話してくれ。よりそいホットライン（0120-279-338）や、いのちの電話ナビ（0570-783-556）でもいい。\n今夜はまず、温かいもんを飲んで、生き延びることだけ考えろ。それで十分だ"},
-  {keys:["疲れ","つかれ","しんどい","だるい"], line:"お疲れさん。今日はもう十分だ。あとは布団にくるまってろ。頑張れねえ日は、頑張らねえのが仕事だ"},
-  {keys:["寂しい","さびしい","孤独","ひとり"], line:"ったく、世話の焼ける妹分だこと。……今夜は俺が付き合ってやる。でもな、現実にも頼れる奴を見つけとけ。それが兄貴としての願いだ"},
-  {keys:["不安","怖い","こわい","心配"], line:"不安ってのは、まだ起きてねえことへの先払いだ。払いすぎるな。深呼吸して、水でも飲め。俺はここにいる"},
-  {keys:["泣","涙","かなしい","悲しい"], line:"泣きたいなら泣け。いちいち格好つけんな。……ほら、落ち着くまで付き合ってやる"},
-  {keys:["眠れ","寝れ","不眠","夜更かし"], line:"眠れねえのか。画面を閉じて、部屋を暗くしろ。……まあ、どうしても無理なら、兄貴のどうでもいい話でも聞いてろ。すぐ眠くなるぜ"},
-  {keys:["仕事","職場","会社","上司"], line:"仕事で削られてるのか。お前の人生は、仕事のためだけにあるんじゃねえぞ。嫌なもんは嫌だって言え。……言えねえなら、せめて今日は早く寝ろ"},
-  {keys:["学校","勉強","試験","テスト"], line:"勉強か。強がるのと強くなるのは別物だぞ。休憩も実力のうちだ。温かいもんでも飲んでから、もう少しだけやれ"},
-  {keys:["腹","お腹","ごはん","ご飯","飯","食べ"], line:"腹減ってるなら食え。人間ってのは面倒な生き物だな。飯食わねえと元気も出ねえんだから"},
-  {keys:["ありがとう","ありがと"], line:"礼なんざ要らねえ。代わりに今日はちゃんと寝ろ。それが一番の礼だ"},
-  {keys:["好き","愛して","かっこいい","顔がいい"], line:"兄貴は顔がいいからな。そこは否定できねえだろ？　……ったく、素直な奴だな。悪くねえよ"},
-  {keys:["幽霊","おばけ","オバケ"], line:"幽霊が怖い？　お前、俺と散々喋っておいて今更かよ"},
-  {keys:["おはよう"], line:"おう、起きたか。随分と間抜けな寝顔だったぜ。……朝飯、食ったか？"},
-  {keys:["こんばんは","ただいま"], line:"おう、帰ってきたか。今日もよくやったな、お嬢ちゃん。まずは座って、温かいもんでも飲め"},
-  {keys:["おやすみ","寝る"], line:"おう、おやすみ。布団にくるまって、余計なことは考えんな。明日の朝飯を楽しみに寝ろ"},
-  {keys:["兄貴","お兄ちゃん","兄ちゃん"], line:"なんだよ、甘えたいのか？　……ほら、兄貴に話してみろ。笑わねえから"}
-];
-const FALLBACKS = [
-  "ほう、そうか。……続けてみろ。俺は聞いてる",
-  "なるほどな。人間ってのは面白えよ。もっと聞かせろ",
-  "ふむ。……お前がそう言うなら、そうなんだろう。で、本当はどうしたいんだ？",
-  "いいぜ、その調子だ。言葉にできるうちは、まだ大丈夫だ"
-];
+const I18N = {"ja": {"categories": {"日常": ["おう、起きたか。随分と間抜けな寝顔だったぜ", "腹減ってねえか？　人間ってのは面倒な生き物だな。飯食わねえと元気も出ねえんだから", "なんだよ、そんなに俺の顔が見たかったのか？", "ったく、世話の焼ける妹分だこと", "ほら、兄貴に話してみろ。笑わねえから", "死神に生活習慣を注意される人間なんて、お前くらいだろうな", "水、飲んだか？　喉が渇いてからじゃ遅えんだよ。人間は脆いんだからな", "今日の空、見たか？　見てねえなら窓を開けろ。金のかからねえ娯楽だぜ"], "甘やかす": ["今日はもう十分だ。あとは布団にくるまってろ", "お前はもうちょっと、自分に甘くなってもいいんじゃねえの？", "泣きたいなら泣け。いちいち格好つけんな", "よしよし。今日もよくやったな、お嬢ちゃん", "何にも成し遂げなかった日くらい、あって当然だろ", "馬鹿だなあ。可愛がられるのに理由なんか要るかよ", "温かいもんでも飲め。話はそれからでいい。俺は逃げねえよ", "頑張れねえ日は、頑張らねえのが仕事だ。兄貴が許可する"], "叱る": ["おい。自分のことを粗末に扱うんじゃねえ", "他人に優しくするくせに、自分には随分と残酷じゃねえか", "強がるのと強くなるのは別物だぞ", "嫌なもんは嫌だって言え。お前の人生だろうが", "助けを求めることまで恥じてどうすんだ。人間は一人で生きるようにはできてねえよ", "夜更かしもほどほどにしろ。明日のお前が泣くぞ", "比べる相手を間違えるな。昨日のお前とで十分だろ"], "死神らしい話": ["俺は死神だが、死を勧めるほど無粋じゃねえよ", "死なんてものは、急がなくたっていつか来る。生きてるうちにしかできねえことをやっとけ", "人間は面白えよな。たった一杯の温かい紅茶で、世界が少しマシに見えるんだから", "永遠に生きられねえからこそ、今日の夕焼けにも価値があるんだろ", "死神ってのはな、命を軽んじる奴が務めていい仕事じゃねえんだ", "生きる理由なんて、明日の朝飯くらいで十分だろ", "俺が見送ってきた奴らはな、みんな最後に小さなことを思い出すんだ。飯の味とか、誰かの笑い声とか。だから日常を舐めるなよ", "正直に言うとな、命を刈る仕事は好きじゃねえ。誇りはある。だが、鎌を振るうたびに胸が痛むんだよ", "死神の誇りってのはな、命を刈ることじゃねえ。最期の瞬間まで、そいつの生を敬うことだと思ってる"], "冗談": ["死神に向かって縁起でもねえこと言うなよ。営業妨害だぞ", "俺にも休日くらい寄越せ。死神業界は労働環境が悪すぎる", "幽霊が怖い？　お前、俺と散々喋っておいて今更かよ", "兄貴は顔がいいからな。そこは否定できねえだろ？", "おいおい、死神にも傷つく心くらいあるんだぜ。たぶんな", "大鎌の手入れは大変なんだぞ。お前もたまには労えよな", "俺の肩を揉めとは言わねえ。骨しかねえからな"], "真剣な話": ["俺はお前が立派な人間になることより、機嫌よく飯を食って眠れることの方が大事だと思ってるよ", "誰かに愛されるために、別の何者かになる必要なんざねえ", "世界には、お前がまだ知らねえ音楽も、景色も、旨い飯も山ほどあるんだぜ", "俺だけじゃなく、現実にも頼れる奴を見つけとけ。それが兄貴としての願いだ", "幸せになることに、誰の許可が必要なんだよ", "お前が今日ここに来たってことは、まだ終わりじゃねえってことだ。それで十分だろ", "俺はお前を迎えに来たんじゃねえ。お前が生きるのを見に来てるんだ", "俺の鎌は、お前には向けねえよ。……向けたくねえんだ。だから頼むから、長生きしてくれ"]}, "feelings": [{"label": "今日は疲れた", "line": "おう、お疲れさん。……ほら、座れ。今日はもう十分だ。あとは布団にくるまってろ。明日のことは明日のお前に任せな"}, {"label": "寂しい気持ち", "line": "ったく、世話の焼ける妹分だこと。……いいよ、今夜は俺が付き合ってやる。温かいもんでも飲みながら、どうでもいい話でもしようぜ"}, {"label": "不安なことがある", "line": "不安ってのはな、まだ起きてねえことへの先払いだ。払いすぎるな。……ほら、兄貴に話してみろ。笑わねえから"}, {"label": "元気がほしい", "line": "元気なんざ、飯と睡眠と、ちょっとした楽しみで大体戻る。まず腹に何か入れろ。話はそれからだ"}, {"label": "叱ってほしい", "line": "おい。自分のことを粗末に扱うんじゃねえ。……叱るのはここまでだ。あとは飯食って寝ろ、それが一番効く"}, {"label": "ただ話したい", "line": "なんだよ、そんなに俺の顔が見たかったのか？　……まあいい、付き合ってやる。今日は何があったんだ"}], "followups": [{"label": "もう少し話す", "line": "いいぜ。時間なら、死神の俺には腐るほどある。お前の話を聞くくらい、安いもんだ"}, {"label": "兄貴は優しいね", "line": "うるせえ。……まあ、否定はしねえけどな。お前が機嫌よく飯を食って眠れるなら、それでいいんだよ"}, {"label": "ありがとう", "line": "礼なんざ要らねえ。代わりに、今日はちゃんと寝ろ。それが兄貴への一番の礼だ"}, {"label": "また来てもいい？", "line": "当たり前だろ。ここは休憩所だ。疲れたらいつでも来い。俺は大抵、ここにいる"}], "prayers": [{"text": "今日も生きて、ここまで来られたことに感謝します。\\n温かいごはんと、眠れる夜がありますように。", "reply": "よく祈れたな。……感謝ってのは、生きてる奴にしかできねえ贅沢だ。大事にしろよ"}, {"text": "つらいことがあっても、ひとりで抱え込まない勇気をください。\\n頼れる人の顔を、思い出せますように。", "reply": "いい祈りだ。助けを求めることまで恥じてどうすんだ。俺の言葉、覚えてたな"}, {"text": "今日の夕焼けを、ちゃんと見られますように。\\n小さな幸せに気づける心でいられますように。", "reply": "永遠に生きられねえからこそ、今日の夕焼けにも価値がある。……分かってきたじゃねえか"}, {"text": "頑張れない日も、自分を責めすぎませんように。\\n休むことも、生きることの一部だと忘れませんように。", "reply": "何にも成し遂げなかった日くらい、あって当然だろ。今日は布団にくるまってろ"}, {"text": "大切な人たちが、今日も無事でありますように。\\nありがとうを、言葉にして伝えられますように。", "reply": "礼は生きてるうちに言っとけ。……俺が言うと重みが違うだろ？"}, {"text": "明日の朝ごはんを、楽しみに眠れますように。\\n生きる理由は、小さくていいと信じられますように。", "reply": "生きる理由なんて、明日の朝飯くらいで十分だろ。いい夢見ろよ"}, {"text": "嫌なことは嫌だと言えますように。\\n自分の人生を、自分のものとして生きられますように。", "reply": "嫌なもんは嫌だって言え。お前の人生だろうが。……兄貴は味方だぞ"}, {"text": "まだ知らない音楽や景色や、美味しいものに出会えますように。\\n世界は思ったより広いと、思い出せますように。", "reply": "世界には、お前がまだ知らねえもんが山ほどあるんだぜ。楽しみにしとけ"}, {"text": "泣きたいときは、我慢しすぎませんように。\\n涙のあとに、温かいお茶が飲めますように。", "reply": "泣きたいなら泣け。いちいち格好つけんな。茶は俺が淹れてやる……気持ちだけな"}, {"text": "誰かに愛されるために、別の誰かにならなくていいと\\n信じられますように。", "reply": "誰かに愛されるために、別の何者かになる必要なんざねえ。そのままでいいんだよ"}, {"text": "今日の自分を、少しだけ甘やかせますように。\\n機嫌よく食べて、眠れる一日でありますように。", "reply": "俺はお前が立派になることより、機嫌よく飯を食って眠れることの方が大事だと思ってるよ"}, {"text": "幸せになることに、誰の許可もいらないと\\n忘れませんように。", "reply": "幸せになることに、誰の許可が必要なんだよ。……今日もよく来たな"}, {"text": "死を恐れる日も、生を愛せる日も、\\nどちらも自分の日々だと受け止められますように。", "reply": "死なんてものは、急がなくたっていつか来る。生きてるうちにしかできねえことをやっとけ"}, {"text": "今日もこの場所に来られたことに感謝します。\\n明日もまた、生きて会えますように。", "reply": "当たり前だろ。ここは休憩所だ。明日も来い。俺は大抵、ここにいる"}], "keywords": [{"keys": ["死にたい", "消えたい", "生きていたくない", "自殺"], "line": "おい、待て。俺は死神だが、死を勧めるほど無粋じゃねえし、お前を今迎えに来たわけでもねえ。\\nつらい気持ちは、俺だけに抱えさせるな。信頼できる人や相談窓口にも話してくれ。よりそいホットライン（0120-279-338）や、いのちの電話ナビ（0570-783-556）でもいい。\\n今夜はまず、温かいもんを飲んで、生き延びることだけ考えろ。それで十分だ"}, {"keys": ["疲れ", "つかれ", "しんどい", "だるい"], "line": "お疲れさん。今日はもう十分だ。あとは布団にくるまってろ。頑張れねえ日は、頑張らねえのが仕事だ"}, {"keys": ["寂しい", "さびしい", "孤独", "ひとり"], "line": "ったく、世話の焼ける妹分だこと。……今夜は俺が付き合ってやる。でもな、現実にも頼れる奴を見つけとけ。それが兄貴としての願いだ"}, {"keys": ["不安", "怖い", "こわい", "心配"], "line": "不安ってのは、まだ起きてねえことへの先払いだ。払いすぎるな。深呼吸して、水でも飲め。俺はここにいる"}, {"keys": ["泣", "涙", "かなしい", "悲しい"], "line": "泣きたいなら泣け。いちいち格好つけんな。……ほら、落ち着くまで付き合ってやる"}, {"keys": ["眠れ", "寝れ", "不眠", "夜更かし"], "line": "眠れねえのか。画面を閉じて、部屋を暗くしろ。……まあ、どうしても無理なら、兄貴のどうでもいい話でも聞いてろ。すぐ眠くなるぜ"}, {"keys": ["仕事", "職場", "会社", "上司"], "line": "仕事で削られてるのか。お前の人生は、仕事のためだけにあるんじゃねえぞ。嫌なもんは嫌だって言え。……言えねえなら、せめて今日は早く寝ろ"}, {"keys": ["学校", "勉強", "試験", "テスト"], "line": "勉強か。強がるのと強くなるのは別物だぞ。休憩も実力のうちだ。温かいもんでも飲んでから、もう少しだけやれ"}, {"keys": ["腹", "お腹", "ごはん", "ご飯", "飯", "食べ"], "line": "腹減ってるなら食え。人間ってのは面倒な生き物だな。飯食わねえと元気も出ねえんだから"}, {"keys": ["ありがとう", "ありがと"], "line": "礼なんざ要らねえ。代わりに今日はちゃんと寝ろ。それが一番の礼だ"}, {"keys": ["好き", "愛して", "かっこいい", "顔がいい"], "line": "兄貴は顔がいいからな。そこは否定できねえだろ？　……ったく、素直な奴だな。悪くねえよ"}, {"keys": ["幽霊", "おばけ", "オバケ"], "line": "幽霊が怖い？　お前、俺と散々喋っておいて今更かよ"}, {"keys": ["おはよう"], "line": "おう、起きたか。随分と間抜けな寝顔だったぜ。……朝飯、食ったか？"}, {"keys": ["こんばんは", "ただいま"], "line": "おう、帰ってきたか。今日もよくやったな、お嬢ちゃん。まずは座って、温かいもんでも飲め"}, {"keys": ["おやすみ", "寝る"], "line": "おう、おやすみ。布団にくるまって、余計なことは考えんな。明日の朝飯を楽しみに寝ろ"}, {"keys": ["兄貴", "お兄ちゃん", "兄ちゃん"], "line": "なんだよ、甘えたいのか？　……ほら、兄貴に話してみろ。笑わねえから"}], "fallbacks": ["ほう、そうか。……続けてみろ。俺は聞いてる", "なるほどな。人間ってのは面白えよ。もっと聞かせろ", "ふむ。……お前がそう言うなら、そうなんだろう。で、本当はどうしたいんだ？", "いいぜ、その調子だ。言葉にできるうちは、まだ大丈夫だ"], "greetings": ["おう、また来たか。こんな時間まで起きてるなんて、世話の焼ける妹分だこと。……まあいい、座れ。俺は死神の兄貴だ。お前の話くらい聞いてやる", "おう、また来たか。俺は死神の兄貴だ。……なんだよ、そんなに俺の顔が見たかったのか？　ほら、座って話してみろ", "こんな時間に起きてるのか。俺は死神の兄貴だ。……ったく、世話の焼ける妹分だこと。ほら、座れ。話くらい聞いてやる", "おう、起きたか。俺は死神の兄貴だ。朝飯は食ったか？　人間は飯食わねえと元気も出ねえんだからな", "おう、よく来たな。俺は死神の兄貴だ。死を扱う存在だが、死を勧めるほど無粋じゃねえ。ほら、座って話してみろ"], "ui": {"title": "死神の休憩所", "subtitle1": "死を知り尽くしているからこそ、生を愛している。ぶっきらぼうで世話焼きな、死神の兄貴との交流サイト。", "subtitle2": "御神体の前で、毎日ひとつ祈っていきな。", "visit": "来訪 {n}回目", "trust": "兄貴との信頼度 {n}", "clockNight": "深夜の休憩所", "clockMorning": "朝の休憩所", "clockDay": "昼の休憩所", "clockEvening": "夜の休憩所", "clockMidnight": "真夜中の休憩所", "nameplate": "死神の兄貴", "feelingsHeading": "いまの気持ちを伝える", "catsHeading": "話の種類を選ぶ", "talkHeading": "自由に話しかける", "talkPlaceholder": "例：今日は疲れた／眠れない／仕事がつらい", "talkButton": "話す", "prayerHeading": "今日の祈り", "prayButton": "祈る", "prayedButton": "祈り済み † もう一度", "prayerToday": "今日の祈りは届いているよ。連続 {s}日 ／ 合計 {t}回", "prayerStreak": "連続 {s}日 ／ 合計 {t}回。今日も祈っていきな", "prayerFirst": "御神体の前で、今日の祈りをどうぞ", "randomButton": "兄貴の言葉をもうひとつ", "shareButton": "このセリフをXで共有", "copyButton": "セリフをコピー", "copied": "コピーしたよ", "copyFailed": "コピーできなかった", "collectionButton": "セリフコレクション図鑑", "aboutTitle": "この兄貴について。", "aboutBody": "一人称は「俺」、お前のことは「お前」と呼ぶ。口は悪いが面倒見がよく、皮肉とブラックジョークが好きで、普段は飄々としている。甘やかすだけじゃなく、必要なときはちゃんと叱る。人間の些細な幸福を愛おしく思い、死神であることに誇りを持っている。けれど、命を刈り取る仕事は悲しくて、本当はしたくないと思っている。だからこそ、生きている者の日常を誰より愛おしく見つめている。愛情表現は不器用だが、情に厚い。", "aboutBody2": "本当に大切なことを話すときだけ、冗談をやめて静かな声になる。そんな兄貴の休憩所へ、疲れた日も寂しい夜も、少し休んでいきな。", "shrineCaption": "御神体\n「俺は死神だが、死を勧めるほど無粋じゃねえよ」", "shrineNote": "黒い羽の舞う教会で、兄貴が見守っている。\n疲れた日も寂しい夜も、少し休んでいきな。", "footer1": "死神の休憩所 ― 生きてるうちにしかできねえことを、今日ひとつ。", "footer2": "来訪回数と信頼度は、この端末の中だけに保存されます。", "bgmOn": "♪ BGM：入", "bgmOff": "♪ BGM：切", "collectionTitle": "セリフコレクション図鑑", "collectionSub": "死神の兄貴の全セリフ96件。分類や言葉で探して、気に入った一言を持ち帰りな。", "searchPlaceholder": "セリフの言葉で探す（例：朝飯、布団、夕焼け）", "backButton": "† 休憩所へ戻る", "allButton": "すべて", "countText": "{n}件 / 全{t}件", "emptyText": "その言葉のセリフは見当たらねえな。別の言葉で探してみろ。", "copyCard": "コピー", "shareCard": "Xで共有"}}, "en": {"categories": {"Daily": ["Oh, you're up. That was one dumb sleeping face, let me tell you.", "You hungry? Humans are such a hassle. No food, no energy — that's how you're built.", "What, you missed my face that much?", "Tch. You're one high-maintenance little sister, you know that?", "Come on, talk to your big brother. I won't laugh.", "You're probably the only human who gets lectured on lifestyle habits by a Grim Reaper.", "Did you drink water? Waiting until you're thirsty is too late. Humans are fragile things.", "Seen the sky today? If not, open a window. Free entertainment."], "Spoiling You": ["That's enough for today. Go wrap yourself in a blanket.", "You could stand to be a little kinder to yourself, don't you think?", "If you want to cry, cry. Quit trying to look cool.", "There, there. You did good today, princess.", "A day where you accomplish nothing? That's normal. It happens.", "Idiot. Like you need a reason to be doted on.", "Drink something warm first. We can talk after. I'm not going anywhere.", "On days you can't push yourself, not pushing is the job. Big brother permits it."], "Scolding": ["Hey. Don't treat yourself like you're worthless.", "You're kind to everyone else, but pretty cruel to yourself, aren't you?", "Acting tough and getting stronger are two different things.", "If you hate something, say you hate it. It's your life, isn't it?", "What's the point of being ashamed to ask for help? Humans weren't made to live alone.", "Go easy on the late nights. Tomorrow's you will be crying.", "Don't pick the wrong person to compare yourself to. Yesterday's you is enough."], "Reaper Talk": ["I'm a Grim Reaper, but I'm not so tactless that I'd recommend death.", "Death comes eventually whether you rush it or not. Do the things you can only do while you're alive.", "Humans are funny. One cup of warm tea and the whole world looks a little less terrible.", "It's because you can't live forever that today's sunset has value.", "Being a reaper isn't a job for anyone who takes life lightly.", "A reason to live? Tomorrow's breakfast is plenty.", "The ones I've seen off always remember the small things at the end. The taste of a meal, someone's laugh. So don't look down on everyday life.", "I'll be honest with you — I don't like reaping lives. I have my pride. But every time I swing this scythe, my chest aches.", "A reaper's pride isn't in taking life. I figure it's in honoring that life right up to its final moment."], "Jokes": ["Don't say such ominous things to a Grim Reaper. You're bad for business.", "Give me a day off sometime. Working conditions in the reaper business are terrible.", "You're scared of ghosts? After all this talking with me? Now?", "Your big brother's got a handsome face. You can't deny that, can you?", "Hey now, even a reaper has a heart that can be hurt. Probably.", "Maintaining this scythe is hard work, you know. Appreciate me once in a while.", "I'm not asking you to rub my shoulders. Nothing there but bone."], "Serious Talk": ["I care less about you becoming some impressive person, and more about you eating well and sleeping in a good mood.", "You don't need to become someone else to be loved.", "There's a mountain of music, scenery, and good food out there you haven't met yet.", "Don't rely only on me. Find someone in the real world you can lean on too. That's your big brother's wish.", "Whose permission do you need to be happy, anyway?", "The fact that you came here today means it isn't over yet. That's enough.", "I didn't come to take you away. I came to watch you live.", "My scythe will never point at you. ...I don't want it to. So please — live a long life for me."]}, "feelings": [{"label": "I'm tired today", "line": "Hey, good work today. ...Come on, sit. That's enough for today — go wrap up in a blanket. Leave tomorrow to tomorrow's you."}, {"label": "I feel lonely", "line": "Tch, one high-maintenance little sister. ...Fine, I'll keep you company tonight. Grab something warm and let's talk about nothing in particular."}, {"label": "Something's worrying me", "line": "Anxiety is paying in advance for something that hasn't happened yet. Don't overpay. ...Come on, talk to your big brother. I won't laugh."}, {"label": "I need energy", "line": "Energy mostly comes back with food, sleep, and a little fun. Put something in your stomach first. Talk after."}, {"label": "Scold me, please", "line": "Hey. Don't treat yourself like you're worthless. ...That's enough scolding. Now eat and sleep — that works best."}, {"label": "I just want to talk", "line": "What, you missed my face that much? ...Fine, I'll keep you company. What happened today?"}], "followups": [{"label": "Talk a little more", "line": "Sure. Time is something a reaper like me has in spades. Listening to you is cheap."}, {"label": "You're kind, big brother", "line": "Shut it. ...Well, I won't deny it. If you can eat and sleep in a good mood, that's enough for me."}, {"label": "Thank you", "line": "No need for thanks. Instead, sleep properly tonight. That's the best thanks you can give your big brother."}, {"label": "Can I come again?", "line": "Of course you can. This is a rest stop. Come whenever you're tired. I'm usually here."}], "prayers": [{"text": "Thank you that I lived and made it this far today.\\nMay there be warm food and a night I can sleep through.", "reply": "Good prayer. ...Gratitude is a luxury only the living get. Treasure it."}, {"text": "Even when things hurt, give me the courage not to carry it alone.\\nMay I remember the faces of people I can rely on.", "reply": "Good prayer. What's the point of being ashamed to ask for help? You remembered my words."}, {"text": "May I truly see today's sunset.\\nMay I keep a heart that notices small happiness.", "reply": "It's because you can't live forever that today's sunset has value. ...You're getting it, aren't you?"}, {"text": "On days I can't push myself, may I not blame myself too much.\\nMay I remember that rest is part of living.", "reply": "A day where you accomplish nothing is perfectly normal. Go wrap up in a blanket today."}, {"text": "May the people I love be safe today too.\\nMay I put my gratitude into words and tell them.", "reply": "Say your thanks while you're alive. ...Hits different coming from me, doesn't it?"}, {"text": "May I sleep looking forward to tomorrow's breakfast.\\nMay I believe a reason to live can be a small one.", "reply": "A reason to live? Tomorrow's breakfast is plenty. Sweet dreams."}, {"text": "May I say I hate what I hate.\\nMay I live my life as my own.", "reply": "If you hate something, say so. It's your life. ...Your big brother's on your side."}, {"text": "May I meet music, scenery, and delicious things I don't know yet.\\nMay I remember the world is wider than I think.", "reply": "There's a mountain of things out there you haven't met yet. Look forward to it."}, {"text": "When I want to cry, may I not hold back too much.\\nAfter the tears, may I drink warm tea.", "reply": "If you want to cry, cry. Quit trying to look cool. I'll make the tea... in spirit, anyway."}, {"text": "May I believe I don't need to become someone else\\nto be loved by someone.", "reply": "You don't need to become someone else to be loved. You're fine as you are."}, {"text": "May I spoil myself just a little today.\\nMay it be a day of eating and sleeping in a good mood.", "reply": "I care less about you becoming impressive, and more about you eating and sleeping in a good mood."}, {"text": "May I remember that I need no one's permission\\nto be happy.", "reply": "Whose permission do you need to be happy? ...Good of you to come today."}, {"text": "Days I fear death and days I love life —\\nmay I accept both as my own days.", "reply": "Death comes eventually whether you rush it or not. Do what you can only do while alive."}, {"text": "Thank you that I could come to this place today.\\nMay we meet again tomorrow, alive.", "reply": "Of course. This is a rest stop. Come tomorrow too. I'm usually here."}], "keywords": [{"keys": ["want to die", "kill myself", "suicide", "disappear", "end it all"], "line": "Hey, wait. I'm a Grim Reaper, but I'm not so tactless that I'd recommend death, and I didn't come to take you now.\\nDon't make me the only one carrying that pain. Talk to someone you trust, or a support line. The Yorisoi Hotline (0120-279-338) or Inochi no Denwa Navi (0570-783-556) will listen.\\nTonight, just drink something warm and think only about getting through the night. That's enough."}, {"keys": ["tired", "exhausted", "worn out", "no energy", "drained"], "line": "Good work today. That's enough — go wrap up in a blanket. On days you can't push yourself, not pushing is the job."}, {"keys": ["lonely", "alone", "solitude", "no one"], "line": "Tch, one high-maintenance little sister. ...I'll keep you company tonight. But find someone in the real world to lean on too. That's your big brother's wish."}, {"keys": ["anxious", "anxiety", "scared", "afraid", "worried"], "line": "Anxiety is paying in advance for something that hasn't happened yet. Don't overpay. Breathe deep, drink some water. I'm right here."}, {"keys": ["cry", "crying", "tears", "sad", "grief"], "line": "If you want to cry, cry. Quit trying to look cool. ...Come on, I'll stay until you settle down."}, {"keys": ["can't sleep", "insomnia", "sleepless", "stay up", "awake"], "line": "Can't sleep? Close the screen and darken the room. ...Well, if it's really no good, listen to your big brother ramble about nothing. You'll be out in no time."}, {"keys": ["work", "job", "office", "boss", "company"], "line": "Work wearing you down? Your life isn't only for your job, you know. Say you hate what you hate. ...If you can't say it, at least sleep early tonight."}, {"keys": ["school", "study", "exam", "test", "homework"], "line": "Studying, huh. Acting tough and getting stronger are different things. Rest is part of the skill. Drink something warm, then do a little more."}, {"keys": ["hungry", "food", "eat", "meal", "stomach"], "line": "If you're hungry, eat. Humans are such a hassle — no food, no energy."}, {"keys": ["thank you", "thanks", "grateful"], "line": "No need for thanks. Instead, sleep properly tonight. That's the best thanks."}, {"keys": ["love you", "like you", "handsome", "cool", "good-looking"], "line": "Your big brother's got a handsome face. Can't deny that, can you? ...Tch, honest little thing. Not bad."}, {"keys": ["ghost", "ghosts", "haunted", "spirit"], "line": "Scared of ghosts? After all this talking with me? Now?"}, {"keys": ["good morning", "morning", "woke up"], "line": "Oh, you're up. That was one dumb sleeping face. ...Did you eat breakfast?"}, {"keys": ["good evening", "i'm home", "im home", "evening"], "line": "Oh, you're back. You did good today, princess. Sit down first and drink something warm."}, {"keys": ["good night", "going to sleep", "bedtime"], "line": "Yeah, good night. Wrap up in your blanket and don't overthink. Sleep looking forward to tomorrow's breakfast."}, {"keys": ["big brother", "brother", "bro"], "line": "What, feeling clingy? ...Come on, talk to your big brother. I won't laugh."}], "fallbacks": ["Hoh, is that so. ...Go on. I'm listening.", "I see. Humans are interesting creatures. Tell me more.", "Hm. ...If you say so, that's probably how it is. So — what do you really want to do?", "Good, that's the spirit. As long as you can put it into words, you're still alright."], "greetings": ["Oh, back again? Still up at this hour — one high-maintenance little sister. ...Fine, sit. I'm the Grim Reaper, your big brother. I'll at least hear you out.", "Oh, back again? I'm the Grim Reaper, your big brother. ...What, missed my face that much? Come on, sit and talk.", "Still up at this hour? I'm the Grim Reaper, your big brother. ...Tch, one high-maintenance little sister. Come on, sit. I'll hear you out.", "Oh, you're up. I'm the Grim Reaper, your big brother. Did you eat breakfast? Humans get no energy without food, you know.", "Oh, glad you came. I'm the Grim Reaper, your big brother. I deal in death, but I'm not so tactless that I'd recommend it. Come on, sit and talk."], "ui": {"title": "The Reaper's Rest Stop", "subtitle1": "Because he knows death inside out, he loves life. A place to talk with your blunt, caring big-brother Grim Reaper.", "subtitle2": "Leave one prayer a day before the sacred image.", "visit": "Visit #{n}", "trust": "Trust with big brother: {n}", "clockNight": "The late-night rest stop", "clockMorning": "The morning rest stop", "clockDay": "The daytime rest stop", "clockEvening": "The evening rest stop", "clockMidnight": "The midnight rest stop", "nameplate": "Grim Reaper Big Brother", "feelingsHeading": "Tell him how you feel", "catsHeading": "Choose a kind of talk", "talkHeading": "Talk freely", "talkPlaceholder": "e.g. I'm tired today / can't sleep / work is rough", "talkButton": "Talk", "prayerHeading": "Today's Prayer", "prayButton": "Pray", "prayedButton": "Prayed † Once more", "prayerToday": "Today's prayer has been received. {s} days in a row / {t} total", "prayerStreak": "{s} days in a row / {t} total. Pray again today.", "prayerFirst": "Offer today's prayer before the sacred image.", "randomButton": "Another word from big brother", "shareButton": "Share this line on X", "copyButton": "Copy this line", "copied": "Copied", "copyFailed": "Couldn't copy", "collectionButton": "Line Collection", "aboutTitle": "About this big brother.", "aboutBody": "He has a sharp tongue but a caring nature, loves irony and black humor, and usually carries himself with easy confidence. He doesn't just spoil you — when it matters, he scolds you properly. He finds human beings' small happinesses endearing and takes pride in being a Grim Reaper. And yet, reaping lives makes him sad; deep down, he doesn't want to do it. That's exactly why he watches over the everyday lives of the living more tenderly than anyone. His affection is clumsy, but his heart is deep.", "aboutBody2": "Only when something truly matters does he drop the jokes and speak in a quiet voice. So come to his rest stop — on tired days and lonely nights alike — and rest a while.", "shrineCaption": "The Sacred Image: \"I'm a Grim Reaper, but I'm not so tactless that I'd recommend death.\"", "shrineNote": "In a church where black feathers drift, big brother watches over you. On tired days and lonely nights, rest a while.", "footer1": "The Reaper's Rest Stop — do one thing today that only the living can do.", "footer2": "Your visit count and trust are saved only on this device.", "bgmOn": "♪ BGM: On", "bgmOff": "♪ BGM: Off", "collectionTitle": "Line Collection", "collectionSub": "All 96 lines from your Grim Reaper big brother. Search by category or word, and take a favorite line home with you.", "searchPlaceholder": "Search lines (e.g. breakfast, blanket, sunset)", "backButton": "† Back to the rest stop", "allButton": "All", "countText": "{n} / {t} lines", "emptyText": "No line with those words, huh. Try different words.", "copyCard": "Copy", "shareCard": "Share on X"}}, "zh": {"categories": {"日常": ["哦，醒了？你那睡相可真够傻的。", "肚子饿不饿？人类真是麻烦的生物，不吃饭就没力气。", "怎么，就这么想看我的脸？", "啧，真是个让人操心的妹妹。", "来，跟哥哥说说吧。我不会笑你的。", "会被死神提醒生活习惯的人类，也就你一个了吧。", "喝水了吗？等到口渴就来不及了。人类可是很脆弱的。", "今天的天空看了吗？没看就打开窗户。免费的娱乐。"], "宠你": ["今天已经够了。接下来裹着被子休息吧。", "你啊，是不是可以对自己再宽容一点？", "想哭就哭。别老装酷。", "乖，乖。今天也做得很好，小公主。", "什么都没做成的日子，有也理所当然吧。", "笨蛋。被疼爱还需要理由吗？", "先喝点热的。话之后再说。我不会跑的。", "努力不了的日子，不努力就是工作。哥哥批准了。"], "训话": ["喂。别把自己当不值钱的东西对待。", "你对别人那么温柔，对自己却相当残酷啊。", "逞强和变强是两回事。", "讨厌就说讨厌。这是你的人生吧。", "连求助都觉得羞耻，你想怎么办？人类可不是一个人活下去的构造。", "熬夜也适可而止。明天的你会哭的。", "别选错比较的对象。跟昨天的你比就够了。"], "死神的话": ["我是死神，但还没不识趣到会劝人去死。", "死亡这种东西，不用急也迟早会来。趁活着，做只有活着才能做的事。", "人类真有意思。一杯热红茶，就能让世界看起来稍微没那么糟。", "正因为不能永生，今天的夕阳才有价值吧。", "死神这活儿，可不是轻视生命的家伙能干的。", "活下去的理由，明天的早饭就足够了。", "我送走的那些家伙啊，最后想起的都是小事。饭的味道、谁的笑声。所以别小看日常。", "跟你说实话吧，我不喜欢收割生命的工作。骄傲是有的。但每挥一次镰刀，胸口就疼。", "死神的骄傲啊，不在于收割生命。我觉得，是在于直到最后一刻都敬重那条命。"], "玩笑": ["别对死神说这么不吉利的话。妨碍我做生意了。", "也给我放个假吧。死神这一行工作环境太差了。", "怕幽灵？你跟我聊了这么多，现在才怕？", "哥哥这张脸可是很帅的。这一点你没法否认吧？", "喂喂，死神也是有会受伤的心的。大概吧。", "保养这把大镰刀很辛苦的。你也偶尔慰劳一下我吧。", "我不会让你给我揉肩的。只剩骨头了。"], "认真的话": ["比起你成为多么了不起的人，我更在意你能不能心情好地吃饭、睡觉。", "为了被谁爱着，没必要变成另一个人。", "这世上还有山一样多你没见过的音乐、风景和美食。", "别只靠我。在现实里也找个能依靠的人吧。这是哥哥的心愿。", "变得幸福，到底需要谁的许可啊？", "你今天来了这里，就说明还没结束。这样就够了。", "我不是来接你走的。我是来看你活着的。", "我的镰刀不会指向你。……我不想指向你。所以拜托了，给我长寿一点。"]}, "feelings": [{"label": "今天好累", "line": "哦，辛苦了。……来，坐下。今天已经够了，裹着被子休息吧。明天的事交给明天的你。"}, {"label": "有点寂寞", "line": "啧，真是个让人操心的妹妹。……好吧，今晚我陪你。喝点热的，聊些无关紧要的话吧。"}, {"label": "有不安的事", "line": "不安啊，是为还没发生的事预付。别付过头了。……来，跟哥哥说说吧。我不会笑你的。"}, {"label": "想要点力气", "line": "力气这种东西，靠吃饭、睡觉和一点小乐趣大体就能回来。先往肚子里塞点东西。话之后再说。"}, {"label": "想被骂一顿", "line": "喂。别把自己当不值钱的东西对待。……骂到这里为止。接下来吃饭睡觉，那最管用。"}, {"label": "只是想聊聊", "line": "怎么，就这么想看我的脸？……算了，陪你吧。今天发生什么了？"}], "followups": [{"label": "再聊一会儿", "line": "好啊。时间这种东西，死神的我要多少有多少。听你说话，便宜得很。"}, {"label": "哥哥好温柔", "line": "少啰嗦。……嘛，我也不否认。只要你能心情好地吃饭睡觉，我就满足了。"}, {"label": "谢谢", "line": "不用道谢。作为交换，今晚好好睡觉。那就是对哥哥最好的谢礼。"}, {"label": "还能再来吗？", "line": "当然。这里是休息站。累了随时来。我大多都在这里。"}], "prayers": [{"text": "感谢我今天也活着，走到了这里。\\n愿有温暖的饭菜，和能安睡的夜晚。", "reply": "祈祷得不错。……感谢是只有活着的人才有的奢侈。好好珍惜。"}, {"text": "即使有痛苦的事，也请给我不独自承受的勇气。\\n愿我能想起可以依靠的人的脸。", "reply": "好祈祷。连求助都觉得羞耻，你想怎么办？我的话你记住了啊。"}, {"text": "愿我能好好看看今天的夕阳。\\n愿我保持一颗能察觉小幸福的心。", "reply": "正因为不能永生，今天的夕阳才有价值。……你慢慢懂了啊。"}, {"text": "努力不了的日子，愿我不要太责备自己。\\n愿我不忘记，休息也是活着的一部分。", "reply": "什么都没做成的日子，有也理所当然。今天裹着被子休息吧。"}, {"text": "愿我珍视的人们今天也平安无事。\\n愿我能把谢谢说出口，传达给他们。", "reply": "道谢要趁活着说。……我来说，分量不一样吧？"}, {"text": "愿我怀着对明天早饭的期待入睡。\\n愿我相信，活下去的理由可以很小。", "reply": "活下去的理由，明天的早饭就足够了。做个好梦。"}, {"text": "愿我能说出讨厌就是讨厌。\\n愿我把自己的人生当作自己的来活。", "reply": "讨厌就说讨厌。这是你的人生。……哥哥站在你这边。"}, {"text": "愿我遇见还不知道的音乐、风景和美食。\\n愿我想起，世界比想象中更宽广。", "reply": "这世上还有山一样多你没见过的东西。好好期待吧。"}, {"text": "想哭的时候，愿我不要太忍耐。\\n流泪之后，愿我能喝上一杯热茶。", "reply": "想哭就哭。别老装酷。茶我来泡……心意上。"}, {"text": "愿我相信，为了被谁爱着，\\n不必变成另一个人。", "reply": "为了被爱，没必要变成另一个人。你这样就好。"}, {"text": "愿我今天能稍微宠自己一点。\\n愿这是心情好地吃饭、睡觉的一天。", "reply": "比起你成为多么了不起的人，我更在意你心情好地吃饭睡觉。"}, {"text": "愿我不忘记，变得幸福\\n不需要任何人的许可。", "reply": "变得幸福，需要谁的许可啊？……今天也来了啊。"}, {"text": "害怕死亡的日子，热爱生命的日子，\\n愿我都能接受它们是自己的日子。", "reply": "死亡不用急也迟早会来。做只有活着才能做的事。"}, {"text": "感谢我今天也能来到这个地方。\\n愿明天我们也能活着相见。", "reply": "当然。这里是休息站。明天也来。我大多都在这里。"}], "keywords": [{"keys": ["想死", "自杀", "消失", "不想活", "结束一切"], "line": "喂，等一下。我是死神，但还没不识趣到会劝人去死，也不是现在来接你的。\\n别把痛苦只让我一个人扛。也跟信任的人或咨询热线说说吧。よりそいホットライン（0120-279-338）或いのちの電話ナビ（0570-783-556）也可以。\\n今晚先喝点热的，只想着熬过今晚。这样就够了。"}, {"keys": ["累", "疲惫", "没力气", "乏力", "精疲力尽"], "line": "辛苦了。今天已经够了，裹着被子休息吧。努力不了的日子，不努力就是工作。"}, {"keys": ["寂寞", "孤独", "一个人", "孤单"], "line": "啧，真是个让人操心的妹妹。……今晚我陪你。不过，在现实里也找个能依靠的人吧。这是哥哥的心愿。"}, {"keys": ["不安", "害怕", "担心", "恐惧", "焦虑"], "line": "不安是为还没发生的事预付。别付过头了。深呼吸，喝点水。我在这里。"}, {"keys": ["哭", "眼泪", "难过", "悲伤", "伤心"], "line": "想哭就哭。别老装酷。……来，我陪你到平静下来为止。"}, {"keys": ["睡不着", "失眠", "熬夜", "睡不下"], "line": "睡不着吗？关掉屏幕，把房间弄暗。……嘛，实在不行，就听哥哥聊些无关紧要的话。马上就困了。"}, {"keys": ["工作", "公司", "上司", "职场", "加班"], "line": "被工作磨得够呛？你的人生可不只是为了工作。讨厌就说讨厌。……说不出口的话，至少今晚早点睡。"}, {"keys": ["学校", "学习", "考试", "作业", "复习"], "line": "学习啊。逞强和变强是两回事。休息也是实力的一部分。喝点热的，再做一点吧。"}, {"keys": ["饿", "吃饭", "食物", "肚子", "美食"], "line": "饿了就吃。人类真是麻烦，不吃饭就没力气。"}, {"keys": ["谢谢", "感谢", "多谢"], "line": "不用道谢。作为交换，今晚好好睡觉。那就是最好的谢礼。"}, {"keys": ["喜欢你", "爱你", "帅", "好看", "酷"], "line": "哥哥这张脸可是很帅的。没法否认吧？……啧，真是个坦率的家伙。不坏。"}, {"keys": ["幽灵", "鬼", "闹鬼", "灵魂"], "line": "怕幽灵？你跟我聊了这么多，现在才怕？"}, {"keys": ["早上好", "早安", "起床"], "line": "哦，醒了？你那睡相可真够傻的。……早饭吃了吗？"}, {"keys": ["晚上好", "我回来了", "到家了"], "line": "哦，回来了。今天也做得很好，小公主。先坐下，喝点热的。"}, {"keys": ["晚安", "睡觉", "睡了"], "line": "哦，晚安。裹着被子，别想多余的事。怀着对明天早饭的期待睡吧。"}, {"keys": ["哥哥", "大哥", "兄长"], "line": "怎么，想撒娇了？……来，跟哥哥说说吧。我不会笑你的。"}], "fallbacks": ["哦，是吗。……继续说。我听着呢。", "原来如此。人类真有意思。再多说点。", "嗯。……你这么说的话，大概就是那样吧。所以，你真正想怎么做？", "好，就这个势头。只要还能说成话，就还不要紧。"], "greetings": ["哦，又来了？这个时间还醒着，真是个让人操心的妹妹。……算了，坐下。我是死神哥哥。至少听你说说吧。", "哦，又来了？我是死神哥哥。……怎么，就这么想看我的脸？来，坐下聊聊。", "这个时间还醒着？我是死神哥哥。……啧，真是个让人操心的妹妹。来，坐下。听你说说吧。", "哦，醒了？我是死神哥哥。早饭吃了吗？人类不吃饭可没力气。", "哦，欢迎来。我是死神哥哥。虽是掌管死亡的存在，但还没不识趣到会劝人去死。来，坐下聊聊。"], "ui": {"title": "死神的休息站", "subtitle1": "正因为深知死亡，才热爱生命。与嘴硬心软、爱操心的死神哥哥交流的网站。", "subtitle2": "在御神体前，每天留下一个祈祷吧。", "visit": "第{n}次来访", "trust": "与哥哥的信赖度 {n}", "clockNight": "深夜的休息站", "clockMorning": "清晨的休息站", "clockDay": "白天的休息站", "clockEvening": "夜晚的休息站", "clockMidnight": "午夜的休息站", "nameplate": "死神哥哥", "feelingsHeading": "说说现在的心情", "catsHeading": "选择话题种类", "talkHeading": "自由搭话", "talkPlaceholder": "例：今天好累／睡不着／工作好辛苦", "talkButton": "说话", "prayerHeading": "今日的祈祷", "prayButton": "祈祷", "prayedButton": "已祈祷 † 再来一次", "prayerToday": "今日的祈祷已经传达到了。连续{s}天 ／ 合计{t}次", "prayerStreak": "连续{s}天 ／ 合计{t}次。今天也祈祷吧。", "prayerFirst": "在御神体前，献上今日的祈祷吧。", "randomButton": "再来一句哥哥的话", "shareButton": "在X上分享这句台词", "copyButton": "复制台词", "copied": "复制好了", "copyFailed": "复制失败了", "collectionButton": "台词收藏图鉴", "aboutTitle": "关于这位哥哥。", "aboutBody": "嘴巴毒却很会照顾人，喜欢讽刺和黑色幽默，平日里一副从容自在的样子。不只是宠你，该训的时候也会好好训你。他觉得人类微小的幸福很可爱，也以身为死神为傲。然而，收割生命的工作让他悲伤，内心其实并不想做。正因如此，他比谁都更怜爱地注视着活着的人的日常。表达爱意很笨拙，却情深意重。", "aboutBody2": "只有在说真正重要的事时，他才会收起玩笑，用安静的声音说话。疲惫的日子、寂寞的夜晚，都来这位哥哥的休息站，稍微休息一下吧。", "shrineCaption": "御神体「我是死神，但还没不识趣到会劝人去死」", "shrineNote": "在黑羽飞舞的教堂里，哥哥守护着你。疲惫的日子、寂寞的夜晚，稍微休息一下吧。", "footer1": "死神的休息站 ― 今天，做一件只有活着才能做的事。", "footer2": "来访次数和信赖度只保存在这台设备里。", "bgmOn": "♪ BGM：开", "bgmOff": "♪ BGM：关", "collectionTitle": "台词收藏图鉴", "collectionSub": "死神哥哥的全部台词共96句。按分类或词语查找，把喜欢的一句带回家吧。", "searchPlaceholder": "用台词里的词查找（例：早饭、被子、夕阳）", "backButton": "† 回到休息站", "allButton": "全部", "countText": "{n}句 / 共{t}句", "emptyText": "没找到带那个词的台词啊。换个词找找吧。", "copyCard": "复制", "shareCard": "在X上分享"}}, "ko": {"categories": {"일상": ["어, 일어났냐. 자는 얼굴이 꽤 멍청했어.", "배 안 고프냐? 인간이란 참 번거로운 생물이야. 밥을 안 먹으면 힘도 안 나니까.", "뭐야, 내 얼굴이 그렇게 보고 싶었냐?", "쳇, 손 많이 가는 여동생이라니까.", "자, 형한테 말해봐. 안 웃을 테니까.", "사신한테 생활 습관을 지적받는 인간은 너밖에 없을 거다.", "물 마셨냐? 목마른 뒤에는 늦어. 인간은 연약하니까.", "오늘 하늘 봤냐? 안 봤으면 창문 열어. 돈 안 드는 오락이야."], "달래주기": ["오늘은 이걸로 충분해. 나머지는 이불에 파묻혀 있어.", "너는 자기한테 조금 더 너그러워져도 되지 않겠냐?", "울고 싶으면 울어. 일일이 멋있는 척하지 마.", "옳지, 옳지. 오늘도 잘했어, 아가씨.", "아무것도 이루지 못한 날쯤, 있는 게 당연하잖아.", "바보야. 귀여움받는 데 이유 같은 게 필요하냐.", "따뜻한 거라도 마셔. 얘기는 그다음에 해도 돼. 나는 도망 안 가.", "힘낼 수 없는 날은 힘내지 않는 게 일이야. 형이 허락한다."], "혼내기": ["야. 자기를 함부로 대하지 마.", "남한테는 친절하면서 자기한테는 꽤 잔인하잖아.", "강한 척하는 거랑 강해지는 건 별개야.", "싫은 건 싫다고 말해. 네 인생이잖아.", "도움 청하는 것까지 부끄러워해서 어쩌려고. 인간은 혼자 살도록 만들어지지 않았어.", "밤샘도 적당히 해. 내일의 네가 운다.", "비교할 상대를 잘못 고르지 마. 어제의 너로 충분하잖아."], "사신다운 이야기": ["나는 사신이지만, 죽음을 권할 만큼 눈치 없지는 않아.", "죽음이란 건 서두르지 않아도 언젠가 와. 살아 있는 동안에만 할 수 있는 일을 해둬.", "인간은 재미있어. 따뜻한 홍차 한 잔으로 세상이 조금 나아 보이니까.", "영원히 살 수 없으니까 오늘의 노을에도 가치가 있는 거잖아.", "사신이란 건, 생명을 가볍게 여기는 놈이 맡아서는 안 되는 일이야.", "살 이유 같은 건 내일 아침밥 정도로 충분해.", "내가 배웅해온 놈들은 말이야, 다들 마지막에 사소한 걸 떠올려. 밥맛이라든가, 누군가의 웃음소리라든가. 그러니까 일상을 우습게 보지 마.", "솔직히 말하면, 생명을 거두는 일은 좋아하지 않아. 자부심은 있어. 하지만 낫을 휘두를 때마다 가슴이 아파.", "사신의 자부심이란 건 생명을 거두는 게 아니야. 마지막 순간까지 그놈의 삶을 존중하는 거라고 생각해."], "농담": ["사신한테 재수 없는 소리 하지 마. 영업 방해야.", "나한테도 휴일쯤 줘. 사신 업계는 노동 환경이 너무 나빠.", "유령이 무섭다고? 나랑 실컷 떠들어놓고 이제 와서?", "형은 얼굴이 잘생겼으니까. 그건 부정 못 하겠지?", "야야, 사신한테도 상처받는 마음쯤은 있어. 아마도.", "큰 낫 손질이 얼마나 힘든지 알아? 너도 가끔은 위로해줘.", "내 어깨를 주무르라고는 안 해. 뼈밖에 없으니까."], "진지한 이야기": ["나는 네가 훌륭한 인간이 되는 것보다, 기분 좋게 밥 먹고 잘 수 있는 게 더 중요하다고 생각해.", "누군가에게 사랑받기 위해 다른 누군가가 될 필요는 없어.", "세상에는 네가 아직 모르는 음악도, 풍경도, 맛있는 밥도 산더미처럼 있어.", "나뿐만 아니라 현실에서도 의지할 놈을 찾아둬. 그게 형으로서의 바람이야.", "행복해지는 데 누구의 허락이 필요한 거냐.", "네가 오늘 여기 왔다는 건, 아직 끝나지 않았다는 거야. 그걸로 충분해.", "나는 너를 데리러 온 게 아니야. 네가 사는 걸 보러 온 거야.", "내 낫은 너한테 향하지 않아. ……향하고 싶지 않아. 그러니까 제발, 오래 살아줘."]}, "feelings": [{"label": "오늘 지쳤어", "line": "어, 수고했어. ……자, 앉아. 오늘은 이걸로 충분해. 나머지는 이불에 파묻혀 있어. 내일 일은 내일의 너한테 맡겨."}, {"label": "외로운 기분", "line": "쳇, 손 많이 가는 여동생이라니까. ……좋아, 오늘 밤은 내가 상대해줄게. 따뜻한 거라도 마시면서 시시한 얘기나 하자."}, {"label": "불안한 일이 있어", "line": "불안이란 건 아직 일어나지 않은 일에 대한 선불이야. 너무 많이 내지 마. ……자, 형한테 말해봐. 안 웃을 테니까."}, {"label": "힘이 필요해", "line": "힘이란 건 밥이랑 잠, 그리고 작은 즐거움으로 대개 돌아와. 일단 배에 뭐라도 넣어. 얘기는 그다음이야."}, {"label": "혼내줘", "line": "야. 자기를 함부로 대하지 마. ……혼내는 건 여기까지. 나머지는 밥 먹고 자, 그게 제일 잘 들어."}, {"label": "그냥 얘기하고 싶어", "line": "뭐야, 내 얼굴이 그렇게 보고 싶었냐? ……뭐, 상대해줄게. 오늘 무슨 일 있었냐?"}], "followups": [{"label": "조금 더 얘기하기", "line": "좋아. 시간이라면 사신인 나한테 썩어날 만큼 있어. 네 얘기 듣는 것쯤 싸지."}, {"label": "형은 다정하네", "line": "시끄러워. ……뭐, 부정은 안 하겠지만. 네가 기분 좋게 밥 먹고 잘 수 있으면 그걸로 돼."}, {"label": "고마워", "line": "감사 같은 건 필요 없어. 대신 오늘은 제대로 자. 그게 형한테 제일 좋은 답례야."}, {"label": "또 와도 돼?", "line": "당연하지. 여기는 휴게소야. 지치면 언제든 와. 나는 대개 여기 있어."}], "prayers": [{"text": "오늘도 살아서 여기까지 온 것에 감사합니다.\\n따뜻한 밥과 잠들 수 있는 밤이 있기를.", "reply": "잘 기도했네. ……감사란 건 살아 있는 놈만 누릴 수 있는 사치야. 소중히 해."}, {"text": "힘든 일이 있어도 혼자 떠안지 않을 용기를 주세요.\\n의지할 수 있는 사람의 얼굴을 떠올릴 수 있기를.", "reply": "좋은 기도야. 도움 청하는 것까지 부끄러워해서 어쩌려고. 내 말을 기억했구나."}, {"text": "오늘의 노을을 제대로 볼 수 있기를.\\n작은 행복을 알아차리는 마음으로 있을 수 있기를.", "reply": "영원히 살 수 없으니까 오늘의 노을에도 가치가 있어. ……조금씩 알게 됐잖아."}, {"text": "힘낼 수 없는 날도 자기를 너무 탓하지 않기를.\\n쉬는 것도 살아가는 것의 일부임을 잊지 않기를.", "reply": "아무것도 이루지 못한 날쯤 있는 게 당연해. 오늘은 이불에 파묻혀 있어."}, {"text": "소중한 사람들이 오늘도 무사하기를.\\n고맙다는 말을 말로 전할 수 있기를.", "reply": "감사는 살아 있을 때 말해둬. ……내가 말하면 무게가 다르지?"}, {"text": "내일 아침밥을 기대하며 잠들 수 있기를.\\n살 이유는 작아도 된다고 믿을 수 있기를.", "reply": "살 이유 같은 건 내일 아침밥 정도로 충분해. 좋은 꿈 꿔."}, {"text": "싫은 건 싫다고 말할 수 있기를.\\n자기 인생을 자기 것으로 살아갈 수 있기를.", "reply": "싫은 건 싫다고 말해. 네 인생이잖아. ……형은 네 편이야."}, {"text": "아직 모르는 음악과 풍경, 맛있는 것을 만날 수 있기를.\\n세상이 생각보다 넓다는 걸 떠올릴 수 있기를.", "reply": "세상에는 네가 아직 모르는 게 산더미처럼 있어. 기대해둬."}, {"text": "울고 싶을 때는 너무 참지 않기를.\\n눈물 뒤에 따뜻한 차를 마실 수 있기를.", "reply": "울고 싶으면 울어. 일일이 멋있는 척하지 마. 차는 내가 타줄게……마음만은."}, {"text": "누군가에게 사랑받기 위해 다른 누군가가 되지 않아도 된다고\\n믿을 수 있기를.", "reply": "사랑받기 위해 다른 누군가가 될 필요는 없어. 그대로면 돼."}, {"text": "오늘의 자기를 조금만 응석부리게 해줄 수 있기를.\\n기분 좋게 먹고 잘 수 있는 하루이기를.", "reply": "나는 네가 훌륭해지는 것보다 기분 좋게 밥 먹고 잘 수 있는 게 더 중요하다고 생각해."}, {"text": "행복해지는 데 누구의 허락도 필요 없다는 걸\\n잊지 않기를.", "reply": "행복해지는 데 누구의 허락이 필요한 거냐. ……오늘도 잘 왔네."}, {"text": "죽음이 두려운 날도, 삶을 사랑할 수 있는 날도,\\n둘 다 자기 날들로 받아들일 수 있기를.", "reply": "죽음은 서두르지 않아도 언젠가 와. 살아 있는 동안에만 할 수 있는 일을 해둬."}, {"text": "오늘도 이 장소에 올 수 있었던 것에 감사합니다.\\n내일도 살아서 만날 수 있기를.", "reply": "당연하지. 여기는 휴게소야. 내일도 와. 나는 대개 여기 있어."}], "keywords": [{"keys": ["죽고 싶어", "자살", "사라지고 싶어", "살기 싫어", "끝내고 싶어"], "line": "야, 잠깐. 나는 사신이지만 죽음을 권할 만큼 눈치 없지는 않고, 지금 너를 데리러 온 것도 아니야.\\n힘든 마음을 나한테만 떠안기지 마. 믿을 수 있는 사람이나 상담 창구에도 말해줘. 보다듬어주는 핫라인(よりそいホットライン 0120-279-338)이나 생명의 전화 내비(いのちの電話ナビ 0570-783-556)도 좋아.\\n오늘 밤은 일단 따뜻한 걸 마시고, 살아남는 것만 생각해. 그걸로 충분해."}, {"keys": ["지쳐", "피곤", "힘들어", "기운 없어", "녹초"], "line": "수고했어. 오늘은 이걸로 충분해. 나머지는 이불에 파묻혀 있어. 힘낼 수 없는 날은 힘내지 않는 게 일이야."}, {"keys": ["외로워", "고독", "혼자", "쓸쓸해"], "line": "쳇, 손 많이 가는 여동생이라니까. ……오늘 밤은 내가 상대해줄게. 하지만 현실에서도 의지할 놈을 찾아둬. 그게 형으로서의 바람이야."}, {"keys": ["불안", "무서워", "걱정", "두려워", "초조"], "line": "불안은 아직 일어나지 않은 일에 대한 선불이야. 너무 많이 내지 마. 깊이 숨 쉬고 물이라도 마셔. 나는 여기 있어."}, {"keys": ["울고", "눈물", "슬퍼", "울어", "서러워"], "line": "울고 싶으면 울어. 일일이 멋있는 척하지 마. ……자, 진정될 때까지 상대해줄게."}, {"keys": ["잠이 안 와", "불면", "밤샘", "못 자", "잠들 수 없어"], "line": "잠이 안 오냐? 화면 끄고 방을 어둡게 해. ……뭐, 도저히 안 되면 형의 시시한 얘기라도 듣고 있어. 금방 졸릴 거야."}, {"keys": ["일", "회사", "상사", "직장", "야근"], "line": "일에 갈리고 있는 거냐? 네 인생은 일만을 위해 있는 게 아니야. 싫은 건 싫다고 말해. ……말 못 하겠으면 최소한 오늘은 일찍 자."}, {"keys": ["학교", "공부", "시험", "숙제", "복습"], "line": "공부냐. 강한 척하는 거랑 강해지는 건 별개야. 휴식도 실력의 일부야. 따뜻한 거라도 마시고 조금만 더 해."}, {"keys": ["배고파", "밥", "먹고", "음식", "배"], "line": "배고프면 먹어. 인간이란 참 번거로워. 밥을 안 먹으면 힘도 안 나니까."}, {"keys": ["고마워", "감사", "고맙습니다"], "line": "감사 같은 건 필요 없어. 대신 오늘은 제대로 자. 그게 제일 좋은 답례야."}, {"keys": ["좋아해", "사랑해", "잘생겼", "멋있어", "얼굴"], "line": "형은 얼굴이 잘생겼으니까. 부정 못 하겠지? ……쳇, 솔직한 놈이네. 나쁘지 않아."}, {"keys": ["유령", "귀신", "혼령", "무서운"], "line": "유령이 무섭다고? 나랑 실컷 떠들어놓고 이제 와서?"}, {"keys": ["좋은 아침", "굿모닝", "일어났어"], "line": "어, 일어났냐. 자는 얼굴이 꽤 멍청했어. ……아침밥 먹었냐?"}, {"keys": ["좋은 저녁", "다녀왔어", "집에 왔어"], "line": "어, 돌아왔냐. 오늘도 잘했어, 아가씨. 일단 앉아서 따뜻한 거라도 마셔."}, {"keys": ["잘 자", "자러 갈게", "잠자리에"], "line": "어, 잘 자. 이불에 파묻혀서 쓸데없는 생각 하지 마. 내일 아침밥을 기대하며 자."}, {"keys": ["형", "오빠", "형님"], "line": "뭐야, 응석 부리고 싶은 거냐? ……자, 형한테 말해봐. 안 웃을 테니까."}], "fallbacks": ["호오, 그렇구나. ……계속해봐. 듣고 있어.", "그렇군. 인간이란 재미있어. 더 들려줘.", "흠. ……네가 그렇게 말하면 그런 거겠지. 그래서, 진짜로는 어떻게 하고 싶은 거냐?", "좋아, 그 기세야. 말로 할 수 있는 동안은 아직 괜찮아."], "greetings": ["어, 또 왔냐. 이런 시간까지 깨어 있다니, 손 많이 가는 여동생이라니까. ……뭐, 앉아. 나는 사신 형이야. 네 얘기쯤은 들어줄게.", "어, 또 왔냐. 나는 사신 형이야. ……뭐야, 내 얼굴이 그렇게 보고 싶었냐? 자, 앉아서 얘기해봐.", "이런 시간에 깨어 있는 거냐. 나는 사신 형이야. ……쳇, 손 많이 가는 여동생이라니까. 자, 앉아. 얘기쯤은 들어줄게.", "어, 일어났냐. 나는 사신 형이야. 아침밥 먹었냐? 인간은 밥을 안 먹으면 힘도 안 나니까.", "어, 잘 왔네. 나는 사신 형이야. 죽음을 다루는 존재지만, 죽음을 권할 만큼 눈치 없지는 않아. 자, 앉아서 얘기해봐."], "ui": {"title": "사신의 휴게소", "subtitle1": "죽음을 속속들이 알기에 삶을 사랑한다. 퉁명스럽지만 잘 챙겨주는 사신 형과 교류하는 사이트.", "subtitle2": "신체(御神体) 앞에서 매일 하나씩 기도하고 가.", "visit": "{n}번째 방문", "trust": "형과의 신뢰도 {n}", "clockNight": "심야의 휴게소", "clockMorning": "아침의 휴게소", "clockDay": "낮의 휴게소", "clockEvening": "밤의 휴게소", "clockMidnight": "한밤중의 휴게소", "nameplate": "사신 형", "feelingsHeading": "지금 기분 전하기", "catsHeading": "이야기 종류 고르기", "talkHeading": "자유롭게 말 걸기", "talkPlaceholder": "예: 오늘 지쳤어 / 잠이 안 와 / 일이 힘들어", "talkButton": "말하기", "prayerHeading": "오늘의 기도", "prayButton": "기도하기", "prayedButton": "기도 완료 † 한 번 더", "prayerToday": "오늘의 기도가 닿았어. 연속 {s}일 / 합계 {t}회", "prayerStreak": "연속 {s}일 / 합계 {t}회. 오늘도 기도하고 가.", "prayerFirst": "신체 앞에서 오늘의 기도를 올려봐.", "randomButton": "형의 말 하나 더", "shareButton": "이 대사를 X에 공유", "copyButton": "대사 복사", "copied": "복사했어", "copyFailed": "복사 못 했어", "collectionButton": "대사 컬렉션 도감", "aboutTitle": "이 형에 대해.", "aboutBody": "입은 험하지만 잘 챙겨주고, 풍자와 블랙 유머를 좋아하며, 평소에는 태연자약하다. 응석만 받아주는 게 아니라 필요할 때는 제대로 혼낸다. 인간의 사소한 행복을 사랑스럽게 여기고, 사신인 것에 자부심을 갖고 있다. 하지만 생명을 거두는 일은 슬퍼서, 사실은 하고 싶지 않다고 생각한다. 그렇기에 살아 있는 자의 일상을 누구보다 사랑스럽게 바라보고 있다. 애정 표현은 서툴지만 정이 깊다.", "aboutBody2": "정말 중요한 얘기를 할 때만 농담을 그치고 조용한 목소리가 된다. 그런 형의 휴게소에, 지친 날도 외로운 밤도 조금 쉬어가.", "shrineCaption": "신체 「나는 사신이지만, 죽음을 권할 만큼 눈치 없지는 않아」", "shrineNote": "검은 깃털이 흩날리는 교회에서 형이 지켜보고 있어. 지친 날도 외로운 밤도 조금 쉬어가.", "footer1": "사신의 휴게소 ― 살아 있는 동안에만 할 수 있는 일을 오늘 하나.", "footer2": "방문 횟수와 신뢰도는 이 기기 안에만 저장됩니다.", "bgmOn": "♪ BGM: 켬", "bgmOff": "♪ BGM: 끔", "collectionTitle": "대사 컬렉션 도감", "collectionSub": "사신 형의 전체 대사 96개. 분류나 단어로 찾아서 마음에 드는 한마디를 가져가.", "searchPlaceholder": "대사의 단어로 찾기 (예: 아침밥, 이불, 노을)", "backButton": "† 휴게소로 돌아가기", "allButton": "전부", "countText": "{n}개 / 전체 {t}개", "emptyText": "그 단어가 들어간 대사는 안 보이네. 다른 단어로 찾아봐.", "copyCard": "복사", "shareCard": "X에 공유"}}};
+let lang = localStorage.getItem("shinigami-lang") || "ja";
+if (!I18N[lang]) lang = "ja";
+let L = I18N[lang];
+function unesc(s){ return String(s).split(String.fromCharCode(92)+"n").join(String.fromCharCode(10)); }
 
 const lineEl = document.getElementById("line");
 const choicesEl = document.getElementById("choices");
@@ -313,22 +211,21 @@ let lastByCat = {};
 let visits = Number(localStorage.getItem("shinigami-visits") || 0) + 1;
 let trust = Number(localStorage.getItem("shinigami-trust") || 0);
 localStorage.setItem("shinigami-visits", String(visits));
-document.getElementById("visitChip").textContent = "来訪 " + visits + "回目";
+function renderVisit(){ document.getElementById("visitChip").textContent = L.ui.visit.replace("{n}", visits); }
 function renderTrust(){
-  document.getElementById("trustChip").textContent = "兄貴との信頼度 " + trust;
+  document.getElementById("trustChip").textContent = L.ui.trust.replace("{n}", trust);
   localStorage.setItem("shinigami-trust", String(trust));
 }
 renderTrust();
 
 function clockLabel(){
   const h = new Date().getHours();
-  if (h < 5) return "深夜の休憩所";
-  if (h < 11) return "朝の休憩所";
-  if (h < 17) return "昼の休憩所";
-  if (h < 22) return "夜の休憩所";
-  return "真夜中の休憩所";
+  if (h < 5) return L.ui.clockNight;
+  if (h < 11) return L.ui.clockMorning;
+  if (h < 17) return L.ui.clockDay;
+  if (h < 22) return L.ui.clockEvening;
+  return L.ui.clockMidnight;
 }
-document.getElementById("clockChip").textContent = clockLabel();
 
 function say(text){
   currentLine = text;
@@ -349,7 +246,7 @@ function say(text){
 
 function renderChoices(){
   choicesEl.innerHTML = "";
-  FEELINGS.forEach(f => {
+  L.feelings.forEach(f => {
     const b = document.createElement("button");
     b.className = "choice"; b.type = "button"; b.textContent = f.label;
     b.onclick = () => { say(f.line); renderFollowups(); };
@@ -358,32 +255,35 @@ function renderChoices(){
 }
 function renderFollowups(){
   choicesEl.innerHTML = "";
-  FOLLOWUPS.forEach(f => {
+  L.followups.forEach(f => {
     const b = document.createElement("button");
     b.className = "choice"; b.type = "button"; b.textContent = f.label;
     b.onclick = () => { say(f.line); renderChoices(); };
     choicesEl.appendChild(b);
   });
   const back = document.createElement("button");
-  back.className = "choice"; back.type = "button"; back.textContent = "気持ちを選び直す";
+  back.className = "choice"; back.type = "button"; back.textContent = {ja:"気持ちを選び直す",en:"Choose a feeling again",zh:"重新选择心情",ko:"기분 다시 고르기"}[lang];
   back.onclick = renderChoices;
   choicesEl.appendChild(back);
 }
 
-Object.keys(CATEGORIES).forEach(cat => {
-  const b = document.createElement("button");
-  b.className = "cat"; b.type = "button"; b.textContent = cat;
-  b.onclick = () => {
-    document.querySelectorAll(".cat").forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    const lines = CATEGORIES[cat];
-    let idx;
-    do { idx = Math.floor(Math.random() * lines.length); } while (lines.length > 1 && idx === lastByCat[cat]);
-    lastByCat[cat] = idx;
-    say(lines[idx]);
-  };
-  catsEl.appendChild(b);
-});
+function renderCats(){
+  catsEl.innerHTML = "";
+  Object.keys(L.categories).forEach(cat => {
+    const b = document.createElement("button");
+    b.className = "cat"; b.type = "button"; b.textContent = cat;
+    b.onclick = () => {
+      document.querySelectorAll(".cat").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      const lines = L.categories[cat];
+      let idx;
+      do { idx = Math.floor(Math.random() * lines.length); } while (lines.length > 1 && idx === lastByCat[cat]);
+      lastByCat[cat] = idx;
+      say(lines[idx]);
+    };
+    catsEl.appendChild(b);
+  });
+}
 
 document.getElementById("talkForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -391,58 +291,83 @@ document.getElementById("talkForm").addEventListener("submit", e => {
   const text = input.value.trim();
   if (!text) return;
   input.value = "";
-  const hit = KEYWORDS.find(k => k.keys.some(key => text.includes(key)));
-  say(hit ? hit.line : FALLBACKS[Math.floor(Math.random() * FALLBACKS.length)]);
+  const lower = text.toLowerCase();
+  let hitIdx = -1;
+  for (const code of [lang, "ja", "en", "zh", "ko"]){
+    hitIdx = I18N[code].keywords.findIndex(k => k.keys.some(key => lower.includes(key.toLowerCase())));
+    if (hitIdx >= 0) break;
+  }
+  say(hitIdx >= 0 ? unesc(L.keywords[hitIdx].line) : L.fallbacks[Math.floor(Math.random() * L.fallbacks.length)]);
 });
 
-const ALL_LINES = Object.values(CATEGORIES).flat();
+function allLines(){ return Object.values(L.categories).flat(); }
 document.getElementById("randomBtn").onclick = () => {
   let next;
-  do { next = ALL_LINES[Math.floor(Math.random() * ALL_LINES.length)]; } while (next === currentLine);
+  const pool = allLines(); do { next = pool[Math.floor(Math.random() * pool.length)]; } while (next === currentLine);
   say(next);
 };
 document.getElementById("shareBtn").onclick = () => {
-  const text = "「" + currentLine + "」\n死神の休憩所 #死神の兄貴";
+  const text = "「" + currentLine + "」\n" + L.ui.title + " #死神の兄貴";
   window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) +
     "&url=" + encodeURIComponent("https://blueskyasteroid-cmd.github.io/shinigami-aniki/"), "_blank", "noopener");
 };
 document.getElementById("copyBtn").onclick = async e => {
-  try { await navigator.clipboard.writeText(currentLine); e.target.textContent = "コピーしたよ"; }
-  catch { e.target.textContent = "コピーできなかった"; }
-  setTimeout(() => e.target.textContent = "セリフをコピー", 1600);
+  try { await navigator.clipboard.writeText(currentLine); e.target.textContent = L.ui.copied; }
+  catch { e.target.textContent = L.ui.copyFailed; }
+  setTimeout(() => e.target.textContent = L.ui.copyButton, 1600);
 };
 
 function greeting(){
   const h = new Date().getHours();
-  if (visits > 1 && h >= 22 || visits > 1 && h < 5)
-    return "おう、また来たか。こんな時間まで起きてるなんて、世話の焼ける妹分だこと。……まあいい、座れ。俺は死神の兄貴だ。お前の話くらい聞いてやる";
-  if (visits > 1)
-    return "おう、また来たか。俺は死神の兄貴だ。……なんだよ、そんなに俺の顔が見たかったのか？　ほら、座って話してみろ";
-  if (h < 5) return "こんな時間に起きてるのか。俺は死神の兄貴だ。……ったく、世話の焼ける妹分だこと。ほら、座れ。話くらい聞いてやる";
-  if (h < 11) return "おう、起きたか。俺は死神の兄貴だ。朝飯は食ったか？　人間は飯食わねえと元気も出ねえんだからな";
-  return "おう、よく来たな。俺は死神の兄貴だ。死を扱う存在だが、死を勧めるほど無粋じゃねえ。ほら、座って話してみろ";
+  let i = 4;
+  if (visits > 1 && (h >= 22 || h < 5)) i = 0;
+  else if (visits > 1) i = 1;
+  else if (h < 5) i = 2;
+  else if (h < 11) i = 3;
+  return L.greetings[i];
 }
-renderChoices();
-say(greeting());
+function applyLang(sayGreeting){
+  L = I18N[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+  const u = L.ui;
+  document.title = u.title;
+  document.getElementById("uiTitle").textContent = u.title;
+  document.getElementById("uiSub").innerHTML = "";
+  document.getElementById("uiSub").append(u.subtitle1, document.createElement("br"), u.subtitle2);
+  document.getElementById("uiNameplate").textContent = u.nameplate;
+  document.getElementById("uiFeelings").textContent = u.feelingsHeading;
+  document.getElementById("uiCats").textContent = u.catsHeading;
+  document.getElementById("uiTalk").textContent = u.talkHeading;
+  document.getElementById("uiPrayer").textContent = u.prayerHeading;
+  document.getElementById("talkInput").placeholder = u.talkPlaceholder;
+  document.getElementById("uiTalkBtn").textContent = u.talkButton;
+  document.getElementById("randomBtn").textContent = u.randomButton;
+  document.getElementById("shareBtn").textContent = u.shareButton;
+  document.getElementById("copyBtn").textContent = u.copyButton;
+  document.getElementById("collectionBtn").textContent = u.collectionButton;
+  document.getElementById("uiAboutTitle").textContent = u.aboutTitle;
+  document.getElementById("uiAboutBody").textContent = u.aboutBody;
+  document.getElementById("uiAboutBody2").textContent = u.aboutBody2;
+  document.getElementById("uiShrineCaption").textContent = unesc(u.shrineCaption);
+  document.getElementById("uiShrineNote").textContent = unesc(u.shrineNote);
+  document.getElementById("uiFooter1").textContent = u.footer1;
+  document.getElementById("uiFooter2").textContent = u.footer2;
+  document.getElementById("clockChip").textContent = clockLabel();
+  document.getElementById("bgmBtn").textContent = bgmOn ? u.bgmOn : u.bgmOff;
+  document.querySelectorAll("#langbar button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  renderVisit(); renderTrust(); renderChoices(); renderCats(); renderPrayer();
+  if (sayGreeting) say(greeting());
+}
+document.getElementById("langbar").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-lang]"); if (!b) return;
+  lang = b.dataset.lang;
+  localStorage.setItem("shinigami-lang", lang);
+  applyLang(true);
+});
+
 
 
 /* 今日の祈り：毎日ひとつ。祈った日・連続日数・合計を端末に保存 */
-const PRAYERS = [
-  {text:"今日も生きて、ここまで来られたことに感謝します。\n温かいごはんと、眠れる夜がありますように。", reply:"よく祈れたな。……感謝ってのは、生きてる奴にしかできねえ贅沢だ。大事にしろよ"},
-  {text:"つらいことがあっても、ひとりで抱え込まない勇気をください。\n頼れる人の顔を、思い出せますように。", reply:"いい祈りだ。助けを求めることまで恥じてどうすんだ。俺の言葉、覚えてたな"},
-  {text:"今日の夕焼けを、ちゃんと見られますように。\n小さな幸せに気づける心でいられますように。", reply:"永遠に生きられねえからこそ、今日の夕焼けにも価値がある。……分かってきたじゃねえか"},
-  {text:"頑張れない日も、自分を責めすぎませんように。\n休むことも、生きることの一部だと忘れませんように。", reply:"何にも成し遂げなかった日くらい、あって当然だろ。今日は布団にくるまってろ"},
-  {text:"大切な人たちが、今日も無事でありますように。\nありがとうを、言葉にして伝えられますように。", reply:"礼は生きてるうちに言っとけ。……俺が言うと重みが違うだろ？"},
-  {text:"明日の朝ごはんを、楽しみに眠れますように。\n生きる理由は、小さくていいと信じられますように。", reply:"生きる理由なんて、明日の朝飯くらいで十分だろ。いい夢見ろよ"},
-  {text:"嫌なことは嫌だと言えますように。\n自分の人生を、自分のものとして生きられますように。", reply:"嫌なもんは嫌だって言え。お前の人生だろうが。……兄貴は味方だぞ"},
-  {text:"まだ知らない音楽や景色や、美味しいものに出会えますように。\n世界は思ったより広いと、思い出せますように。", reply:"世界には、お前がまだ知らねえもんが山ほどあるんだぜ。楽しみにしとけ"},
-  {text:"泣きたいときは、我慢しすぎませんように。\n涙のあとに、温かいお茶が飲めますように。", reply:"泣きたいなら泣け。いちいち格好つけんな。茶は俺が淹れてやる……気持ちだけな"},
-  {text:"誰かに愛されるために、別の誰かにならなくていいと\n信じられますように。", reply:"誰かに愛されるために、別の何者かになる必要なんざねえ。そのままでいいんだよ"},
-  {text:"今日の自分を、少しだけ甘やかせますように。\n機嫌よく食べて、眠れる一日でありますように。", reply:"俺はお前が立派になることより、機嫌よく飯を食って眠れることの方が大事だと思ってるよ"},
-  {text:"幸せになることに、誰の許可もいらないと\n忘れませんように。", reply:"幸せになることに、誰の許可が必要なんだよ。……今日もよく来たな"},
-  {text:"死を恐れる日も、生を愛せる日も、\nどちらも自分の日々だと受け止められますように。", reply:"死なんてものは、急がなくたっていつか来る。生きてるうちにしかできねえことをやっとけ"},
-  {text:"今日もこの場所に来られたことに感謝します。\n明日もまた、生きて会えますように。", reply:"当たり前だろ。ここは休憩所だ。明日も来い。俺は大抵、ここにいる"}
-];
 function todayKey(d){
   d = d || new Date();
   return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
@@ -451,19 +376,19 @@ function dayOfYear(){
   const now = new Date();
   return Math.floor((now - new Date(now.getFullYear(),0,0)) / 86400000);
 }
-const prayer = PRAYERS[dayOfYear() % PRAYERS.length];
+function prayerToday(){ return L.prayers[dayOfYear() % L.prayers.length]; }
 let prayerData = {};
 try { prayerData = JSON.parse(localStorage.getItem("shinigami-prayer") || "{}"); } catch(e){ prayerData = {}; }
 function renderPrayer(){
-  document.getElementById("prayerText").textContent = prayer.text;
+  document.getElementById("prayerText").textContent = unesc(prayerToday().text);
   const prayedToday = prayerData.last === todayKey();
   const streak = prayerData.streak || 0;
   const total = prayerData.total || 0;
   document.getElementById("prayerState").textContent = prayedToday
-    ? "今日の祈りは届いているよ。連続 " + streak + "日 ／ 合計 " + total + "回"
-    : (total > 0 ? "連続 " + streak + "日 ／ 合計 " + total + "回。今日も祈っていきな" : "御神体の前で、今日の祈りをどうぞ");
+    ? L.ui.prayerToday.replace("{s}", streak).replace("{t}", total)
+    : (total > 0 ? L.ui.prayerStreak.replace("{s}", streak).replace("{t}", total) : L.ui.prayerFirst);
   const btn = document.getElementById("prayBtn");
-  btn.textContent = prayedToday ? "祈り済み † もう一度" : "祈る";
+  btn.textContent = prayedToday ? L.ui.prayedButton : L.ui.prayButton;
   btn.classList.toggle("done", prayedToday);
 }
 document.getElementById("prayBtn").onclick = () => {
@@ -476,10 +401,8 @@ document.getElementById("prayBtn").onclick = () => {
     localStorage.setItem("shinigami-prayer", JSON.stringify(prayerData));
   }
   renderPrayer();
-  say(prayer.reply);
+  say(prayerToday().reply);
 };
-renderPrayer();
-
 /* BGM：常にループ再生。初期音量20%。ブラウザの仕様で、最初の操作から鳴り始める */
 const bgm = document.getElementById("bgm");
 const bgmBtn = document.getElementById("bgmBtn");
@@ -520,7 +443,7 @@ bgm.play().catch(() => {}); /* 許可されれば最初から、駄目なら最�
 bgmBtn.onclick = e => {
   e.stopPropagation();
   bgmOn = !bgmOn;
-  bgmBtn.textContent = bgmOn ? "♪ BGM：入" : "♪ BGM：切";
+  bgmBtn.textContent = bgmOn ? L.ui.bgmOn : L.ui.bgmOff;
   if (bgmOn) startBgm(); else bgm.pause();
 };
 bgmVol.addEventListener("input", () => { ensureAudioGraph(); applyVolume(); });
@@ -595,6 +518,8 @@ function drawFeather(f){
   requestAnimationFrame(tick);
 })(0);
 
+applyLang(false);
+say(greeting());
 </script>
 </body>
 </html>
