@@ -21,6 +21,11 @@
 :root{--red:#c8101e;--paper:#f3e9e2;--muted:#c9b3ac;--gold:#c9a45c}
 body{font-family:"Kurobara Cinderella","Shippori Mincho","Noto Serif SC","Noto Serif KR",serif;color:var(--paper);min-height:100vh;
 background:radial-gradient(900px 560px at 50% -8%,rgba(200,16,30,.5),transparent 62%),linear-gradient(180deg,#170609,#0a0708 70%)}
+body::before{content:"";position:fixed;inset:0;z-index:0;background:linear-gradient(rgba(10,2,4,.62),rgba(10,2,4,.78)),url("bg.jpg") center/cover no-repeat;pointer-events:none}
+.sgwindow{position:fixed;bottom:0;height:88vh;z-index:1;opacity:.85;pointer-events:none;filter:drop-shadow(0 0 34px rgba(120,190,255,.3))}
+.sgwindow.left{left:0}.sgwindow.right{right:0;transform:scaleX(-1)}
+@media(max-width:1100px){.sgwindow{opacity:.4}}
+@media(max-width:700px){.sgwindow{display:none}}
 #feathers{position:fixed;inset:0;pointer-events:none;z-index:3}
 .wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:28px 18px 70px}
 header{text-align:center}
@@ -58,6 +63,7 @@ footer a{color:#ffe2a0}
 </style>
 </head>
 <body>
+<img class="sgwindow left" src="window.png" alt="" aria-hidden="true"><img class="sgwindow right" src="window.png" alt="" aria-hidden="true">
 <canvas id="feathers" aria-hidden="true"></canvas>
 <div class="wrap">
 <header>
