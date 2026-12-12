@@ -241,7 +241,7 @@ function applyLang(){
 }
 document.getElementById("langbar").addEventListener("click", ev => {
   const b = ev.target.closest("button[data-lang]"); if (!b) return;
-  lang = b.dataset.lang; localStorage.setItem("shinigami-lang", lang); applyLang();
+  lang = b.dataset.lang; localStorage.setItem("shinigami-lang", lang); applyLang();document.getElementById("shareSiteBtn").textContent="† "+((typeof I18N!=="undefined"?I18N[lang]:DATA[lang]).ui.shareSiteButton||"Xでシェア");
 });
 document.getElementById("dlBtn").onclick = () => {
   const blob = new Blob([JSON.stringify(collect(), null, 2)], {type:"application/json"});
@@ -301,6 +301,21 @@ function draw(f){ if(!featherImg.complete||!featherImg.naturalWidth) return;
     if(f.x<-50)f.x=W+40; if(f.x>W+50)f.x=-40; draw(f);}
   requestAnimationFrame(tick);})(0);
 
+
+/* X共有（紹介文＋#死神兄貴） */
+function __shareSite(){
+  const u = (typeof I18N !== "undefined" ? I18N[lang] : DATA[lang]).ui;
+  const url = location.href.split("#")[0].split("?")[0];
+  const text = u.shareText || (lang === "en"
+    ? 'Meet Aniki the Reaper — a blunt but caring Grim Reaper big brother who loves life because he knows death. Chat, pray daily, and get a daily motto, recipe, and diary entry at "The Reaper\'s Rest Stop". #死神兄貴'
+    : '死神なのに世話焼きな兄貴と話せるサイト「死神の休憩所」。毎日祈れて、今日の標語・兄貴のレシピ・俺の日記も日替わりで届くよ。疲れた日も、寂しい夜も、少し休んでいきな。 #死神兄貴');
+  window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
+    + "&url=" + encodeURIComponent(url), "_blank", "noopener");
+}
+
+document.getElementById("shareSiteBtn").onclick = __shareSite;
+(function(){ const u=(typeof I18N!=="undefined"?I18N[lang]:DATA[lang]).ui;
+  document.getElementById("shareSiteBtn").textContent = "† " + (u.shareSiteButton || "Xでシェア"); })();
 </script>
 </body>
 </html>
