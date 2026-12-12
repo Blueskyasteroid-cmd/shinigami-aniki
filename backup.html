@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>データの保存とバックアップ｜死神の休憩所</title>
+<meta name="description" content="死神の休憩所のデータ（呼び方設定・祈りの記録・解放した日記）を保存・バックアップ・復元できるページ。">
+<link rel="canonical" href="https://blueskyasteroid-cmd.github.io/shinigami-aniki/backup.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="データの保存とバックアップ｜死神の休憩所">
+<meta property="og:description" content="死神の休憩所のデータ（呼び方設定・祈りの記録・解放した日記）を保存・バックアップ・復元できるページ。">
+<meta property="og:url" content="https://blueskyasteroid-cmd.github.io/shinigami-aniki/backup.html">
+<meta property="og:image" content="https://blueskyasteroid-cmd.github.io/shinigami-aniki/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="shinigami.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Serif+SC:wght@500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Kurobara Cinderella";src:url("font.woff2") format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#c8101e;--paper:#f3e9e2;--muted:#c9b3ac;--gold:#c9a45c}
+body{font-family:"Kurobara Cinderella","Shippori Mincho","Noto Serif SC","Noto Serif KR",serif;color:var(--paper);min-height:100vh;
+background:radial-gradient(900px 560px at 50% -8%,rgba(200,16,30,.5),transparent 62%),linear-gradient(180deg,#170609,#0a0708 70%)}
+body::before{content:"";position:fixed;inset:0;z-index:0;background:linear-gradient(rgba(10,2,4,.62),rgba(10,2,4,.78)),url("bg.jpg") center/cover no-repeat;pointer-events:none}
+.sgwindow{position:fixed;bottom:0;height:88vh;z-index:1;opacity:.85;pointer-events:none;filter:drop-shadow(0 0 34px rgba(120,190,255,.3))}
+.sgwindow.left{left:0}.sgwindow.right{right:0;transform:scaleX(-1)}
+.sgcenter{position:fixed;top:0;left:50%;transform:translateX(-50%);height:min(72vh,760px);z-index:1;opacity:.5;pointer-events:none;
+filter:drop-shadow(0 0 44px rgba(255,190,80,.4));
+-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,#000 62%,transparent 98%)}
+@media(max-width:1100px){.sgwindow{opacity:.4}}
+@media(max-width:700px){.sgwindow{display:none}.sgcenter{height:52vh;opacity:.42}}
+#feathers{position:fixed;inset:0;pointer-events:none;z-index:3}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:28px 18px 70px}
+header{text-align:center}
+.kicker{letter-spacing:.5em;text-indent:.5em;color:#ff8f97;font-size:.78rem}
+h1{font-size:clamp(2rem,6vw,3.4rem);color:#f7ead9;text-shadow:0 0 30px rgba(200,16,30,.8);line-height:1.25}
+.sub{color:var(--muted);margin-top:10px;line-height:1.9}
+.rule{width:min(560px,86%);margin:20px auto;display:flex;align-items:center;gap:14px;color:var(--gold)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.langbar{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.langbar button{background:rgba(14,6,8,.85);color:#ffc4c9;border:1px solid rgba(201,164,92,.6);border-radius:999px;padding:8px 15px;font-size:.92rem;font-family:inherit;cursor:pointer}
+.langbar button.active{background:#c8101e;color:#fff;border-color:#ffb3ba}
+.navrow{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.back{color:#ffe2a0;border:1px solid rgba(201,164,92,.65);border-radius:999px;padding:11px 22px;text-decoration:none;background:rgba(60,38,8,.4)}
+h2{font-size:1.05rem;letter-spacing:.3em;color:#ff8f97;margin:28px 0 14px;text-align:center}
+h2::before{content:"† ";color:var(--gold)}
+.today{max-width:760px;margin:0 auto;background:linear-gradient(180deg,rgba(40,14,17,.92),rgba(14,7,9,.94));
+border:1px solid rgba(201,164,92,.65);border-radius:90px 90px 16px 16px / 120px 120px 16px 16px;
+padding:36px 30px 26px;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 0 4px rgba(0,0,0,.4)}
+.today .date{text-align:center;color:var(--gold);letter-spacing:.24em;font-size:.88rem}
+.today h3{text-align:center;font-size:clamp(1.4rem,4vw,2rem);margin:10px 0 16px;color:#f7ead9}
+.today .body{line-height:2.05;font-size:1.06rem;white-space:pre-wrap}
+.today .line{margin-top:18px;border-top:1px solid rgba(201,164,92,.4);padding-top:16px;font-size:1.12rem;line-height:1.95;color:#ffd9dc}
+.meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid rgba(201,164,92,.6);color:#ffe2a0;border-radius:999px;padding:5px 13px;font-size:.85rem;background:rgba(60,38,8,.35)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px}
+.cols h4{color:#ff8f97;letter-spacing:.2em;margin-bottom:10px}
+.cols ul,.cols ol{padding-left:1.4em;line-height:2}
+.searchrow{display:flex;justify-content:center;margin-bottom:14px}
+.searchrow input{flex:1;max-width:520px;min-width:220px;font-family:inherit;font-size:1rem;color:var(--paper);
+background:rgba(0,0,0,.5);border:1px solid rgba(201,164,92,.6);border-radius:999px;padding:12px 20px}
+#count{text-align:center;color:var(--muted);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,rgba(34,13,16,.9),rgba(12,6,8,.92));border:1px solid rgba(201,164,92,.5);
+border-radius:70px 70px 14px 14px / 90px 90px 14px 14px;padding:26px 20px 18px;box-shadow:0 18px 42px rgba(0,0,0,.55)}
+.card .no{color:var(--gold);letter-spacing:.24em;font-size:.82rem;text-align:center}
+.card h3{text-align:center;margin:8px 0 10px;font-size:1.15rem;color:#f7ead9}
+.card .body{line-height:1.95;font-size:.98rem}
+.card .line{margin-top:12px;color:#ffd9dc;line-height:1.9}
+.card ul,.card ol{padding-left:1.4em;line-height:1.95;font-size:.95rem}
+.card h4{color:#ff8f97;margin:12px 0 6px;letter-spacing:.16em;font-size:.92rem}
+.profile{max-width:760px;margin:0 auto;background:rgba(14,7,9,.88);border:1px solid rgba(201,164,92,.55);
+border-radius:16px;padding:24px 28px;line-height:2.05}
+.profile li{margin-left:1.2em}
+.empty{text-align:center;color:var(--muted);padding:40px 0;line-height:2}
+.recipe-btns{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.recipe-btn{font-family:inherit;text-align:left;cursor:pointer;color:var(--paper);
+background:linear-gradient(180deg,rgba(52,16,20,.92),rgba(16,7,9,.94));border:1px solid rgba(201,164,92,.55);
+border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.recipe-btn:hover{filter:brightness(1.35)}
+.rb-no{color:var(--gold);font-size:.78rem;letter-spacing:.22em}
+.rb-name{font-size:1.05rem;color:#f7ead9}
+.rb-time{color:var(--muted);font-size:.85rem}
+#detailWrap{margin-top:26px}
+footer{text-align:center;color:#9d8580;margin-top:36px;font-size:.88rem;line-height:1.9}
+footer a{color:#ffe2a0}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<img class="sgwindow left" src="window.png" alt="" aria-hidden="true"><img class="sgwindow right" src="window.png" alt="" aria-hidden="true">
+<img class="sgcenter" src="window-center.png" alt="" aria-hidden="true">
+<canvas id="feathers" aria-hidden="true"></canvas>
+<div class="wrap">
+<header>
+<p class="kicker">DATA BACKUP</p>
+<h1 id="uiTitle">データの保存とバックアップ</h1>
+<p class="sub" id="uiSub"></p>
+<div class="rule"><span>†</span></div>
+</header>
+<div class="langbar" id="langbar" role="group" aria-label="Language">
+<button type="button" data-lang="ja">日本語</button>
+<button type="button" data-lang="en">English</button>
+<button type="button" data-lang="zh">中文</button>
+<button type="button" data-lang="ko">한국어</button></div>
+<div class="navrow">
+<a class="back" href="./" id="uiBack">† 休憩所へ戻る</a>
+<a class="back" href="collection.html" id="uiCollection">† セリフコレクション図鑑</a>
+<a class="back" href="recipe.html" id="uiRecipe">† 兄貴のレシピ帳</a>
+<a class="back" href="diary.html" id="uiDiary">† 俺の日記</a>
+</div>
+<h2 id="uiCurrent">いまのデータ</h2>
+<div class="profile"><ul id="summary"></ul></div>
+<div class="navrow" style="margin-top:22px">
+<button class="back" id="dlBtn" type="button" style="font-family:inherit;font-size:1rem;cursor:pointer"></button>
+<button class="back" id="copyBtn" type="button" style="font-family:inherit;font-size:1rem;cursor:pointer"></button>
+</div>
+<p class="sub" id="msg" style="text-align:center"></p>
+<h2 id="uiRestoreH">バックアップから戻す</h2>
+<p class="sub" id="uiRestoreNote" style="text-align:center"></p>
+<div class="searchrow" style="margin-top:16px"><input id="fileInput" type="file" accept=".json,application/json,text/plain"></div>
+<div style="max-width:760px;margin:0 auto">
+<textarea id="paste" rows="5" style="width:100%;font-family:inherit;font-size:.92rem;color:var(--paper);background:rgba(0,0,0,.5);border:1px solid rgba(201,164,92,.6);border-radius:14px;padding:14px"></textarea>
+<div class="navrow" style="margin-top:14px"><button class="back" id="restoreBtn" type="button" style="font-family:inherit;font-size:1rem;cursor:pointer"></button></div>
+</div>
+<h2 id="uiResetH">データを消す</h2>
+<p class="sub" id="uiResetNote" style="text-align:center"></p>
+<div class="navrow" style="margin-top:14px"><button class="back" id="resetBtn" type="button" style="font-family:inherit;font-size:1rem;cursor:pointer;color:#ff8f97"></button></div>
+<footer><p id="uiFooter"></p></footer>
+</div>
+<script>
+"use strict";
+const DATA = {"ja": {"ui": {"title": "死神の休憩所", "backupTitle": "データの保存とバックアップ", "backupButton": "データ保存", "backupSub": "呼び方の設定、祈りの記録、解放した日記などを、この端末から書き出して保存できるよ。機種変更やブラウザのデータ消去の前にどうぞ。", "currentData": "いまのデータ", "callSetting": "呼び方", "language": "言語", "visits": "来訪回数", "trust": "信頼度", "prayer": "祈り（連続／合計）", "unlocked": "解放した日記", "notSet": "未設定", "female": "女の子（妹分・お嬢ちゃん）", "male": "男の子（弟分・坊っちゃん）", "download": "バックアップをダウンロード", "copy": "バックアップをコピー", "copied": "コピーしたよ", "restoreHeading": "バックアップから戻す", "restoreNote": "保存したファイルを選ぶか、コピーした内容を貼り付けて「戻す」を押してね。いまのデータは上書きされるよ。", "pastePlaceholder": "ここにバックアップの内容を貼り付け", "restore": "戻す", "restored": "データを戻したよ。ページを再読み込みするね", "invalid": "その内容はバックアップとして読み取れなかったよ", "resetHeading": "データを消す", "resetNote": "この端末の記録を全部消して、最初からやり直すよ。消す前にバックアップをおすすめするね。", "reset": "データを全部消す", "resetConfirm": "本当に全部消していい？　解放した日記も祈りの記録も消えるよ", "backHome": "† 休憩所へ戻る", "collectionButton": "セリフコレクション図鑑", "recipeButton": "兄貴のレシピ帳", "diaryButton": "俺の日記", "genderTitle": "兄貴の呼び方設定", "genderBody": "最初に教えてくれ。お前は女の子か、男の子か。女の子なら「妹分」「お嬢ちゃん」、男の子なら「弟分」「坊っちゃん」と呼ぶぜ。あとからでも変更できる。", "genderFemale": "女の子（妹分・お嬢ちゃん）", "genderMale": "男の子（弟分・坊っちゃん）", "genderChange": "呼び方を変更", "footer1": "死神の休憩所 † データはこの端末の中だけに保存されているよ"}}, "en": {"ui": {"title": "The Reaper's Rest Stop", "backupTitle": "Save & Backup Your Data", "backupButton": "Save Data", "backupSub": "Export your settings, prayer record, and unlocked diary entries from this device. Handy before changing phones or clearing browser data.", "currentData": "Your current data", "callSetting": "How he calls you", "language": "Language", "visits": "Visits", "trust": "Trust", "prayer": "Prayers (streak / total)", "unlocked": "Unlocked diary entries", "notSet": "Not set", "female": "Girl (little sister)", "male": "Boy (little brother)", "download": "Download backup", "copy": "Copy backup", "copied": "Copied", "restoreHeading": "Restore from a backup", "restoreNote": "Choose a saved file, or paste the copied text and press Restore. Your current data will be overwritten.", "pastePlaceholder": "Paste your backup here", "restore": "Restore", "restored": "Data restored. Reloading the page", "invalid": "That doesn't look like a valid backup", "resetHeading": "Erase data", "resetNote": "Erase everything on this device and start over. Back up first if you might want it back.", "reset": "Erase all data", "resetConfirm": "Really erase everything? Unlocked diary entries and prayer records will be gone.", "backHome": "† Back to the Rest Stop", "collectionButton": "Line Collection", "recipeButton": "Big Brother's Recipe Book", "diaryButton": "My Diary", "genderTitle": "How Aniki Calls You", "genderBody": "Tell me first: are you a girl or a boy? Girls get called \"little sister\" and \"princess\"; boys get \"little brother\" and \"young man\". You can change this later.", "genderFemale": "Girl (little sister)", "genderMale": "Boy (little brother)", "genderChange": "Change how he calls you", "footer1": "The Reaper's Rest Stop † Your data lives only on this device"}}, "zh": {"ui": {"title": "死神的休息站", "backupTitle": "数据保存与备份", "backupButton": "保存数据", "backupSub": "把称呼设定、祈祷记录、已解锁的日记等从这台设备导出保存。换手机或清除浏览器数据之前请先备份。", "currentData": "当前数据", "callSetting": "称呼", "language": "语言", "visits": "来访次数", "trust": "信赖度", "prayer": "祈祷（连续／合计）", "unlocked": "已解锁日记", "notSet": "未设定", "female": "女孩子（妹妹）", "male": "男孩子（弟弟）", "download": "下载备份", "copy": "复制备份", "copied": "已复制", "restoreHeading": "从备份恢复", "restoreNote": "选择保存的文件，或粘贴复制的内容后按「恢复」。当前数据会被覆盖。", "pastePlaceholder": "把备份内容粘贴到这里", "restore": "恢复", "restored": "数据已恢复，正在重新加载页面", "invalid": "无法把这段内容读作备份", "resetHeading": "删除数据", "resetNote": "删除这台设备上的全部记录，从头开始。删除前建议先备份。", "reset": "删除全部数据", "resetConfirm": "真的要全部删除吗？已解锁的日记和祈祷记录都会消失。", "backHome": "† 回到休息站", "collectionButton": "台词收藏图鉴", "recipeButton": "哥哥的食谱本", "diaryButton": "俺的日记", "genderTitle": "哥哥的称呼设定", "genderBody": "先告诉我，你是女孩子还是男孩子？女孩子会被叫「妹妹」「小公主」，男孩子会被叫「弟弟」。之后也可以更改。", "genderFemale": "女孩子（妹妹）", "genderMale": "男孩子（弟弟）", "genderChange": "更改称呼", "footer1": "死神的休息站 † 数据只保存在这台设备里"}}, "ko": {"ui": {"title": "사신의 휴게소", "backupTitle": "데이터 저장과 백업", "backupButton": "데이터 저장", "backupSub": "호칭 설정, 기도 기록, 해금한 일기 등을 이 기기에서 내보내 저장할 수 있어. 기기 변경이나 브라우저 데이터 삭제 전에 이용해줘.", "currentData": "지금의 데이터", "callSetting": "호칭", "language": "언어", "visits": "방문 횟수", "trust": "신뢰도", "prayer": "기도（연속／합계）", "unlocked": "해금한 일기", "notSet": "미설정", "female": "여자아이（여동생）", "male": "남자아이（남동생）", "download": "백업 다운로드", "copy": "백업 복사", "copied": "복사했어", "restoreHeading": "백업에서 복원", "restoreNote": "저장한 파일을 고르거나, 복사한 내용을 붙여넣고 「복원」을 눌러줘. 지금의 데이터는 덮어써져.", "pastePlaceholder": "여기에 백업 내용을 붙여넣어줘", "restore": "복원", "restored": "데이터를 복원했어. 페이지를 다시 불러올게", "invalid": "그 내용은 백업으로 읽을 수 없었어", "resetHeading": "데이터 지우기", "resetNote": "이 기기의 기록을 전부 지우고 처음부터 다시 시작해. 지우기 전에 백업을 추천해.", "reset": "데이터 전부 지우기", "resetConfirm": "정말 전부 지워도 돼? 해금한 일기도 기도 기록도 사라져.", "backHome": "† 휴게소로 돌아가기", "collectionButton": "대사 컬렉션 도감", "recipeButton": "형님의 레시피책", "diaryButton": "내 일기", "genderTitle": "형의 호칭 설정", "genderBody": "먼저 알려줘. 너는 여자아이냐, 남자아이냐? 여자아이면 「여동생」「아가씨」, 남자아이면 「남동생」「도련님」이라고 부른다. 나중에 바꿀 수도 있어.", "genderFemale": "여자아이（여동생）", "genderMale": "남자아이（남동생）", "genderChange": "호칭 변경", "footer1": "사신의 휴게소 † 데이터는 이 기기 안에만 저장되어 있어"}}};
+let lang = localStorage.getItem("shinigami-lang") || "ja";
+if (!DATA[lang]) lang = "ja";
+
+/* 呼び方設定：女の子=妹分・お嬢ちゃん／男の子=弟分・坊っちゃん */
+const __CALLS = {
+  ja:{female:["妹分","お嬢ちゃん"],male:["弟分","坊っちゃん"]},
+  en:{female:["little sister","princess"],male:["little brother","young man"]},
+  zh:{female:["妹妹","小公主"],male:["弟弟","弟弟"]},
+  ko:{female:["여동생","아가씨"],male:["남동생","도련님"]}
+};
+let __gender = localStorage.getItem("shinigami-gender");
+function __applyCalls(root){
+  const g = (__gender === "female") ? "female" : "male";
+  for (const l of Object.keys(root)){
+    const c = (__CALLS[l] || __CALLS.ja)[g];
+    root[l] = JSON.parse(JSON.stringify(root[l]).split("{{call2}}").join(c[1]).split("{{call}}").join(c[0]));
+  }
+}
+function __genderModal(ui){
+  const ov = document.createElement("div");
+  ov.id = "genderOverlay";
+  ov.style.cssText = "position:fixed;inset:0;z-index:99;background:rgba(5,2,3,.88);display:flex;align-items:center;justify-content:center;padding:20px";
+  ov.innerHTML = '<div style="max-width:520px;width:100%;background:linear-gradient(180deg,rgba(40,14,17,.97),rgba(14,7,9,.97));'
+    + 'border:1px solid rgba(201,164,92,.75);border-radius:90px 90px 16px 16px / 120px 120px 16px 16px;padding:40px 30px 28px;text-align:center;'
+    + 'color:#f3e9e2;font-family:inherit;box-shadow:0 30px 80px rgba(0,0,0,.7)">'
+    + '<div style="color:#c9a45c;font-size:1.4rem">†</div>'
+    + '<h2 style="letter-spacing:.24em;color:#ff8f97;font-size:1.15rem;margin:10px 0 16px">' + ui.genderTitle + '</h2>'
+    + '<p style="line-height:2.05">' + ui.genderBody + '</p>'
+    + '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">'
+    + '<button type="button" data-g="female" style="font-family:inherit;font-size:1rem;cursor:pointer;color:#fff;'
+    + 'background:linear-gradient(180deg,#c8101e,#7d020d);border:1px solid #ffb3ba;border-radius:999px;padding:14px 24px">' + ui.genderFemale + '</button>'
+    + '<button type="button" data-g="male" style="font-family:inherit;font-size:1rem;cursor:pointer;color:#ffe2a0;'
+    + 'background:rgba(60,38,8,.55);border:1px solid rgba(201,164,92,.8);border-radius:999px;padding:14px 24px">' + ui.genderMale + '</button>'
+    + '</div></div>';
+  ov.addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-g]"); if (!b) return;
+    localStorage.setItem("shinigami-gender", b.dataset.g);
+    location.reload();
+  });
+  document.body.appendChild(ov);
+}
+function __genderSetup(root){
+  __applyCalls(root);
+  const cur = (typeof lang !== "undefined" && root[lang]) ? lang : "ja";
+  const ui = root[cur].ui;
+  const bar = document.getElementById("langbar");
+  if (bar && ui.genderChange){
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.textContent = "† " + ui.genderChange;
+    btn.onclick = () => __genderModal(ui);
+    bar.appendChild(btn);
+  }
+  if (!__gender) __genderModal(ui);
+}
+__genderSetup(DATA);
+const KEYS = ["shinigami-gender","shinigami-lang","shinigami-visits","shinigami-trust","shinigami-prayer","shinigami-diary-unlocked","shinigami-bgm-vol"];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function collect(){
+  const data = {};
+  for (const k of KEYS){ const v = localStorage.getItem(k); if (v !== null) data[k] = v; }
+  return {app:"shinigami-aniki", version:1, savedAt:new Date().toISOString(), data};
+}
+function applyBackup(obj){
+  if (!obj || obj.app !== "shinigami-aniki" || !obj.data || typeof obj.data !== "object") return false;
+  for (const k of KEYS){
+    if (typeof obj.data[k] === "string") localStorage.setItem(k, obj.data[k]);
+  }
+  return true;
+}
+function summary(){
+  const u = DATA[lang].ui;
+  const gender = localStorage.getItem("shinigami-gender");
+  let prayer = {}; try { prayer = JSON.parse(localStorage.getItem("shinigami-prayer") || "{}"); } catch(e){}
+  let unlocked = []; try { unlocked = JSON.parse(localStorage.getItem("shinigami-diary-unlocked") || "[]"); } catch(e){}
+  const rows = [
+    [u.callSetting, gender === "female" ? u.female : gender === "male" ? u.male : u.notSet],
+    [u.language, localStorage.getItem("shinigami-lang") || "ja"],
+    [u.visits, localStorage.getItem("shinigami-visits") || "0"],
+    [u.trust, localStorage.getItem("shinigami-trust") || "0"],
+    [u.prayer, (prayer.streak || 0) + " / " + (prayer.total || 0)],
+    [u.unlocked, unlocked.length + " / 100"]
+  ];
+  document.getElementById("summary").innerHTML = rows.map(r => "<li>" + esc(r[0]) + "：" + esc(r[1]) + "</li>").join("");
+}
+function applyLang(){
+  const u = DATA[lang].ui;
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+  document.title = u.backupTitle + "｜" + u.title;
+  document.getElementById("uiTitle").textContent = u.backupTitle;
+  document.getElementById("uiSub").textContent = u.backupSub;
+  document.getElementById("uiBack").textContent = u.backHome;
+  document.getElementById("uiCollection").textContent = "† " + u.collectionButton;
+  document.getElementById("uiRecipe").textContent = "† " + u.recipeButton;
+  document.getElementById("uiDiary").textContent = "† " + u.diaryButton;
+  document.getElementById("uiCurrent").textContent = u.currentData;
+  document.getElementById("dlBtn").textContent = "† " + u.download;
+  document.getElementById("copyBtn").textContent = "† " + u.copy;
+  document.getElementById("uiRestoreH").textContent = u.restoreHeading;
+  document.getElementById("uiRestoreNote").textContent = u.restoreNote;
+  document.getElementById("paste").placeholder = u.pastePlaceholder;
+  document.getElementById("restoreBtn").textContent = "† " + u.restore;
+  document.getElementById("uiResetH").textContent = u.resetHeading;
+  document.getElementById("uiResetNote").textContent = u.resetNote;
+  document.getElementById("resetBtn").textContent = "† " + u.reset;
+  document.getElementById("uiFooter").textContent = u.footer1;
+  document.querySelectorAll("#langbar button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  summary();
+}
+document.getElementById("langbar").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-lang]"); if (!b) return;
+  lang = b.dataset.lang; localStorage.setItem("shinigami-lang", lang); applyLang();
+});
+document.getElementById("dlBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify(collect(), null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  const d = new Date();
+  a.href = URL.createObjectURL(blob);
+  a.download = "shinigami-aniki-backup-" + d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+};
+document.getElementById("copyBtn").onclick = async () => {
+  const text = JSON.stringify(collect());
+  try { await navigator.clipboard.writeText(text); }
+  catch(e){ document.getElementById("paste").value = text; }
+  document.getElementById("msg").textContent = DATA[lang].ui.copied;
+};
+function restoreFromText(text){
+  let obj = null;
+  try { obj = JSON.parse(text); } catch(e){}
+  if (obj && applyBackup(obj)){
+    document.getElementById("msg").textContent = DATA[lang].ui.restored;
+    setTimeout(() => location.reload(), 900);
+  } else {
+    document.getElementById("msg").textContent = DATA[lang].ui.invalid;
+  }
+}
+document.getElementById("restoreBtn").onclick = () => restoreFromText(document.getElementById("paste").value);
+document.getElementById("fileInput").addEventListener("change", ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  f.text().then(restoreFromText);
+});
+document.getElementById("resetBtn").onclick = () => {
+  if (!confirm(DATA[lang].ui.resetConfirm)) return;
+  for (const k of KEYS) localStorage.removeItem(k);
+  location.reload();
+};
+applyLang();
+
+/* 半透明の黒い羽 */
+const canvas=document.getElementById("feathers"),ctx=canvas.getContext("2d");
+let W,H,feathers=[];
+function makeFeather(any){return{x:Math.random()*W,y:any?Math.random()*H:-40,size:22+Math.random()*40,
+  fall:.35+Math.random()*.75,sway:.6+Math.random()*1.4,phase:Math.random()*6.28,
+  rot:Math.random()*6.28,spin:(Math.random()-.5)*.012,alpha:.4+Math.random()*.5};}
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;
+  feathers=Array.from({length:Math.min(36,Math.max(16,Math.floor(W/38)))},()=>makeFeather(true));}
+resize();addEventListener("resize",resize);
+const featherImg=new Image(); featherImg.src="feather.png";
+function draw(f){ if(!featherImg.complete||!featherImg.naturalWidth) return;
+  ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.globalAlpha=f.alpha*0.72;
+  const w=f.size*1.7,h=w*featherImg.naturalHeight/featherImg.naturalWidth;
+  ctx.drawImage(featherImg,-w/2,-h/2,w,h);ctx.restore();}
+(function tick(t){ctx.clearRect(0,0,W,H);
+  for(const f of feathers){f.y+=f.fall;f.x+=Math.sin(t/900*f.sway+f.phase)*.7;
+    f.rot+=f.spin+Math.sin(t/1100+f.phase)*.004;
+    if(f.y>H+50)Object.assign(f,makeFeather(false));
+    if(f.x<-50)f.x=W+40; if(f.x>W+50)f.x=-40; draw(f);}
+  requestAnimationFrame(tick);})(0);
+
+</script>
+</body>
+</html>
