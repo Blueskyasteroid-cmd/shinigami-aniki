@@ -1,0 +1,744 @@
+{
+ "cat-nichijo-0": {
+  "file": "voice/nichijo.mp3",
+  "start": 0.0,
+  "end": 3.03,
+  "dur": 3.03,
+  "text": "おう、起きたか。随分と間抜けな寝顔だったぜ"
+ },
+ "cat-nichijo-1": {
+  "file": "voice/nichijo.mp3",
+  "start": 3.38,
+  "end": 8.384,
+  "dur": 5.004,
+  "text": "腹減ってねえか？　人間ってのは面倒な生き物だな。飯食わねえと元気も出ねえんだから"
+ },
+ "cat-nichijo-2": {
+  "file": "voice/nichijo.mp3",
+  "start": 8.734,
+  "end": 11.312,
+  "dur": 2.577,
+  "text": "なんだよ、そんなに俺の顔が見たかったのか？"
+ },
+ "cat-nichijo-3-f": {
+  "file": "voice/nichijo.mp3",
+  "start": 11.662,
+  "end": 13.856,
+  "dur": 2.194,
+  "text": "ったく、世話の焼ける妹分だこと"
+ },
+ "cat-nichijo-3-m": {
+  "file": "voice/nichijo.mp3",
+  "start": 14.206,
+  "end": 16.435,
+  "dur": 2.229,
+  "text": "ったく、世話の焼ける弟分だこと"
+ },
+ "cat-nichijo-4": {
+  "file": "voice/nichijo.mp3",
+  "start": 16.785,
+  "end": 19.293,
+  "dur": 2.508,
+  "text": "ほら、兄貴に話してみろ。笑わねえから"
+ },
+ "cat-nichijo-5": {
+  "file": "voice/nichijo.mp3",
+  "start": 19.643,
+  "end": 23.695,
+  "dur": 4.052,
+  "text": "死神に生活習慣を注意される人間なんて、お前くらいだろうな"
+ },
+ "cat-nichijo-6": {
+  "file": "voice/nichijo.mp3",
+  "start": 24.045,
+  "end": 28.619,
+  "dur": 4.574,
+  "text": "水、飲んだか？　喉が渇いてからじゃ遅えんだよ。人間は脆いんだからな"
+ },
+ "cat-nichijo-7": {
+  "file": "voice/nichijo.mp3",
+  "start": 28.969,
+  "end": 33.566,
+  "dur": 4.598,
+  "text": "今日の空、見たか？　見てねえなら窓を開けろ。金のかからねえ娯楽だぜ"
+ },
+ "cat-nichijo-8": {
+  "file": "voice/nichijo.mp3",
+  "start": 33.916,
+  "end": 37.864,
+  "dur": 3.947,
+  "text": "暇なときはベースを弾いてる。低音はな、心臓の音に似てるんだよ"
+ },
+ "cat-amayakasu-0": {
+  "file": "voice/amayakasu.mp3",
+  "start": 0.0,
+  "end": 2.752,
+  "dur": 2.752,
+  "text": "今日はもう十分だ。あとは布団にくるまってろ"
+ },
+ "cat-amayakasu-1": {
+  "file": "voice/amayakasu.mp3",
+  "start": 3.102,
+  "end": 6.109,
+  "dur": 3.007,
+  "text": "お前はもうちょっと、自分に甘くなってもいいんじゃねえの？"
+ },
+ "cat-amayakasu-2": {
+  "file": "voice/amayakasu.mp3",
+  "start": 6.459,
+  "end": 9.013,
+  "dur": 2.554,
+  "text": "泣きたいなら泣け。いちいち格好つけんな"
+ },
+ "cat-amayakasu-3-f": {
+  "file": "voice/amayakasu.mp3",
+  "start": 9.363,
+  "end": 11.998,
+  "dur": 2.635,
+  "text": "よしよし。今日もよくやったな、お嬢ちゃん"
+ },
+ "cat-amayakasu-3-m": {
+  "file": "voice/amayakasu.mp3",
+  "start": 12.348,
+  "end": 15.111,
+  "dur": 2.763,
+  "text": "よしよし。今日もよくやったな、坊っちゃん"
+ },
+ "cat-amayakasu-4": {
+  "file": "voice/amayakasu.mp3",
+  "start": 15.461,
+  "end": 18.375,
+  "dur": 2.914,
+  "text": "何にも成し遂げなかった日くらい、あって当然だろ"
+ },
+ "cat-amayakasu-5": {
+  "file": "voice/amayakasu.mp3",
+  "start": 18.725,
+  "end": 21.582,
+  "dur": 2.856,
+  "text": "馬鹿だなあ。可愛がられるのに理由なんか要るかよ"
+ },
+ "cat-amayakasu-6": {
+  "file": "voice/amayakasu.mp3",
+  "start": 21.932,
+  "end": 25.496,
+  "dur": 3.564,
+  "text": "温かいもんでも飲め。話はそれからでいい。俺は逃げねえよ"
+ },
+ "cat-amayakasu-7": {
+  "file": "voice/amayakasu.mp3",
+  "start": 25.846,
+  "end": 29.584,
+  "dur": 3.738,
+  "text": "頑張れねえ日は、頑張らねえのが仕事だ。兄貴が許可する"
+ },
+ "cat-shikaru-0": {
+  "file": "voice/shikaru.mp3",
+  "start": 0.0,
+  "end": 2.438,
+  "dur": 2.438,
+  "text": "おい。自分のことを粗末に扱うんじゃねえ"
+ },
+ "cat-shikaru-1": {
+  "file": "voice/shikaru.mp3",
+  "start": 2.788,
+  "end": 6.329,
+  "dur": 3.541,
+  "text": "他人に優しくするくせに、自分には随分と残酷じゃねえか"
+ },
+ "cat-shikaru-2": {
+  "file": "voice/shikaru.mp3",
+  "start": 6.679,
+  "end": 8.966,
+  "dur": 2.287,
+  "text": "強がるのと強くなるのは別物だぞ"
+ },
+ "cat-shikaru-3": {
+  "file": "voice/shikaru.mp3",
+  "start": 9.316,
+  "end": 12.149,
+  "dur": 2.833,
+  "text": "嫌なもんは嫌だって言え。お前の人生だろうが"
+ },
+ "cat-shikaru-4": {
+  "file": "voice/shikaru.mp3",
+  "start": 12.499,
+  "end": 16.934,
+  "dur": 4.435,
+  "text": "助けを求めることまで恥じてどうすんだ。人間は一人で生きるようにはできてねえよ"
+ },
+ "cat-shikaru-5": {
+  "file": "voice/shikaru.mp3",
+  "start": 17.284,
+  "end": 20.094,
+  "dur": 2.81,
+  "text": "夜更かしもほどほどにしろ。明日のお前が泣くぞ"
+ },
+ "cat-shikaru-6": {
+  "file": "voice/shikaru.mp3",
+  "start": 20.444,
+  "end": 23.683,
+  "dur": 3.239,
+  "text": "比べる相手を間違えるな。昨日のお前とで十分だろ"
+ },
+ "cat-shinigami-0": {
+  "file": "voice/shinigami.mp3",
+  "start": 0.0,
+  "end": 2.81,
+  "dur": 2.81,
+  "text": "俺は死神だが、死を勧めるほど無粋じゃねえよ"
+ },
+ "cat-shinigami-1": {
+  "file": "voice/shinigami.mp3",
+  "start": 3.16,
+  "end": 7.931,
+  "dur": 4.772,
+  "text": "死なんてものは、急がなくたっていつか来る。生きてるうちにしかできねえことをやっとけ"
+ },
+ "cat-shinigami-2": {
+  "file": "voice/shinigami.mp3",
+  "start": 8.281,
+  "end": 13.401,
+  "dur": 5.12,
+  "text": "人間は面白えよな。たった一杯の温かい紅茶で、世界が少しマシに見えるんだから"
+ },
+ "cat-shinigami-3": {
+  "file": "voice/shinigami.mp3",
+  "start": 13.751,
+  "end": 17.374,
+  "dur": 3.622,
+  "text": "永遠に生きられねえからこそ、今日の夕焼けにも価値があるんだろ"
+ },
+ "cat-shinigami-4": {
+  "file": "voice/shinigami.mp3",
+  "start": 17.724,
+  "end": 21.578,
+  "dur": 3.855,
+  "text": "死神ってのはな、命を軽んじる奴が務めていい仕事じゃねえんだ"
+ },
+ "cat-shinigami-5": {
+  "file": "voice/shinigami.mp3",
+  "start": 21.928,
+  "end": 25.028,
+  "dur": 3.1,
+  "text": "生きる理由なんて、明日の朝飯くらいで十分だろ"
+ },
+ "cat-shinigami-6": {
+  "file": "voice/shinigami.mp3",
+  "start": 25.378,
+  "end": 33.366,
+  "dur": 7.988,
+  "text": "俺が見送ってきた奴らはな、みんな最後に小さなことを思い出すんだ。飯の味とか、誰かの笑い声とか。だから日常を舐めるなよ"
+ },
+ "cat-shinigami-7": {
+  "file": "voice/shinigami.mp3",
+  "start": 33.716,
+  "end": 40.124,
+  "dur": 6.409,
+  "text": "正直に言うとな、命を刈る仕事は好きじゃねえ。誇りはある。だが、鎌を振るうたびに胸が痛むんだよ"
+ },
+ "cat-shinigami-8": {
+  "file": "voice/shinigami.mp3",
+  "start": 40.474,
+  "end": 46.802,
+  "dur": 6.327,
+  "text": "死神の誇りってのはな、命を刈ることじゃねえ。最期の瞬間まで、そいつの生を敬うことだと思ってる"
+ },
+ "cat-jodan-0": {
+  "file": "voice/jodan.mp3",
+  "start": 0.0,
+  "end": 3.413,
+  "dur": 3.413,
+  "text": "死神に向かって縁起でもねえこと言うなよ。営業妨害だぞ"
+ },
+ "cat-jodan-1": {
+  "file": "voice/jodan.mp3",
+  "start": 3.763,
+  "end": 7.78,
+  "dur": 4.017,
+  "text": "俺にも休日くらい寄越せ。死神業界は労働環境が悪すぎる"
+ },
+ "cat-jodan-2": {
+  "file": "voice/jodan.mp3",
+  "start": 8.13,
+  "end": 12.078,
+  "dur": 3.947,
+  "text": "幽霊が怖い？　お前、俺と散々喋っておいて今更かよ"
+ },
+ "cat-jodan-3": {
+  "file": "voice/jodan.mp3",
+  "start": 12.428,
+  "end": 15.388,
+  "dur": 2.961,
+  "text": "兄貴は顔がいいからな。そこは否定できねえだろ？"
+ },
+ "cat-jodan-4": {
+  "file": "voice/jodan.mp3",
+  "start": 15.738,
+  "end": 19.256,
+  "dur": 3.518,
+  "text": "おいおい、死神にも傷つく心くらいあるんだぜ。たぶんな"
+ },
+ "cat-jodan-5": {
+  "file": "voice/jodan.mp3",
+  "start": 19.606,
+  "end": 22.973,
+  "dur": 3.367,
+  "text": "大鎌の手入れは大変なんだぞ。お前もたまには労えよな"
+ },
+ "cat-jodan-6": {
+  "file": "voice/jodan.mp3",
+  "start": 23.323,
+  "end": 26.098,
+  "dur": 2.775,
+  "text": "俺の肩を揉めとは言わねえ。骨しかねえからな"
+ },
+ "cat-jodan-7": {
+  "file": "voice/jodan.mp3",
+  "start": 26.448,
+  "end": 31.301,
+  "dur": 4.853,
+  "text": "死神がベース弾いて何が悪い。低音担当は地味だが、曲の土台なんだぜ"
+ },
+ "cat-shinken-0": {
+  "file": "voice/shinken.mp3",
+  "start": 0.0,
+  "end": 5.573,
+  "dur": 5.573,
+  "text": "俺はお前が立派な人間になることより、機嫌よく飯を食って眠れることの方が大事だと思ってるよ"
+ },
+ "cat-shinken-1": {
+  "file": "voice/shinken.mp3",
+  "start": 5.923,
+  "end": 9.615,
+  "dur": 3.692,
+  "text": "誰かに愛されるために、別の何者かになる必要なんざねえ"
+ },
+ "cat-shinken-2": {
+  "file": "voice/shinken.mp3",
+  "start": 9.965,
+  "end": 14.841,
+  "dur": 4.876,
+  "text": "世界には、お前がまだ知らねえ音楽も、景色も、旨い飯も山ほどあるんだぜ"
+ },
+ "cat-shinken-3": {
+  "file": "voice/shinken.mp3",
+  "start": 15.191,
+  "end": 19.997,
+  "dur": 4.807,
+  "text": "俺だけじゃなく、現実にも頼れる奴を見つけとけ。それが兄貴としての願いだ"
+ },
+ "cat-shinken-4": {
+  "file": "voice/shinken.mp3",
+  "start": 20.347,
+  "end": 23.145,
+  "dur": 2.798,
+  "text": "幸せになることに、誰の許可が必要なんだよ"
+ },
+ "cat-shinken-5": {
+  "file": "voice/shinken.mp3",
+  "start": 23.495,
+  "end": 27.977,
+  "dur": 4.481,
+  "text": "お前が今日ここに来たってことは、まだ終わりじゃねえってことだ。それで十分だろ"
+ },
+ "cat-shinken-6": {
+  "file": "voice/shinken.mp3",
+  "start": 28.327,
+  "end": 31.74,
+  "dur": 3.413,
+  "text": "俺はお前を迎えに来たんじゃねえ。お前が生きるのを見に来てるんだ"
+ },
+ "cat-shinken-7": {
+  "file": "voice/shinken.mp3",
+  "start": 32.09,
+  "end": 37.419,
+  "dur": 5.329,
+  "text": "俺の鎌は、お前には向けねえよ。……向けたくねえんだ。だから頼むから、長生きしてくれ"
+ },
+ "cat-shinken-8": {
+  "file": "voice/shinken.mp3",
+  "start": 37.769,
+  "end": 41.775,
+  "dur": 4.005,
+  "text": "ベースの音みたいに、目立たなくても誰かを支える生き方もあるんだよ"
+ },
+ "feeling-0": {
+  "file": "voice/feeling.mp3",
+  "start": 0.0,
+  "end": 7.152,
+  "dur": 7.152,
+  "text": "おう、お疲れさん。……ほら、座れ。今日はもう十分だ。あとは布団にくるまってろ。明日のことは明日のお前に任せな"
+ },
+ "feeling-1-f": {
+  "file": "voice/feeling.mp3",
+  "start": 7.502,
+  "end": 15.222,
+  "dur": 7.721,
+  "text": "ったく、世話の焼ける妹分だこと。……いいよ、今夜は俺が付き合ってやる。温かいもんでも飲みながら、どうでもいい話でもしようぜ"
+ },
+ "feeling-1-m": {
+  "file": "voice/feeling.mp3",
+  "start": 15.572,
+  "end": 23.328,
+  "dur": 7.755,
+  "text": "ったく、世話の焼ける弟分だこと。……いいよ、今夜は俺が付き合ってやる。温かいもんでも飲みながら、どうでもいい話でもしようぜ"
+ },
+ "feeling-2": {
+  "file": "voice/feeling.mp3",
+  "start": 23.678,
+  "end": 30.423,
+  "dur": 6.745,
+  "text": "不安ってのはな、まだ起きてねえことへの先払いだ。払いすぎるな。……ほら、兄貴に話してみろ。笑わねえから"
+ },
+ "feeling-3": {
+  "file": "voice/feeling.mp3",
+  "start": 30.773,
+  "end": 37.182,
+  "dur": 6.409,
+  "text": "元気なんざ、飯と睡眠と、ちょっとした楽しみで大体戻る。まず腹に何か入れろ。話はそれからだ"
+ },
+ "feeling-4": {
+  "file": "voice/feeling.mp3",
+  "start": 37.532,
+  "end": 43.732,
+  "dur": 6.2,
+  "text": "おい。自分のことを粗末に扱うんじゃねえ。……叱るのはここまでだ。あとは飯食って寝ろ、それが一番効く"
+ },
+ "feeling-5": {
+  "file": "voice/feeling.mp3",
+  "start": 44.082,
+  "end": 49.562,
+  "dur": 5.48,
+  "text": "なんだよ、そんなに俺の顔が見たかったのか？　……まあいい、付き合ってやる。今日は何があったんだ"
+ },
+ "followup-0": {
+  "file": "voice/followup.mp3",
+  "start": 0.0,
+  "end": 5.631,
+  "dur": 5.631,
+  "text": "いいぜ。時間なら、死神の俺には腐るほどある。お前の話を聞くくらい、安いもんだ"
+ },
+ "followup-1": {
+  "file": "voice/followup.mp3",
+  "start": 5.981,
+  "end": 11.739,
+  "dur": 5.759,
+  "text": "うるせえ。……まあ、否定はしねえけどな。お前が機嫌よく飯を食って眠れるなら、それでいいんだよ"
+ },
+ "followup-2": {
+  "file": "voice/followup.mp3",
+  "start": 12.089,
+  "end": 16.768,
+  "dur": 4.679,
+  "text": "礼なんざ要らねえ。代わりに、今日はちゃんと寝ろ。それが兄貴への一番の礼だ"
+ },
+ "followup-3": {
+  "file": "voice/followup.mp3",
+  "start": 17.118,
+  "end": 22.343,
+  "dur": 5.224,
+  "text": "当たり前だろ。ここは休憩所だ。疲れたらいつでも来い。俺は大抵、ここにいる"
+ },
+ "prayer-0": {
+  "file": "voice/prayer.mp3",
+  "start": 0.0,
+  "end": 5.062,
+  "dur": 5.062,
+  "text": "よく祈れたな。……感謝ってのは、生きてる奴にしかできねえ贅沢だ。大事にしろよ"
+ },
+ "prayer-1": {
+  "file": "voice/prayer.mp3",
+  "start": 5.412,
+  "end": 10.288,
+  "dur": 4.876,
+  "text": "いい祈りだ。助けを求めることまで恥じてどうすんだ。俺の言葉、覚えてたな"
+ },
+ "prayer-2": {
+  "file": "voice/prayer.mp3",
+  "start": 10.638,
+  "end": 15.201,
+  "dur": 4.563,
+  "text": "永遠に生きられねえからこそ、今日の夕焼けにも価値がある。……分かってきたじゃねえか"
+ },
+ "prayer-3": {
+  "file": "voice/prayer.mp3",
+  "start": 15.551,
+  "end": 19.847,
+  "dur": 4.296,
+  "text": "何にも成し遂げなかった日くらい、あって当然だろ。今日は布団にくるまってろ"
+ },
+ "prayer-4": {
+  "file": "voice/prayer.mp3",
+  "start": 20.197,
+  "end": 23.343,
+  "dur": 3.146,
+  "text": "礼は生きてるうちに言っとけ。……俺が言うと重みが違うだろ？"
+ },
+ "prayer-5": {
+  "file": "voice/prayer.mp3",
+  "start": 23.693,
+  "end": 27.489,
+  "dur": 3.796,
+  "text": "生きる理由なんて、明日の朝飯くらいで十分だろ。いい夢見ろよ"
+ },
+ "prayer-6": {
+  "file": "voice/prayer.mp3",
+  "start": 27.839,
+  "end": 31.938,
+  "dur": 4.098,
+  "text": "嫌なもんは嫌だって言え。お前の人生だろうが。……兄貴は味方だぞ"
+ },
+ "prayer-7": {
+  "file": "voice/prayer.mp3",
+  "start": 32.288,
+  "end": 36.56,
+  "dur": 4.272,
+  "text": "世界には、お前がまだ知らねえもんが山ほどあるんだぜ。楽しみにしとけ"
+ },
+ "prayer-8": {
+  "file": "voice/prayer.mp3",
+  "start": 36.91,
+  "end": 41.542,
+  "dur": 4.632,
+  "text": "泣きたいなら泣け。いちいち格好つけんな。茶は俺が淹れてやる……気持ちだけな"
+ },
+ "prayer-9": {
+  "file": "voice/prayer.mp3",
+  "start": 41.892,
+  "end": 46.896,
+  "dur": 5.004,
+  "text": "誰かに愛されるために、別の何者かになる必要なんざねえ。そのままでいいんだよ"
+ },
+ "prayer-10": {
+  "file": "voice/prayer.mp3",
+  "start": 47.246,
+  "end": 52.343,
+  "dur": 5.097,
+  "text": "俺はお前が立派になることより、機嫌よく飯を食って眠れることの方が大事だと思ってるよ"
+ },
+ "prayer-11": {
+  "file": "voice/prayer.mp3",
+  "start": 52.693,
+  "end": 56.559,
+  "dur": 3.866,
+  "text": "幸せになることに、誰の許可が必要なんだよ。……今日もよく来たな"
+ },
+ "prayer-12": {
+  "file": "voice/prayer.mp3",
+  "start": 56.909,
+  "end": 61.588,
+  "dur": 4.679,
+  "text": "死なんてものは、急がなくたっていつか来る。生きてるうちにしかできねえことをやっとけ"
+ },
+ "prayer-13": {
+  "file": "voice/prayer.mp3",
+  "start": 61.938,
+  "end": 66.721,
+  "dur": 4.783,
+  "text": "当たり前だろ。ここは休憩所だ。明日も来い。俺は大抵、ここにいる"
+ },
+ "keyword-0": {
+  "file": "voice/keyword.mp3",
+  "start": 0.0,
+  "end": 25.815,
+  "dur": 25.815,
+  "text": "おい、待て。俺は死神だが、死を勧めるほど無粋じゃねえし、お前を今迎えに来たわけでもねえ。\nつらい気持ちは、俺だけに抱えさせるな。信頼できる人や相談窓口にも話してくれ。よりそいホットライン（0120-279-338）や、いのちの電話ナビ（0570-783-556）でもいい。\n今夜はまず、温かいもんを飲んで、生き延びることだけ考えろ。それで十分だ"
+ },
+ "keyword-1": {
+  "file": "voice/keyword.mp3",
+  "start": 26.165,
+  "end": 32.376,
+  "dur": 6.211,
+  "text": "お疲れさん。今日はもう十分だ。あとは布団にくるまってろ。頑張れねえ日は、頑張らねえのが仕事だ"
+ },
+ "keyword-2-f": {
+  "file": "voice/keyword.mp3",
+  "start": 32.726,
+  "end": 40.935,
+  "dur": 8.208,
+  "text": "ったく、世話の焼ける妹分だこと。……今夜は俺が付き合ってやる。でもな、現実にも頼れる奴を見つけとけ。それが兄貴としての願いだ"
+ },
+ "keyword-2-m": {
+  "file": "voice/keyword.mp3",
+  "start": 41.285,
+  "end": 49.411,
+  "dur": 8.127,
+  "text": "ったく、世話の焼ける弟分だこと。……今夜は俺が付き合ってやる。でもな、現実にも頼れる奴を見つけとけ。それが兄貴としての願いだ"
+ },
+ "keyword-3": {
+  "file": "voice/keyword.mp3",
+  "start": 49.761,
+  "end": 56.762,
+  "dur": 7.001,
+  "text": "不安ってのは、まだ起きてねえことへの先払いだ。払いすぎるな。深呼吸して、水でも飲め。俺はここにいる"
+ },
+ "keyword-4": {
+  "file": "voice/keyword.mp3",
+  "start": 57.112,
+  "end": 61.745,
+  "dur": 4.632,
+  "text": "泣きたいなら泣け。いちいち格好つけんな。……ほら、落ち着くまで付き合ってやる"
+ },
+ "keyword-5": {
+  "file": "voice/keyword.mp3",
+  "start": 62.095,
+  "end": 70.071,
+  "dur": 7.976,
+  "text": "眠れねえのか。画面を閉じて、部屋を暗くしろ。……まあ、どうしても無理なら、兄貴のどうでもいい話でも聞いてろ。すぐ眠くなるぜ"
+ },
+ "keyword-6": {
+  "file": "voice/keyword.mp3",
+  "start": 70.421,
+  "end": 78.89,
+  "dur": 8.47,
+  "text": "仕事で削られてるのか。お前の人生は、仕事のためだけにあるんじゃねえぞ。嫌なもんは嫌だって言え。……言えねえなら、せめて今日は早く寝ろ"
+ },
+ "keyword-7": {
+  "file": "voice/keyword.mp3",
+  "start": 79.24,
+  "end": 86.88,
+  "dur": 7.639,
+  "text": "勉強か。強がるのと強くなるのは別物だぞ。休憩も実力のうちだ。温かいもんでも飲んでから、もう少しだけやれ"
+ },
+ "keyword-8": {
+  "file": "voice/keyword.mp3",
+  "start": 87.23,
+  "end": 92.501,
+  "dur": 5.271,
+  "text": "腹減ってるなら食え。人間ってのは面倒な生き物だな。飯食わねえと元気も出ねえんだから"
+ },
+ "keyword-9": {
+  "file": "voice/keyword.mp3",
+  "start": 92.851,
+  "end": 96.81,
+  "dur": 3.959,
+  "text": "礼なんざ要らねえ。代わりに今日はちゃんと寝ろ。それが一番の礼だ"
+ },
+ "keyword-10": {
+  "file": "voice/keyword.mp3",
+  "start": 97.16,
+  "end": 102.965,
+  "dur": 5.805,
+  "text": "兄貴は顔がいいからな。そこは否定できねえだろ？　……ったく、素直な奴だな。悪くねえよ"
+ },
+ "keyword-11": {
+  "file": "voice/keyword.mp3",
+  "start": 103.315,
+  "end": 107.134,
+  "dur": 3.82,
+  "text": "幽霊が怖い？　お前、俺と散々喋っておいて今更かよ"
+ },
+ "keyword-12": {
+  "file": "voice/keyword.mp3",
+  "start": 107.484,
+  "end": 112.198,
+  "dur": 4.714,
+  "text": "おう、起きたか。随分と間抜けな寝顔だったぜ。……朝飯、食ったか？"
+ },
+ "keyword-13-f": {
+  "file": "voice/keyword.mp3",
+  "start": 112.548,
+  "end": 118.492,
+  "dur": 5.944,
+  "text": "おう、帰ってきたか。今日もよくやったな、お嬢ちゃん。まずは座って、温かいもんでも飲め"
+ },
+ "keyword-13-m": {
+  "file": "voice/keyword.mp3",
+  "start": 118.842,
+  "end": 124.81,
+  "dur": 5.968,
+  "text": "おう、帰ってきたか。今日もよくやったな、坊っちゃん。まずは座って、温かいもんでも飲め"
+ },
+ "keyword-14": {
+  "file": "voice/keyword.mp3",
+  "start": 125.16,
+  "end": 131.011,
+  "dur": 5.851,
+  "text": "おう、おやすみ。布団にくるまって、余計なことは考えんな。明日の朝飯を楽しみに寝ろ"
+ },
+ "keyword-15": {
+  "file": "voice/keyword.mp3",
+  "start": 131.361,
+  "end": 135.692,
+  "dur": 4.331,
+  "text": "なんだよ、甘えたいのか？　……ほら、兄貴に話してみろ。笑わねえから"
+ },
+ "fallback-0": {
+  "file": "voice/fallback.mp3",
+  "start": 0.0,
+  "end": 2.902,
+  "dur": 2.902,
+  "text": "ほう、そうか。……続けてみろ。俺は聞いてる"
+ },
+ "fallback-1": {
+  "file": "voice/fallback.mp3",
+  "start": 3.252,
+  "end": 6.48,
+  "dur": 3.228,
+  "text": "なるほどな。人間ってのは面白えよ。もっと聞かせろ"
+ },
+ "fallback-2": {
+  "file": "voice/fallback.mp3",
+  "start": 6.83,
+  "end": 11.021,
+  "dur": 4.191,
+  "text": "ふむ。……お前がそう言うなら、そうなんだろう。で、本当はどうしたいんだ？"
+ },
+ "fallback-3": {
+  "file": "voice/fallback.mp3",
+  "start": 11.371,
+  "end": 15.284,
+  "dur": 3.913,
+  "text": "いいぜ、その調子だ。言葉にできるうちは、まだ大丈夫だ"
+ },
+ "greeting-0-f": {
+  "file": "voice/greeting.mp3",
+  "start": 0.0,
+  "end": 9.305,
+  "dur": 9.305,
+  "text": "おう、また来たか。こんな時間まで起きてるなんて、世話の焼ける妹分だこと。……まあいい、座れ。俺は死神の兄貴だ。お前の話くらい聞いてやる"
+ },
+ "greeting-0-m": {
+  "file": "voice/greeting.mp3",
+  "start": 9.655,
+  "end": 19.17,
+  "dur": 9.514,
+  "text": "おう、また来たか。こんな時間まで起きてるなんて、世話の焼ける弟分だこと。……まあいい、座れ。俺は死神の兄貴だ。お前の話くらい聞いてやる"
+ },
+ "greeting-1": {
+  "file": "voice/greeting.mp3",
+  "start": 19.52,
+  "end": 26.672,
+  "dur": 7.152,
+  "text": "おう、また来たか。俺は死神の兄貴だ。……なんだよ、そんなに俺の顔が見たかったのか？　ほら、座って話してみろ"
+ },
+ "greeting-2-f": {
+  "file": "voice/greeting.mp3",
+  "start": 27.022,
+  "end": 35.021,
+  "dur": 7.999,
+  "text": "こんな時間に起きてるのか。俺は死神の兄貴だ。……ったく、世話の焼ける妹分だこと。ほら、座れ。話くらい聞いてやる"
+ },
+ "greeting-2-m": {
+  "file": "voice/greeting.mp3",
+  "start": 35.371,
+  "end": 43.382,
+  "dur": 8.011,
+  "text": "こんな時間に起きてるのか。俺は死神の兄貴だ。……ったく、世話の焼ける弟分だこと。ほら、座れ。話くらい聞いてやる"
+ },
+ "greeting-3": {
+  "file": "voice/greeting.mp3",
+  "start": 43.732,
+  "end": 50.036,
+  "dur": 6.304,
+  "text": "おう、起きたか。俺は死神の兄貴だ。朝飯は食ったか？　人間は飯食わねえと元気も出ねえんだからな"
+ },
+ "greeting-4": {
+  "file": "voice/greeting.mp3",
+  "start": 50.386,
+  "end": 57.665,
+  "dur": 7.279,
+  "text": "おう、よく来たな。俺は死神の兄貴だ。死を扱う存在だが、死を勧めるほど無粋じゃねえ。ほら、座って話してみろ"
+ }
+}
