@@ -317,8 +317,7 @@ function __shareSite(){
   const text = u.shareText || (lang === "en"
     ? 'Meet Aniki the Reaper — a blunt but caring Grim Reaper big brother who loves life because he knows death. Chat, pray daily, and get a daily motto, recipe, and diary entry at "The Reaper\'s Rest Stop". #死神兄貴'
     : '死神なのに世話焼きな兄貴と話せるサイト「死神の休憩所」。毎日祈れて、今日の標語・兄貴のレシピ・俺の日記も日替わりで届くよ。疲れた日も、寂しい夜も、少し休んでいきな。 #死神兄貴');
-  window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(text)
-    + "&url=" + encodeURIComponent(url), "_blank", "noopener");
+  location.href = "https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url);
 }
 
 document.getElementById("shareSiteBtn").onclick = __shareSite;
