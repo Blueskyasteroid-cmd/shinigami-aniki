@@ -25,56 +25,102 @@
 <style>
 @font-face{font-family:"Kurobara Cinderella";src:url("font.woff2") format("woff2");font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--red:#c8101e;--deep:#6d0008;--ink:#0d0a0b;--paper:#f3e9e2;--muted:#c9b3ac}
-body{font-family:"Kurobara Cinderella","Shippori Mincho",serif;background:radial-gradient(1100px 700px at 85% -10%,#7d020d 0%,#2a0508 42%,var(--ink) 78%);color:var(--paper);min-height:100vh;overflow-x:hidden}
-#embers{position:fixed;inset:0;pointer-events:none;z-index:1}
+:root{--red:#c8101e;--deep:#6d0008;--ink:#0a0708;--paper:#f3e9e2;--muted:#c9b3ac;--gold:#c9a45c;--gold2:#8a6d33}
+body{font-family:"Kurobara Cinderella","Shippori Mincho",serif;color:var(--paper);min-height:100vh;overflow-x:hidden;
+background:
+ radial-gradient(900px 560px at 50% -8%,rgba(200,16,30,.5),transparent 62%),
+ radial-gradient(600px 900px at 8% 30%,rgba(109,0,8,.35),transparent 60%),
+ radial-gradient(600px 900px at 92% 30%,rgba(109,0,8,.35),transparent 60%),
+ linear-gradient(180deg,#170609 0%,#0d0507 45%,var(--ink) 100%)}
+/* ゴシック教会の尖塔アーチ窓 */
+.church{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.arch{position:absolute;bottom:0;width:180px;height:88vh;opacity:.5;
+background:
+ repeating-linear-gradient(0deg,transparent 0 118px,rgba(0,0,0,.55) 118px 124px),
+ repeating-linear-gradient(90deg,transparent 0 52px,rgba(0,0,0,.55) 52px 57px),
+ linear-gradient(180deg,rgba(255,64,80,.5),rgba(140,4,20,.42) 45%,rgba(40,2,8,.65));
+border:3px solid rgba(201,164,92,.5);
+border-radius:90px 90px 0 0 / 240px 240px 0 0;
+box-shadow:inset 0 0 60px rgba(0,0,0,.75),0 0 44px rgba(200,16,30,.28)}
+.arch::after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,164,92,.45);border-radius:80px 80px 0 0 / 220px 220px 0 0}
+.arch.a1{left:2%}.arch.a2{left:15%;height:96vh;opacity:.38}.arch.a3{right:15%;height:96vh;opacity:.38}.arch.a4{right:2%}
+.rose{position:absolute;top:-90px;left:50%;transform:translateX(-50%);width:340px;height:340px;border-radius:50%;opacity:.4;
+background:
+ repeating-conic-gradient(from 0deg,rgba(255,80,95,.55) 0 14deg,rgba(60,2,10,.85) 14deg 30deg);
+border:4px solid rgba(201,164,92,.55);box-shadow:inset 0 0 0 26px rgba(20,2,6,.65),inset 0 0 70px rgba(0,0,0,.8),0 0 60px rgba(200,16,30,.35)}
+#feathers{position:fixed;inset:0;pointer-events:none;z-index:3}
 .wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:28px 18px 60px}
 header{text-align:center;padding:14px 0 8px}
 .kicker{letter-spacing:.55em;text-indent:.55em;color:#ff8f97;font-size:.78rem}
-h1{font-family:"Kurobara Cinderella","Kaisei Decol",serif;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.15;text-shadow:0 0 34px rgba(200,16,30,.75)}
-.sub{color:var(--muted);margin-top:10px;font-size:clamp(.92rem,2.6vw,1.05rem)}
-.rule{width:min(520px,80%);height:1px;margin:20px auto;background:linear-gradient(90deg,transparent,var(--red),transparent)}
-.stage{display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:stretch;margin-top:10px}
-.panel{background:rgba(16,8,10,.78);border:1px solid rgba(255,120,130,.35);border-radius:18px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
-.portrait{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,120,130,.45);box-shadow:0 24px 60px rgba(0,0,0,.6);min-height:520px}
-.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
-.portrait figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;background:linear-gradient(transparent,rgba(0,0,0,.88));font-size:.95rem;color:#ffd9dc}
+h1{font-family:"Kurobara Cinderella","Kaisei Decol",serif;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.15;color:#f7ead9;text-shadow:0 0 34px rgba(200,16,30,.8),0 2px 0 #000}
+.sub{color:var(--muted);margin-top:10px;font-size:clamp(.92rem,2.6vw,1.05rem);line-height:1.9}
+.rule{width:min(560px,86%);margin:20px auto;display:flex;align-items:center;gap:14px;color:var(--gold)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.stage{display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:start;margin-top:10px}
+.panel{background:linear-gradient(180deg,rgba(28,12,14,.88),rgba(12,6,8,.9));border:1px solid rgba(201,164,92,.5);border-radius:6px 6px 18px 18px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.6),inset 0 0 0 4px rgba(0,0,0,.45),inset 0 0 0 5px rgba(201,164,92,.25);backdrop-filter:blur(6px)}
+/* 御神体の額縁 */
+.shrine{text-align:center}
+.frame{position:relative;padding:22px;background:linear-gradient(145deg,#3a2a12,#171006 30%,#57401a 52%,#140d04 74%,#453312);border-radius:120px 120px 10px 10px / 190px 190px 10px 10px;box-shadow:0 30px 70px rgba(0,0,0,.75),inset 0 0 0 2px rgba(255,220,150,.55),inset 0 0 26px rgba(0,0,0,.9)}
+.frame::before{content:"";position:absolute;inset:9px;border:2px solid rgba(255,220,150,.65);border-radius:112px 112px 8px 8px / 182px 182px 8px 8px;pointer-events:none;z-index:2}
+.frame::after{content:"✦";position:absolute;top:2px;left:50%;transform:translateX(-50%);color:#ffe2a0;font-size:1.3rem;text-shadow:0 0 12px rgba(255,190,80,.9);z-index:3}
+.portrait{position:relative;overflow:hidden;border-radius:100px 100px 6px 6px / 168px 168px 6px 6px;border:1px solid rgba(0,0,0,.8);box-shadow:inset 0 0 44px rgba(0,0,0,.65);min-height:560px;background:#20040a}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 16%}
+.portrait figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-size:.98rem;color:#ffd9dc;line-height:1.8}
+.candles{display:flex;justify-content:center;gap:44px;margin-top:16px}
+.candle{width:14px;height:52px;background:linear-gradient(90deg,#8f8578,#f4ead8 45%,#7d7264);border-radius:3px;position:relative;box-shadow:0 8px 18px rgba(0,0,0,.6)}
+.candle::before{content:"";position:absolute;top:-19px;left:50%;transform:translateX(-50%);width:11px;height:19px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 72%,#fff6d8,#ffb84d 55%,rgba(255,110,0,.15) 78%);box-shadow:0 0 22px 8px rgba(255,165,60,.45);animation:flicker 1.6s ease-in-out infinite alternate}
+.candle:nth-child(2)::before{animation-delay:.5s}.candle:nth-child(3)::before{animation-delay:1s}
+@keyframes flicker{from{transform:translateX(-54%) scaleY(.94) rotate(-2deg)}to{transform:translateX(-46%) scaleY(1.06) rotate(2deg)}}
+.shrine-note{color:var(--muted);margin-top:14px;font-size:.92rem;line-height:1.9}
 .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.chip{border:1px solid rgba(255,143,151,.5);color:#ffc4c9;border-radius:999px;padding:5px 13px;font-size:.85rem;background:rgba(109,0,8,.35)}
-.dialogue{min-height:190px;border:1px solid rgba(243,233,226,.28);border-radius:14px;padding:20px 20px 16px;background:linear-gradient(180deg,rgba(60,5,12,.55),rgba(0,0,0,.45));position:relative}
-.nameplate{position:absolute;top:-14px;left:16px;background:var(--deep);border:1px solid #ff8f97;color:#fff;padding:3px 16px;border-radius:999px;font-weight:700;letter-spacing:.12em}
+.chip{border:1px solid rgba(201,164,92,.6);color:#ffe2a0;border-radius:999px;padding:5px 13px;font-size:.85rem;background:rgba(60,38,8,.35)}
+.dialogue{min-height:190px;border:1px solid rgba(201,164,92,.45);border-radius:4px 4px 14px 14px;padding:22px 20px 16px;background:linear-gradient(180deg,rgba(70,6,14,.55),rgba(0,0,0,.5));position:relative;box-shadow:inset 0 0 0 3px rgba(0,0,0,.4)}
+.nameplate{position:absolute;top:-14px;left:16px;background:linear-gradient(180deg,#7d020d,#4d0006);border:1px solid var(--gold);color:#ffe9c4;padding:3px 16px;border-radius:999px;font-weight:700;letter-spacing:.12em}
 #line{font-size:clamp(1.12rem,3.4vw,1.45rem);line-height:1.95;min-height:5.6em;white-space:pre-wrap}
 .cursor{display:inline-block;width:.55em;height:1em;background:#ff8f97;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-h2{font-size:1rem;letter-spacing:.3em;color:#ff8f97;margin:22px 0 12px;font-weight:700}
+h2{font-size:1rem;letter-spacing:.3em;color:#ff8f97;margin:24px 0 12px;font-weight:700}
+h2::before{content:"† ";color:var(--gold)}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 button{font-family:inherit;cursor:pointer}
-.choice,.cat{background:rgba(243,233,226,.06);color:var(--paper);border:1px solid rgba(255,143,151,.45);border-radius:12px;padding:13px 14px;font-size:1rem;text-align:left;transition:.18s}
-.choice:hover,.cat:hover{background:rgba(200,16,30,.28);transform:translateY(-1px)}
+.choice,.cat{background:rgba(243,233,226,.06);color:var(--paper);border:1px solid rgba(201,164,92,.5);border-radius:4px 4px 12px 12px;padding:13px 14px;font-size:1rem;text-align:left;transition:.18s}
+.choice:hover,.cat:hover{background:rgba(200,16,30,.3);transform:translateY(-1px)}
 .cats{display:flex;flex-wrap:wrap;gap:9px}
 .cat{border-radius:999px;padding:9px 16px;text-align:center}
 .cat.active{background:var(--red);color:#fff;border-color:#ffb3ba}
 .talkrow{display:flex;gap:9px}
-.talkrow input{flex:1;min-width:0;font-family:inherit;font-size:1rem;color:var(--paper);background:rgba(0,0,0,.45);border:1px solid rgba(255,143,151,.45);border-radius:12px;padding:13px 14px}
+.talkrow input{flex:1;min-width:0;font-family:inherit;font-size:1rem;color:var(--paper);background:rgba(0,0,0,.5);border:1px solid rgba(201,164,92,.55);border-radius:10px;padding:13px 14px}
 .talkrow input::placeholder{color:#9d8580}
-.send{background:var(--red);color:#fff;border:1px solid #ffb3ba;border-radius:12px;padding:0 22px;font-size:1rem;font-weight:700}
+.send{background:linear-gradient(180deg,#d81a2a,#8f020f);color:#fff;border:1px solid var(--gold);border-radius:10px;padding:0 22px;font-size:1rem;font-weight:700}
+.prayer{border:1px solid rgba(201,164,92,.6);border-radius:90px 90px 14px 14px / 120px 120px 14px 14px;padding:30px 22px 20px;text-align:center;background:radial-gradient(420px 240px at 50% 0%,rgba(200,16,30,.32),rgba(0,0,0,.45) 72%);box-shadow:inset 0 0 34px rgba(0,0,0,.65)}
+.prayer .cross{color:var(--gold);font-size:1.5rem;text-shadow:0 0 14px rgba(255,190,80,.75)}
+#prayerText{font-size:clamp(1.05rem,3vw,1.28rem);line-height:2.05;margin:12px 0 6px;white-space:pre-wrap}
+#prayerState{color:var(--muted);font-size:.92rem;line-height:1.9}
+.pray-btn{margin-top:14px;background:linear-gradient(180deg,#d81a2a,#7d020d);color:#fff;border:1px solid var(--gold);border-radius:999px;padding:13px 38px;font-size:1.08rem;font-weight:700;letter-spacing:.24em;text-indent:.24em;box-shadow:0 10px 28px rgba(200,16,30,.4)}
+.pray-btn:hover{filter:brightness(1.15)}
+.pray-btn.done{background:linear-gradient(180deg,#57401a,#33240c);color:#ffe2a0}
 .tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-.tools button{background:transparent;color:#ffc4c9;border:1px solid rgba(255,143,151,.5);border-radius:999px;padding:8px 16px;font-size:.92rem}
+.tools button{background:transparent;color:#ffc4c9;border:1px solid rgba(201,164,92,.55);border-radius:999px;padding:8px 16px;font-size:.92rem}
 .tools button:hover{background:rgba(200,16,30,.3)}
+.bgmbar{position:fixed;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:10px;background:rgba(14,6,8,.88);border:1px solid rgba(201,164,92,.65);border-radius:999px;padding:9px 16px;box-shadow:0 14px 34px rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.bgmbar button{background:transparent;border:none;color:#ffe2a0;font-size:.95rem;letter-spacing:.08em}
+.bgmbar input[type=range]{width:110px;accent-color:var(--red)}
+.bgmbar .vol{color:var(--muted);font-size:.85rem;min-width:3.2em}
 .about{margin-top:26px;line-height:2;color:#e8d5cf}
 .about b{color:#ff8f97}
 footer{text-align:center;color:#9d8580;margin-top:34px;font-size:.88rem;line-height:1.9}
-@media(max-width:820px){.stage{grid-template-columns:1fr}.portrait{min-height:430px;order:-1}.choices{grid-template-columns:1fr}#line{min-height:6.5em}}
+@media(max-width:820px){.stage{grid-template-columns:1fr}.shrine{order:-1}.portrait{min-height:460px}.choices{grid-template-columns:1fr}#line{min-height:6.5em}.arch{width:110px}.arch.a2,.arch.a3{display:none}.bgmbar{right:8px;bottom:8px;padding:8px 12px}.bgmbar input[type=range]{width:84px}}
 </style>
 </head>
 <body>
-<canvas id="embers" aria-hidden="true"></canvas>
+<div class="church" aria-hidden="true"><div class="rose"></div><div class="arch a1"></div><div class="arch a2"></div><div class="arch a3"></div><div class="arch a4"></div></div>
+<canvas id="feathers" aria-hidden="true"></canvas>
 <div class="wrap">
 <header>
 <p class="kicker">SHINIGAMI NO KYUKEIJO</p>
 <h1>死神の休憩所</h1>
-<p class="sub">死を知り尽くしているからこそ、生を愛している。<br>ぶっきらぼうで世話焼きな、死神の兄貴との交流サイト。</p>
-<div class="rule"></div>
+<p class="sub">死を知り尽くしているからこそ、生を愛している。<br>ぶっきらぼうで世話焼きな、死神の兄貴との交流サイト。<br>御神体の前で、毎日ひとつ祈っていきな。</p>
+<div class="rule"><span>†</span></div>
 </header>
 
 <main class="stage">
@@ -102,6 +148,14 @@ footer{text-align:center;color:#9d8580;margin-top:34px;font-size:.88rem;line-hei
 <button class="send" type="submit">話す</button>
 </form>
 
+<h2>今日の祈り</h2>
+<div class="prayer">
+<div class="cross">†</div>
+<p id="prayerText"></p>
+<p id="prayerState"></p>
+<button class="pray-btn" id="prayBtn" type="button">祈る</button>
+</div>
+
 <div class="tools">
 <button id="randomBtn" type="button">兄貴の言葉をもうひとつ</button>
 <button id="shareBtn" type="button">このセリフをXで共有</button>
@@ -114,10 +168,16 @@ footer{text-align:center;color:#9d8580;margin-top:34px;font-size:.88rem;line-hei
 </div>
 </section>
 
+<div class="shrine">
+<div class="frame">
 <figure class="portrait">
-<img src="shinigami.jpg" alt="赤い月を背に大鎌を持つ、骸骨の顔の死神">
-<figcaption>「俺は死神だが、死を勧めるほど無粋じゃねえよ」</figcaption>
+<img src="shinigami.jpg" alt="御神体：赤い月を背に大鎌を持つ、骸骨の顔の死神">
+<figcaption>御神体<br>「俺は死神だが、死を勧めるほど無粋じゃねえよ」</figcaption>
 </figure>
+</div>
+<div class="candles" aria-hidden="true"><div class="candle"></div><div class="candle"></div><div class="candle"></div></div>
+<p class="shrine-note">黒い羽の舞う教会で、兄貴が見守っている。<br>疲れた日も寂しい夜も、少し休んでいきな。</p>
+</div>
 </main>
 
 <footer>
@@ -125,6 +185,13 @@ footer{text-align:center;color:#9d8580;margin-top:34px;font-size:.88rem;line-hei
 <p>来訪回数と信頼度は、この端末の中だけに保存されます。</p>
 </footer>
 </div>
+
+<div class="bgmbar">
+<button id="bgmBtn" type="button">♪ BGM：入</button>
+<input id="bgmVol" type="range" min="0" max="100" value="20" aria-label="BGMの音量">
+<span class="vol" id="bgmVolLabel">20%</span>
+</div>
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
 
 <script>
 "use strict";
@@ -352,30 +419,176 @@ function greeting(){
 renderChoices();
 say(greeting());
 
-/* 舞う火の粉 */
-const canvas = document.getElementById("embers");
+
+/* 今日の祈り：毎日ひとつ。祈った日・連続日数・合計を端末に保存 */
+const PRAYERS = [
+  {text:"今日も生きて、ここまで来られたことに感謝します。\n温かいごはんと、眠れる夜がありますように。", reply:"よく祈れたな。……感謝ってのは、生きてる奴にしかできねえ贅沢だ。大事にしろよ"},
+  {text:"つらいことがあっても、ひとりで抱え込まない勇気をください。\n頼れる人の顔を、思い出せますように。", reply:"いい祈りだ。助けを求めることまで恥じてどうすんだ。俺の言葉、覚えてたな"},
+  {text:"今日の夕焼けを、ちゃんと見られますように。\n小さな幸せに気づける心でいられますように。", reply:"永遠に生きられねえからこそ、今日の夕焼けにも価値がある。……分かってきたじゃねえか"},
+  {text:"頑張れない日も、自分を責めすぎませんように。\n休むことも、生きることの一部だと忘れませんように。", reply:"何にも成し遂げなかった日くらい、あって当然だろ。今日は布団にくるまってろ"},
+  {text:"大切な人たちが、今日も無事でありますように。\nありがとうを、言葉にして伝えられますように。", reply:"礼は生きてるうちに言っとけ。……俺が言うと重みが違うだろ？"},
+  {text:"明日の朝ごはんを、楽しみに眠れますように。\n生きる理由は、小さくていいと信じられますように。", reply:"生きる理由なんて、明日の朝飯くらいで十分だろ。いい夢見ろよ"},
+  {text:"嫌なことは嫌だと言えますように。\n自分の人生を、自分のものとして生きられますように。", reply:"嫌なもんは嫌だって言え。お前の人生だろうが。……兄貴は味方だぞ"},
+  {text:"まだ知らない音楽や景色や、美味しいものに出会えますように。\n世界は思ったより広いと、思い出せますように。", reply:"世界には、お前がまだ知らねえもんが山ほどあるんだぜ。楽しみにしとけ"},
+  {text:"泣きたいときは、我慢しすぎませんように。\n涙のあとに、温かいお茶が飲めますように。", reply:"泣きたいなら泣け。いちいち格好つけんな。茶は俺が淹れてやる……気持ちだけな"},
+  {text:"誰かに愛されるために、別の誰かにならなくていいと\n信じられますように。", reply:"誰かに愛されるために、別の何者かになる必要なんざねえ。そのままでいいんだよ"},
+  {text:"今日の自分を、少しだけ甘やかせますように。\n機嫌よく食べて、眠れる一日でありますように。", reply:"俺はお前が立派になることより、機嫌よく飯を食って眠れることの方が大事だと思ってるよ"},
+  {text:"幸せになることに、誰の許可もいらないと\n忘れませんように。", reply:"幸せになることに、誰の許可が必要なんだよ。……今日もよく来たな"},
+  {text:"死を恐れる日も、生を愛せる日も、\nどちらも自分の日々だと受け止められますように。", reply:"死なんてものは、急がなくたっていつか来る。生きてるうちにしかできねえことをやっとけ"},
+  {text:"今日もこの場所に来られたことに感謝します。\n明日もまた、生きて会えますように。", reply:"当たり前だろ。ここは休憩所だ。明日も来い。俺は大抵、ここにいる"}
+];
+function todayKey(d){
+  d = d || new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function dayOfYear(){
+  const now = new Date();
+  return Math.floor((now - new Date(now.getFullYear(),0,0)) / 86400000);
+}
+const prayer = PRAYERS[dayOfYear() % PRAYERS.length];
+let prayerData = {};
+try { prayerData = JSON.parse(localStorage.getItem("shinigami-prayer") || "{}"); } catch(e){ prayerData = {}; }
+function renderPrayer(){
+  document.getElementById("prayerText").textContent = prayer.text;
+  const prayedToday = prayerData.last === todayKey();
+  const streak = prayerData.streak || 0;
+  const total = prayerData.total || 0;
+  document.getElementById("prayerState").textContent = prayedToday
+    ? "今日の祈りは届いているよ。連続 " + streak + "日 ／ 合計 " + total + "回"
+    : (total > 0 ? "連続 " + streak + "日 ／ 合計 " + total + "回。今日も祈っていきな" : "御神体の前で、今日の祈りをどうぞ");
+  const btn = document.getElementById("prayBtn");
+  btn.textContent = prayedToday ? "祈り済み † もう一度" : "祈る";
+  btn.classList.toggle("done", prayedToday);
+}
+document.getElementById("prayBtn").onclick = () => {
+  const today = todayKey();
+  if (prayerData.last !== today){
+    const yesterday = todayKey(new Date(Date.now() - 86400000));
+    prayerData.streak = (prayerData.last === yesterday) ? (prayerData.streak || 0) + 1 : 1;
+    prayerData.total = (prayerData.total || 0) + 1;
+    prayerData.last = today;
+    localStorage.setItem("shinigami-prayer", JSON.stringify(prayerData));
+  }
+  renderPrayer();
+  say(prayer.reply);
+};
+renderPrayer();
+
+/* BGM：常にループ再生。初期音量20%。ブラウザの仕様で、最初の操作から鳴り始める */
+const bgm = document.getElementById("bgm");
+const bgmBtn = document.getElementById("bgmBtn");
+const bgmVol = document.getElementById("bgmVol");
+const bgmVolLabel = document.getElementById("bgmVolLabel");
+let bgmOn = true;
+let audioCtx = null, gainNode = null;
+const savedVol = localStorage.getItem("shinigami-bgm-vol");
+bgmVol.value = savedVol === null ? 20 : savedVol;
+function applyVolume(){
+  const v = Number(bgmVol.value);
+  bgmVolLabel.textContent = v + "%";
+  localStorage.setItem("shinigami-bgm-vol", String(v));
+  if (gainNode) gainNode.gain.value = v / 100;
+  bgm.volume = v / 100;
+}
+function ensureAudioGraph(){
+  if (!audioCtx){
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = audioCtx.createMediaElementSource(bgm);
+      gainNode = audioCtx.createGain();
+      src.connect(gainNode).connect(audioCtx.destination);
+    } catch(e){ /* 失敗したら通常の音量指定で鳴らす */ }
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  applyVolume();
+}
+function startBgm(){
+  if (!bgmOn) return;
+  ensureAudioGraph();
+  bgm.play().catch(() => {});
+}
+applyVolume();
+bgm.play().catch(() => {}); /* 許可されれば最初から、駄目なら最初の操作で */
+["pointerdown","keydown","touchstart"].forEach(ev =>
+  document.addEventListener(ev, startBgm, {passive:true}));
+bgmBtn.onclick = e => {
+  e.stopPropagation();
+  bgmOn = !bgmOn;
+  bgmBtn.textContent = bgmOn ? "♪ BGM：入" : "♪ BGM：切";
+  if (bgmOn) startBgm(); else bgm.pause();
+};
+bgmVol.addEventListener("input", () => { ensureAudioGraph(); applyVolume(); });
+
+/* 舞う黒い羽 */
+const canvas = document.getElementById("feathers");
 const ctx = canvas.getContext("2d");
-let W, H, parts = [];
+let W, H, feathers = [];
+function makeFeather(anywhere){
+  return {
+    x: Math.random() * W,
+    y: anywhere ? Math.random() * H : -40,
+    size: 14 + Math.random() * 26,
+    fall: .35 + Math.random() * .75,
+    sway: .6 + Math.random() * 1.4,
+    phase: Math.random() * Math.PI * 2,
+    rot: Math.random() * Math.PI * 2,
+    spin: (Math.random() - .5) * .012,
+    alpha: .45 + Math.random() * .5
+  };
+}
 function resize(){
   W = canvas.width = innerWidth; H = canvas.height = innerHeight;
-  parts = Array.from({length: Math.min(70, W / 16)}, () => ({
-    x: Math.random() * W, y: Math.random() * H,
-    r: 1 + Math.random() * 2.6, s: .25 + Math.random() * .8,
-    drift: (Math.random() - .5) * .5, a: .25 + Math.random() * .6
-  }));
+  const n = Math.min(42, Math.max(18, Math.floor(W / 34)));
+  feathers = Array.from({length:n}, () => makeFeather(true));
 }
 resize(); addEventListener("resize", resize);
-(function tick(){
+function drawFeather(f){
+  ctx.save();
+  ctx.translate(f.x, f.y);
+  ctx.rotate(f.rot);
+  ctx.globalAlpha = f.alpha;
+  const s = f.size;
+  const grad = ctx.createLinearGradient(0, -s, 0, s);
+  grad.addColorStop(0, "#2b2b33");
+  grad.addColorStop(.55, "#0c0c10");
+  grad.addColorStop(1, "#1c1418");
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.moveTo(0, -s);
+  ctx.bezierCurveTo(s * .55, -s * .55, s * .5, s * .35, 0, s);
+  ctx.bezierCurveTo(-s * .5, s * .35, -s * .55, -s * .55, 0, -s);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(220,200,190,.4)";
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, -s); ctx.lineTo(0, s * 1.08); ctx.stroke();
+  ctx.strokeStyle = "rgba(200,180,175,.22)";
+  for (let i = -3; i <= 3; i++){
+    if (!i) continue;
+    ctx.beginPath();
+    ctx.moveTo(0, i * s * .22);
+    ctx.quadraticCurveTo(s * .3, i * s * .22 - s * .12, s * .42, i * s * .22 - s * .3);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, i * s * .22);
+    ctx.quadraticCurveTo(-s * .3, i * s * .22 - s * .12, -s * .42, i * s * .22 - s * .3);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+(function tick(t){
   ctx.clearRect(0, 0, W, H);
-  for (const p of parts){
-    p.y -= p.s; p.x += p.drift + Math.sin(p.y / 60) * .3;
-    if (p.y < -6){ p.y = H + 6; p.x = Math.random() * W; }
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(255," + (90 + Math.floor(p.a * 90)) + ",80," + p.a + ")";
-    ctx.shadowColor = "rgba(255,60,60,.9)"; ctx.shadowBlur = 9; ctx.fill();
+  for (const f of feathers){
+    f.y += f.fall;
+    f.x += Math.sin(t / 900 * f.sway + f.phase) * .7;
+    f.rot += f.spin + Math.sin(t / 1100 + f.phase) * .004;
+    if (f.y > H + 50) Object.assign(f, makeFeather(false));
+    if (f.x < -50) f.x = W + 40;
+    if (f.x > W + 50) f.x = -40;
+    drawFeather(f);
   }
   requestAnimationFrame(tick);
-})();
+})(0);
+
 </script>
 </body>
 </html>
