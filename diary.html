@@ -192,6 +192,58 @@ function unlockedSet(){
   let a=[];try{a=JSON.parse(localStorage.getItem("shinigami-diary-unlocked")||"[]");}catch(e){a=[];}
   return new Set(a);
 }
+function diaryTodayIndex(entries){
+  const now=jstNow(), year=now.getUTCFullYear();
+  const days=Math.floor((Date.UTC(year+1,0,1)-Date.UTC(year,0,1))/86400000);
+  const doy=(m,day)=>Math.floor((Date.UTC(year,m-1,day)-Date.UTC(year,0,1))/86400000);
+  const sched=new Array(days).fill(-1);
+  const pinDates={"1":[1,3],"2":[2,14],"3":[3,14],"6":[6,15],"8,9":[9,1]};
+  let decCount=0;
+  entries.forEach((e,i)=>{
+    if(!Array.isArray(e.season)) return;
+    const key=e.season.join(",");
+    let md=pinDates[key];
+    if(key==="12"){ md=decCount===0?[12,28]:[12,31]; decCount++; }
+    if(md) sched[doy(md[0],md[1])]=i;
+  });
+  const ranges={
+    spring:[doy(3,1),doy(5,31)], summer:[doy(6,1),doy(8,31)],
+    autumn:[doy(9,1),doy(11,30)], winter:null
+  };
+  const rangeDays=name=>{
+    if(name!=="winter"){
+      const r=ranges[name], out=[];
+      for(let d=r[0];d<=r[1];d++) out.push(d);
+      return out;
+    }
+    const out=[];
+    for(let d=0;d<=doy(3,1)-1;d++) out.push(d);
+    for(let d=doy(12,1);d<days;d++) out.push(d);
+    return out;
+  };
+  ["spring","summer","autumn","winter"].forEach(name=>{
+    const list=entries.map((e,i)=>i).filter(i=>entries[i].season===name);
+    const rd=rangeDays(name);
+    list.forEach((ei,k)=>{
+      const target=Math.floor((k+0.5)*rd.length/list.length);
+      for(let off=0;off<rd.length;off++){
+        const cand=[rd[target+off],rd[target-off]];
+        let placed=false;
+        for(const d of cand){
+          if(d!==undefined&&sched[d]===-1){ sched[d]=ei; placed=true; break; }
+        }
+        if(placed) break;
+      }
+    });
+  });
+  const plain=entries.map((e,i)=>i).filter(i=>!entries[i].season);
+  let p=(year*37)%plain.length;
+  for(let d=0;d<days;d++){
+    if(sched[d]===-1){ sched[d]=plain[p%plain.length]; p++; }
+  }
+  const today=Math.floor((Date.UTC(year,now.getUTCMonth(),now.getUTCDate())-Date.UTC(year,0,1))/86400000);
+  return sched[today];
+}
 function render(){
   const d=DATA[lang],u=d.ui;
   const q=searchEl.value.trim();
@@ -213,11 +265,7 @@ function applyLang(){
   document.getElementById("uiRecipe").textContent="† "+u.recipeButton;
   document.getElementById("uiBackup").textContent="† "+(u.backupButton||"データ保存");
   document.getElementById("uiToday").textContent=u.todayDiary;
-  const _month=jstNow().getUTCMonth()+1;
-  const _season=_month>=3&&_month<=5?'spring':_month>=6&&_month<=8?'summer':_month>=9&&_month<=11?'autumn':'winter';
-  const _pool=d.entries.map((e,i)=>i).filter(i=>{const s=d.entries[i].season;
-    return !s||s===_season||(Array.isArray(s)&&s.includes(_month));});
-  const ti=_pool[dayIdx(_pool.length)];
+  const ti=diaryTodayIndex(d.entries);
   const now=jstNow();
   const dateLabel=now.getUTCFullYear()+"/"+(now.getUTCMonth()+1)+"/"+now.getUTCDate()+"　No."+String(ti+1).padStart(3,"0");
   document.getElementById("todayCard").outerHTML=entryCard(d.entries[ti],ti+1,"today",dateLabel).replace('class="today"','class="today" id="todayCard"');

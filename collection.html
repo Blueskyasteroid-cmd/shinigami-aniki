@@ -81,6 +81,7 @@ footer a{color:#ffe2a0}
 <input id="search" type="search" placeholder="セリフの言葉で探す（例：朝飯、布団、夕焼け）">
 <a class="back" href="./" id="uiBack">† 休憩所へ戻る</a>
 <a class="back" href="recipe.html" id="uiRecipe">† 兄貴のレシピ帳</a>
+<a class="back" href="diary.html" id="uiDiary">† 俺の日記</a>
 <a class="back" href="backup.html" id="uiBackup">† データ保存</a>
 </div>
 <div class="cats" id="cats"></div>
@@ -185,6 +186,7 @@ function applyLang(){
   document.getElementById("uiSub").textContent=u.collectionSub;
   document.getElementById("uiBack").textContent=u.backButton;
   document.getElementById("uiRecipe").textContent="† "+u.recipeButton;
+  document.getElementById("uiDiary").textContent="† "+(u.diaryButton||{"ja":"俺の日記","en":"My Diary","zh":"俺的日记","ko":"내 일기"}[lang]||"俺の日記");
   document.getElementById("uiBackup").textContent="† "+(u.backupButton||"データ保存");
   searchEl.placeholder=u.searchPlaceholder;
   document.getElementById("uiFooter").textContent=u.footer1;
