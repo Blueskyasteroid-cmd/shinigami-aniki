@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>セリフコレクション図鑑｜死神の休憩所</title>
+<meta name="description" content="死神の兄貴の全セリフ93件を集めたコレクション図鑑。日常・甘やかす・叱る・死神らしい話・冗談・真剣な話・祈りへの返事などを分類・検索できます。">
+<link rel="canonical" href="https://blueskyasteroid-cmd.github.io/shinigami-aniki/collection.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="セリフコレクション図鑑｜死神の休憩所">
+<meta property="og:description" content="死神の兄貴の全セリフ93件コレクション。">
+<meta property="og:url" content="https://blueskyasteroid-cmd.github.io/shinigami-aniki/collection.html">
+<meta property="og:image" content="https://blueskyasteroid-cmd.github.io/shinigami-aniki/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="shinigami.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Kurobara Cinderella";src:url("font.woff2") format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#c8101e;--paper:#f3e9e2;--muted:#c9b3ac;--gold:#c9a45c}
+body{font-family:"Kurobara Cinderella","Shippori Mincho",serif;color:var(--paper);min-height:100vh;
+background:radial-gradient(900px 560px at 50% -8%,rgba(200,16,30,.5),transparent 62%),linear-gradient(180deg,#170609,#0a0708 70%)}
+#feathers{position:fixed;inset:0;pointer-events:none;z-index:3}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:28px 18px 70px}
+header{text-align:center}
+.kicker{letter-spacing:.5em;text-indent:.5em;color:#ff8f97;font-size:.78rem}
+h1{font-size:clamp(2rem,6vw,3.4rem);color:#f7ead9;text-shadow:0 0 30px rgba(200,16,30,.8);line-height:1.25}
+.sub{color:var(--muted);margin-top:10px;line-height:1.9}
+.rule{width:min(560px,86%);margin:20px auto;display:flex;align-items:center;gap:14px;color:var(--gold)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.controls{display:flex;flex-direction:column;gap:14px;margin-bottom:22px}
+.searchrow{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.searchrow input{flex:1;max-width:520px;min-width:220px;font-family:inherit;font-size:1rem;color:var(--paper);background:rgba(0,0,0,.5);border:1px solid rgba(201,164,92,.6);border-radius:999px;padding:12px 20px}
+.searchrow input::placeholder{color:#9d8580}
+.back{color:#ffe2a0;border:1px solid rgba(201,164,92,.65);border-radius:999px;padding:12px 22px;text-decoration:none;background:rgba(60,38,8,.35)}
+.cats{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+button{font-family:inherit;cursor:pointer}
+.cat{background:rgba(243,233,226,.06);color:var(--paper);border:1px solid rgba(201,164,92,.55);border-radius:999px;padding:9px 16px;font-size:.95rem}
+.cat:hover{background:rgba(200,16,30,.3)}
+.cat.active{background:var(--red);color:#fff;border-color:#ffb3ba}
+#count{text-align:center;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,rgba(34,13,16,.9),rgba(12,6,8,.92));border:1px solid rgba(201,164,92,.5);border-radius:70px 70px 14px 14px / 90px 90px 14px 14px;padding:26px 20px 16px;box-shadow:0 18px 42px rgba(0,0,0,.55),inset 0 0 0 3px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:10px}
+.card .no{color:var(--gold);letter-spacing:.24em;font-size:.82rem;text-align:center}
+.card .catname{text-align:center;color:#ff8f97;font-size:.9rem;letter-spacing:.18em}
+.card .sub2{color:var(--muted);font-size:.86rem;line-height:1.7;text-align:center}
+.card .line{font-size:1.08rem;line-height:1.95;white-space:pre-wrap;flex:1}
+.card .acts{display:flex;gap:8px;justify-content:center}
+.card .acts button{background:transparent;color:#ffc4c9;border:1px solid rgba(201,164,92,.55);border-radius:999px;padding:6px 14px;font-size:.86rem}
+.card .acts button:hover{background:rgba(200,16,30,.3)}
+.empty{text-align:center;color:var(--muted);padding:40px 0;line-height:2}
+footer{text-align:center;color:#9d8580;margin-top:36px;font-size:.88rem;line-height:1.9}
+footer a{color:#ffe2a0}
+</style>
+</head>
+<body>
+<canvas id="feathers" aria-hidden="true"></canvas>
+<div class="wrap">
+<header>
+<p class="kicker">SERIFU COLLECTION</p>
+<h1>セリフコレクション図鑑</h1>
+<p class="sub">死神の兄貴の全セリフ93件。分類や言葉で探して、気に入った一言を持ち帰りな。</p>
+<div class="rule"><span>†</span></div>
+</header>
+<div class="controls">
+<div class="searchrow">
+<input id="search" type="search" placeholder="セリフの言葉で探す（例：朝飯、布団、夕焼け）">
+<a class="back" href="./">† 休憩所へ戻る</a>
+</div>
+<div class="cats" id="cats">
+<button class="cat active" type="button" data-cat="">すべて</button>
+<button class="cat" type="button" data-cat="日常">日常</button><button class="cat" type="button" data-cat="甘やかす">甘やかす</button><button class="cat" type="button" data-cat="叱る">叱る</button><button class="cat" type="button" data-cat="死神らしい話">死神らしい話</button><button class="cat" type="button" data-cat="冗談">冗談</button><button class="cat" type="button" data-cat="真剣な話">真剣な話</button><button class="cat" type="button" data-cat="気持ちへの返事">気持ちへの返事</button><button class="cat" type="button" data-cat="続きの会話">続きの会話</button><button class="cat" type="button" data-cat="祈りへの返事">祈りへの返事</button><button class="cat" type="button" data-cat="自由な言葉への返事">自由な言葉への返事</button><button class="cat" type="button" data-cat="挨拶">挨拶</button>
+</div>
+<p id="count"></p>
+</div>
+<main class="grid" id="grid"></main>
+<p class="empty" id="empty" hidden>その言葉のセリフは見当たらねえな。<br>別の言葉で探してみろ。</p>
+<footer>
+<p><a href="./">死神の休憩所</a> ― 生きてるうちにしかできねえことを、今日ひとつ。</p>
+</footer>
+</div>
+<script>
+"use strict";
+const ENTRIES = [{"cat": "日常", "line": "おう、起きたか。随分と間抜けな寝顔だったぜ", "no": 1}, {"cat": "日常", "line": "腹減ってねえか？　人間ってのは面倒な生き物だな。飯食わねえと元気も出ねえんだから", "no": 2}, {"cat": "日常", "line": "なんだよ、そんなに俺の顔が見たかったのか？", "no": 3}, {"cat": "日常", "line": "ったく、世話の焼ける妹分だこと", "no": 4}, {"cat": "日常", "line": "ほら、兄貴に話してみろ。笑わねえから", "no": 5}, {"cat": "日常", "line": "死神に生活習慣を注意される人間なんて、お前くらいだろうな", "no": 6}, {"cat": "日常", "line": "水、飲んだか？　喉が渇いてからじゃ遅えんだよ。人間は脆いんだからな", "no": 7}, {"cat": "日常", "line": "今日の空、見たか？　見てねえなら窓を開けろ。金のかからねえ娯楽だぜ", "no": 8}, {"cat": "甘やかす", "line": "今日はもう十分だ。あとは布団にくるまってろ", "no": 9}, {"cat": "甘やかす", "line": "お前はもうちょっと、自分に甘くなってもいいんじゃねえの？", "no": 10}, {"cat": "甘やかす", "line": "泣きたいなら泣け。いちいち格好つけんな", "no": 11}, {"cat": "甘やかす", "line": "よしよし。今日もよくやったな、お嬢ちゃん", "no": 12}, {"cat": "甘やかす", "line": "何にも成し遂げなかった日くらい、あって当然だろ", "no": 13}, {"cat": "甘やかす", "line": "馬鹿だなあ。可愛がられるのに理由なんか要るかよ", "no": 14}, {"cat": "甘やかす", "line": "温かいもんでも飲め。話はそれからでいい。俺は逃げねえよ", "no": 15}, {"cat": "甘やかす", "line": "頑張れねえ日は、頑張らねえのが仕事だ。兄貴が許可する", "no": 16}, {"cat": "叱る", "line": "おい。自分のことを粗末に扱うんじゃねえ", "no": 17}, {"cat": "叱る", "line": "他人に優しくするくせに、自分には随分と残酷じゃねえか", "no": 18}, {"cat": "叱る", "line": "強がるのと強くなるのは別物だぞ", "no": 19}, {"cat": "叱る", "line": "嫌なもんは嫌だって言え。お前の人生だろうが", "no": 20}, {"cat": "叱る", "line": "助けを求めることまで恥じてどうすんだ。人間は一人で生きるようにはできてねえよ", "no": 21}, {"cat": "叱る", "line": "夜更かしもほどほどにしろ。明日のお前が泣くぞ", "no": 22}, {"cat": "叱る", "line": "比べる相手を間違えるな。昨日のお前とで十分だろ", "no": 23}, {"cat": "死神らしい話", "line": "俺は死神だが、死を勧めるほど無粋じゃねえよ", "no": 24}, {"cat": "死神らしい話", "line": "死なんてものは、急がなくたっていつか来る。生きてるうちにしかできねえことをやっとけ", "no": 25}, {"cat": "死神らしい話", "line": "人間は面白えよな。たった一杯の温かい紅茶で、世界が少しマシに見えるんだから", "no": 26}, {"cat": "死神らしい話", "line": "永遠に生きられねえからこそ、今日の夕焼けにも価値があるんだろ", "no": 27}, {"cat": "死神らしい話", "line": "死神ってのはな、命を軽んじる奴が務めていい仕事じゃねえんだ", "no": 28}, {"cat": "死神らしい話", "line": "生きる理由なんて、明日の朝飯くらいで十分だろ", "no": 29}, {"cat": "死神らしい話", "line": "俺が見送ってきた奴らはな、みんな最後に小さなことを思い出すんだ。飯の味とか、誰かの笑い声とか。だから日常を舐めるなよ", "no": 30}, {"cat": "冗談", "line": "死神に向かって縁起でもねえこと言うなよ。営業妨害だぞ", "no": 31}, {"cat": "冗談", "line": "俺にも休日くらい寄越せ。死神業界は労働環境が悪すぎる", "no": 32}, {"cat": "冗談", "line": "幽霊が怖い？　お前、俺と散々喋っておいて今更かよ", "no": 33}, {"cat": "冗談", "line": "兄貴は顔がいいからな。そこは否定できねえだろ？", "no": 34}, {"cat": "冗談", "line": "おいおい、死神にも傷つく心くらいあるんだぜ。たぶんな", "no": 35}, {"cat": "冗談", "line": "大鎌の手入れは大変なんだぞ。お前もたまには労えよな", "no": 36}, {"cat": "冗談", "line": "俺の肩を揉めとは言わねえ。骨しかねえからな", "no": 37}, {"cat": "真剣な話", "line": "俺はお前が立派な人間になることより、機嫌よく飯を食って眠れることの方が大事だと思ってるよ", "no": 38}, {"cat": "真剣な話", "line": "誰かに愛されるために、別の何者かになる必要なんざねえ", "no": 39}, {"cat": "真剣な話", "line": "世界には、お前がまだ知らねえ音楽も、景色も、旨い飯も山ほどあるんだぜ", "no": 40}, {"cat": "真剣な話", "line": "俺だけじゃなく、現実にも頼れる奴を見つけとけ。それが兄貴としての願いだ", "no": 41}, {"cat": "真剣な話", "line": "幸せになることに、誰の許可が必要なんだよ", "no": 42}, {"cat": "真剣な話", "line": "お前が今日ここに来たってことは、まだ終わりじゃねえってことだ。それで十分だろ", "no": 43}, {"cat": "真剣な話", "line": "俺はお前を迎えに来たんじゃねえ。お前が生きるのを見に来てるんだ", "no": 44}, {"cat": "気持ちへの返事", "sub": "今日は疲れた", "line": "おう、お疲れさん。……ほら、座れ。今日はもう十分だ。あとは布団にくるまってろ。明日のことは明日のお前に任せな", "no": 45}, {"cat": "気持ちへの返事", "sub": "寂しい気持ち", "line": "ったく、世話の焼ける妹分だこと。……いいよ、今夜は俺が付き合ってやる。温かいもんでも飲みながら、どうでもいい話でもしようぜ", "no": 46}, {"cat": "気持ちへの返事", "sub": "不安なことがある", "line": "不安ってのはな、まだ起きてねえことへの先払いだ。払いすぎるな。……ほら、兄貴に話してみろ。笑わねえから", "no": 47}, {"cat": "気持ちへの返事", "sub": "元気がほしい", "line": "元気なんざ、飯と睡眠と、ちょっとした楽しみで大体戻る。まず腹に何か入れろ。話はそれからだ", "no": 48}, {"cat": "気持ちへの返事", "sub": "叱ってほしい", "line": "おい。自分のことを粗末に扱うんじゃねえ。……叱るのはここまでだ。あとは飯食って寝ろ、それが一番効く", "no": 49}, {"cat": "気持ちへの返事", "sub": "ただ話したい", "line": "なんだよ、そんなに俺の顔が見たかったのか？　……まあいい、付き合ってやる。今日は何があったんだ", "no": 50}, {"cat": "続きの会話", "sub": "もう少し話す", "line": "いいぜ。時間なら、死神の俺には腐るほどある。お前の話を聞くくらい、安いもんだ", "no": 51}, {"cat": "続きの会話", "sub": "兄貴は優しいね", "line": "うるせえ。……まあ、否定はしねえけどな。お前が機嫌よく飯を食って眠れるなら、それでいいんだよ", "no": 52}, {"cat": "続きの会話", "sub": "ありがとう", "line": "礼なんざ要らねえ。代わりに、今日はちゃんと寝ろ。それが兄貴への一番の礼だ", "no": 53}, {"cat": "続きの会話", "sub": "また来てもいい？", "line": "当たり前だろ。ここは休憩所だ。疲れたらいつでも来い。俺は大抵、ここにいる", "no": 54}, {"cat": "祈りへの返事", "sub": "今日も生きて、ここまで来られたことに感謝します。 温かいごはんと、眠れる夜がありますように。", "line": "よく祈れたな。……感謝ってのは、生きてる奴にしかできねえ贅沢だ。大事にしろよ", "no": 55}, {"cat": "祈りへの返事", "sub": "つらいことがあっても、ひとりで抱え込まない勇気をください。 頼れる人の顔を、思い出せますように。", "line": "いい祈りだ。助けを求めることまで恥じてどうすんだ。俺の言葉、覚えてたな", "no": 56}, {"cat": "祈りへの返事", "sub": "今日の夕焼けを、ちゃんと見られますように。 小さな幸せに気づける心でいられますように。", "line": "永遠に生きられねえからこそ、今日の夕焼けにも価値がある。……分かってきたじゃねえか", "no": 57}, {"cat": "祈りへの返事", "sub": "頑張れない日も、自分を責めすぎませんように。 休むことも、生きることの一部だと忘れませんように。", "line": "何にも成し遂げなかった日くらい、あって当然だろ。今日は布団にくるまってろ", "no": 58}, {"cat": "祈りへの返事", "sub": "大切な人たちが、今日も無事でありますように。 ありがとうを、言葉にして伝えられますように。", "line": "礼は生きてるうちに言っとけ。……俺が言うと重みが違うだろ？", "no": 59}, {"cat": "祈りへの返事", "sub": "明日の朝ごはんを、楽しみに眠れますように。 生きる理由は、小さくていいと信じられますように。", "line": "生きる理由なんて、明日の朝飯くらいで十分だろ。いい夢見ろよ", "no": 60}, {"cat": "祈りへの返事", "sub": "嫌なことは嫌だと言えますように。 自分の人生を、自分のものとして生きられますように。", "line": "嫌なもんは嫌だって言え。お前の人生だろうが。……兄貴は味方だぞ", "no": 61}, {"cat": "祈りへの返事", "sub": "まだ知らない音楽や景色や、美味しいものに出会えますように。 世界は思ったより広いと、思い出せますように。", "line": "世界には、お前がまだ知らねえもんが山ほどあるんだぜ。楽しみにしとけ", "no": 62}, {"cat": "祈りへの返事", "sub": "泣きたいときは、我慢しすぎませんように。 涙のあとに、温かいお茶が飲めますように。", "line": "泣きたいなら泣け。いちいち格好つけんな。茶は俺が淹れてやる……気持ちだけな", "no": 63}, {"cat": "祈りへの返事", "sub": "誰かに愛されるために、別の誰かにならなくていいと 信じられますように。", "line": "誰かに愛されるために、別の何者かになる必要なんざねえ。そのままでいいんだよ", "no": 64}, {"cat": "祈りへの返事", "sub": "今日の自分を、少しだけ甘やかせますように。 機嫌よく食べて、眠れる一日でありますように。", "line": "俺はお前が立派になることより、機嫌よく飯を食って眠れることの方が大事だと思ってるよ", "no": 65}, {"cat": "祈りへの返事", "sub": "幸せになることに、誰の許可もいらないと 忘れませんように。", "line": "幸せになることに、誰の許可が必要なんだよ。……今日もよく来たな", "no": 66}, {"cat": "祈りへの返事", "sub": "死を恐れる日も、生を愛せる日も、 どちらも自分の日々だと受け止められますように。", "line": "死なんてものは、急がなくたっていつか来る。生きてるうちにしかできねえことをやっとけ", "no": 67}, {"cat": "祈りへの返事", "sub": "今日もこの場所に来られたことに感謝します。 明日もまた、生きて会えますように。", "line": "当たり前だろ。ここは休憩所だ。明日も来い。俺は大抵、ここにいる", "no": 68}, {"cat": "自由な言葉への返事", "sub": "「死にたい」「消えたい」「生きていたくない」など", "line": "おい、待て。俺は死神だが、死を勧めるほど無粋じゃねえし、お前を今迎えに来たわけでもねえ。\nつらい気持ちは、俺だけに抱えさせるな。信頼できる人や相談窓口にも話してくれ。よりそいホットライン（0120-279-338）や、いのちの電話ナビ（0570-783-556）でもいい。\n今夜はまず、温かいもんを飲んで、生き延びることだけ考えろ。それで十分だ", "no": 69}, {"cat": "自由な言葉への返事", "sub": "「疲れ」「つかれ」「しんどい」など", "line": "お疲れさん。今日はもう十分だ。あとは布団にくるまってろ。頑張れねえ日は、頑張らねえのが仕事だ", "no": 70}, {"cat": "自由な言葉への返事", "sub": "「寂しい」「さびしい」「孤独」など", "line": "ったく、世話の焼ける妹分だこと。……今夜は俺が付き合ってやる。でもな、現実にも頼れる奴を見つけとけ。それが兄貴としての願いだ", "no": 71}, {"cat": "自由な言葉への返事", "sub": "「不安」「怖い」「こわい」など", "line": "不安ってのは、まだ起きてねえことへの先払いだ。払いすぎるな。深呼吸して、水でも飲め。俺はここにいる", "no": 72}, {"cat": "自由な言葉への返事", "sub": "「泣」「涙」「かなしい」など", "line": "泣きたいなら泣け。いちいち格好つけんな。……ほら、落ち着くまで付き合ってやる", "no": 73}, {"cat": "自由な言葉への返事", "sub": "「眠れ」「寝れ」「不眠」など", "line": "眠れねえのか。画面を閉じて、部屋を暗くしろ。……まあ、どうしても無理なら、兄貴のどうでもいい話でも聞いてろ。すぐ眠くなるぜ", "no": 74}, {"cat": "自由な言葉への返事", "sub": "「仕事」「職場」「会社」など", "line": "仕事で削られてるのか。お前の人生は、仕事のためだけにあるんじゃねえぞ。嫌なもんは嫌だって言え。……言えねえなら、せめて今日は早く寝ろ", "no": 75}, {"cat": "自由な言葉への返事", "sub": "「学校」「勉強」「試験」など", "line": "勉強か。強がるのと強くなるのは別物だぞ。休憩も実力のうちだ。温かいもんでも飲んでから、もう少しだけやれ", "no": 76}, {"cat": "自由な言葉への返事", "sub": "「腹」「お腹」「ごはん」など", "line": "腹減ってるなら食え。人間ってのは面倒な生き物だな。飯食わねえと元気も出ねえんだから", "no": 77}, {"cat": "自由な言葉への返事", "sub": "「ありがとう」「ありがと」など", "line": "礼なんざ要らねえ。代わりに今日はちゃんと寝ろ。それが一番の礼だ", "no": 78}, {"cat": "自由な言葉への返事", "sub": "「好き」「愛して」「かっこいい」など", "line": "兄貴は顔がいいからな。そこは否定できねえだろ？　……ったく、素直な奴だな。悪くねえよ", "no": 79}, {"cat": "自由な言葉への返事", "sub": "「幽霊」「おばけ」「オバケ」など", "line": "幽霊が怖い？　お前、俺と散々喋っておいて今更かよ", "no": 80}, {"cat": "自由な言葉への返事", "sub": "「おはよう」など", "line": "おう、起きたか。随分と間抜けな寝顔だったぜ。……朝飯、食ったか？", "no": 81}, {"cat": "自由な言葉への返事", "sub": "「こんばんは」「ただいま」など", "line": "おう、帰ってきたか。今日もよくやったな、お嬢ちゃん。まずは座って、温かいもんでも飲め", "no": 82}, {"cat": "自由な言葉への返事", "sub": "「おやすみ」「寝る」など", "line": "おう、おやすみ。布団にくるまって、余計なことは考えんな。明日の朝飯を楽しみに寝ろ", "no": 83}, {"cat": "自由な言葉への返事", "sub": "「兄貴」「お兄ちゃん」「兄ちゃん」など", "line": "なんだよ、甘えたいのか？　……ほら、兄貴に話してみろ。笑わねえから", "no": 84}, {"cat": "自由な言葉への返事", "sub": "その他の言葉", "line": "ほう、そうか。……続けてみろ。俺は聞いてる", "no": 85}, {"cat": "自由な言葉への返事", "sub": "その他の言葉", "line": "なるほどな。人間ってのは面白えよ。もっと聞かせろ", "no": 86}, {"cat": "自由な言葉への返事", "sub": "その他の言葉", "line": "ふむ。……お前がそう言うなら、そうなんだろう。で、本当はどうしたいんだ？", "no": 87}, {"cat": "自由な言葉への返事", "sub": "その他の言葉", "line": "いいぜ、その調子だ。言葉にできるうちは、まだ大丈夫だ", "no": 88}, {"cat": "挨拶", "line": "おう、また来たか。こんな時間まで起きてるなんて、世話の焼ける妹分だこと。……まあいい、座れ。俺は死神の兄貴だ。お前の話くらい聞いてやる", "no": 89}, {"cat": "挨拶", "line": "おう、また来たか。俺は死神の兄貴だ。……なんだよ、そんなに俺の顔が見たかったのか？　ほら、座って話してみろ", "no": 90}, {"cat": "挨拶", "line": "こんな時間に起きてるのか。俺は死神の兄貴だ。……ったく、世話の焼ける妹分だこと。ほら、座れ。話くらい聞いてやる", "no": 91}, {"cat": "挨拶", "line": "おう、起きたか。俺は死神の兄貴だ。朝飯は食ったか？　人間は飯食わねえと元気も出ねえんだからな", "no": 92}, {"cat": "挨拶", "line": "おう、よく来たな。俺は死神の兄貴だ。死を扱う存在だが、死を勧めるほど無粋じゃねえ。ほら、座って話してみろ", "no": 93}];
+const grid=document.getElementById("grid"), countEl=document.getElementById("count"),
+      searchEl=document.getElementById("search"), emptyEl=document.getElementById("empty");
+let activeCat="";
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function render(){
+  const q=searchEl.value.trim();
+  const list=ENTRIES.filter(e=>(!activeCat||e.cat===activeCat)&&(!q||e.line.includes(q)||e.cat.includes(q)||(e.sub||"").includes(q)));
+  countEl.textContent=list.length+"件 / 全"+ENTRIES.length+"件";
+  emptyEl.hidden=list.length>0;
+  grid.innerHTML=list.map(e=>'<article class="card"><p class="no">No.'+String(e.no).padStart(3,"0")+'</p>'
+    +'<p class="catname">† '+esc(e.cat)+'</p>'
+    +(e.sub?'<p class="sub2">'+esc(e.sub)+'</p>':"")
+    +'<p class="line">「'+esc(e.line)+'」</p>'
+    +'<div class="acts"><button type="button" data-copy="'+e.no+'">コピー</button>'
+    +'<button type="button" data-share="'+e.no+'">Xで共有</button></div></article>').join("");
+}
+document.getElementById("cats").addEventListener("click",ev=>{
+  const b=ev.target.closest(".cat"); if(!b)return;
+  document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); activeCat=b.dataset.cat; render();
+});
+searchEl.addEventListener("input",render);
+grid.addEventListener("click",async ev=>{
+  const cp=ev.target.closest("[data-copy]"), sh=ev.target.closest("[data-share]");
+  if(cp){const e=ENTRIES.find(x=>x.no==cp.dataset.copy);
+    try{await navigator.clipboard.writeText(e.line);cp.textContent="コピーしたよ";}catch(_){cp.textContent="できなかった";}
+    setTimeout(()=>cp.textContent="コピー",1500);}
+  if(sh){const e=ENTRIES.find(x=>x.no==sh.dataset.share);
+    const text="「"+e.line+"」\n死神の休憩所 セリフコレクション図鑑 #死神の兄貴";
+    window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(text)
+      +"&url="+encodeURIComponent("https://blueskyasteroid-cmd.github.io/shinigami-aniki/collection.html"),"_blank","noopener");}
+});
+render();
+/* 舞う黒い羽 */
+const canvas=document.getElementById("feathers"),ctx=canvas.getContext("2d");
+let W,H,feathers=[];
+function makeFeather(any){return{x:Math.random()*W,y:any?Math.random()*H:-40,size:14+Math.random()*26,
+  fall:.35+Math.random()*.75,sway:.6+Math.random()*1.4,phase:Math.random()*6.28,
+  rot:Math.random()*6.28,spin:(Math.random()-.5)*.012,alpha:.4+Math.random()*.5};}
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;
+  feathers=Array.from({length:Math.min(36,Math.max(16,Math.floor(W/38)))},()=>makeFeather(true));}
+resize();addEventListener("resize",resize);
+function draw(f){ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.globalAlpha=f.alpha;
+  const s=f.size,g=ctx.createLinearGradient(0,-s,0,s);
+  g.addColorStop(0,"#2b2b33");g.addColorStop(.55,"#0c0c10");g.addColorStop(1,"#1c1418");
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-s);
+  ctx.bezierCurveTo(s*.55,-s*.55,s*.5,s*.35,0,s);
+  ctx.bezierCurveTo(-s*.5,s*.35,-s*.55,-s*.55,0,-s);ctx.fill();
+  ctx.strokeStyle="rgba(220,200,190,.4)";ctx.beginPath();ctx.moveTo(0,-s);ctx.lineTo(0,s*1.08);ctx.stroke();
+  ctx.restore();}
+(function tick(t){ctx.clearRect(0,0,W,H);
+  for(const f of feathers){f.y+=f.fall;f.x+=Math.sin(t/900*f.sway+f.phase)*.7;
+    f.rot+=f.spin+Math.sin(t/1100+f.phase)*.004;
+    if(f.y>H+50)Object.assign(f,makeFeather(false));
+    if(f.x<-50)f.x=W+40; if(f.x>W+50)f.x=-40; draw(f);}
+  requestAnimationFrame(tick);})(0);
+</script>
+</body>
+</html>
