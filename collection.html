@@ -26,6 +26,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;background:linear-gradi
 .sgwindow.left{left:0}.sgwindow.right{right:0;transform:scaleX(-1)}
 @media(max-width:1100px){.sgwindow{opacity:.4}}
 @media(max-width:700px){.sgwindow{display:none}}
+.sgcenter{position:fixed;top:0;left:50%;transform:translateX(-50%);height:min(72vh,760px);z-index:1;opacity:.5;pointer-events:none;filter:drop-shadow(0 0 44px rgba(255,190,80,.4));-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,#000 62%,transparent 98%)}
+@media(max-width:700px){.sgcenter{height:52vh;opacity:.42}}
 #feathers{position:fixed;inset:0;pointer-events:none;z-index:3}
 .wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:28px 18px 70px}
 header{text-align:center}
@@ -64,6 +66,7 @@ footer a{color:#ffe2a0}
 </head>
 <body>
 <img class="sgwindow left" src="window.png" alt="" aria-hidden="true"><img class="sgwindow right" src="window.png" alt="" aria-hidden="true">
+<img class="sgcenter" src="window-center.png" alt="" aria-hidden="true">
 <canvas id="feathers" aria-hidden="true"></canvas>
 <div class="wrap">
 <header>
@@ -142,20 +145,17 @@ document.getElementById("langbar").addEventListener("click",ev=>{
 /* 舞う黒い羽 */
 const canvas=document.getElementById("feathers"),ctx=canvas.getContext("2d");
 let W,H,feathers=[];
-function makeFeather(any){return{x:Math.random()*W,y:any?Math.random()*H:-40,size:14+Math.random()*26,
+function makeFeather(any){return{x:Math.random()*W,y:any?Math.random()*H:-40,size:22+Math.random()*40,
   fall:.35+Math.random()*.75,sway:.6+Math.random()*1.4,phase:Math.random()*6.28,
   rot:Math.random()*6.28,spin:(Math.random()-.5)*.012,alpha:.4+Math.random()*.5};}
 function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;
   feathers=Array.from({length:Math.min(36,Math.max(16,Math.floor(W/38)))},()=>makeFeather(true));}
 resize();addEventListener("resize",resize);
-function draw(f){ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.globalAlpha=f.alpha;
-  const s=f.size,g=ctx.createLinearGradient(0,-s,0,s);
-  g.addColorStop(0,"#2b2b33");g.addColorStop(.55,"#0c0c10");g.addColorStop(1,"#1c1418");
-  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-s);
-  ctx.bezierCurveTo(s*.55,-s*.55,s*.5,s*.35,0,s);
-  ctx.bezierCurveTo(-s*.5,s*.35,-s*.55,-s*.55,0,-s);ctx.fill();
-  ctx.strokeStyle="rgba(220,200,190,.4)";ctx.beginPath();ctx.moveTo(0,-s);ctx.lineTo(0,s*1.08);ctx.stroke();
-  ctx.restore();}
+const featherImg=new Image(); featherImg.src="feather.png";
+function draw(f){ if(!featherImg.complete||!featherImg.naturalWidth) return;
+  ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.globalAlpha=f.alpha*0.72;
+  const w=f.size*1.7,h=w*featherImg.naturalHeight/featherImg.naturalWidth;
+  ctx.drawImage(featherImg,-w/2,-h/2,w,h);ctx.restore();}
 (function tick(t){ctx.clearRect(0,0,W,H);
   for(const f of feathers){f.y+=f.fall;f.x+=Math.sin(t/900*f.sway+f.phase)*.7;
     f.rot+=f.spin+Math.sin(t/1100+f.phase)*.004;
