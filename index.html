@@ -173,6 +173,11 @@ footer{text-align:center;color:#9d8580;margin-top:34px;font-size:.88rem;line-hei
 <input id="bgmVol" type="range" min="0" max="100" value="20" aria-label="BGMの音量">
 <span class="vol" id="bgmVolLabel">20%</span>
 </div>
+<div class="bgmbar">
+<button id="voiceBtn" type="button">† 声：入</button>
+<input id="voiceVol" type="range" min="0" max="100" value="80" aria-label="兄貴の声の音量">
+<span class="vol" id="voiceVolLabel">80%</span>
+</div>
 </div>
 <main class="stage">
 <section class="panel" aria-label="死神の兄貴と話す">
@@ -302,6 +307,93 @@ __genderSetup(I18N);
 let L = I18N[lang];
 function unesc(s){ return String(s).split(String.fromCharCode(92)+"n").join(String.fromCharCode(10)); }
 
+
+/* 兄貴の声：セリフ表示時に再生（日本語のみ）。音量はWeb Audio GainNodeでPC・スマホ両対応 */
+const VOICE_MAP = {"おう、起きたか。随分と間抜けな寝顔だったぜ": {"f": "voice/nichijo.mp3", "s": 0.0, "e": 3.03, "d": 3.03}, "腹減ってねえか？　人間ってのは面倒な生き物だな。飯食わねえと元気も出ねえんだから": {"f": "voice/nichijo.mp3", "s": 3.38, "e": 8.384, "d": 5.004}, "なんだよ、そんなに俺の顔が見たかったのか？": {"f": "voice/nichijo.mp3", "s": 8.734, "e": 11.312, "d": 2.577}, "ったく、世話の焼ける妹分だこと": {"f": "voice/nichijo.mp3", "s": 11.662, "e": 13.856, "d": 2.194}, "ったく、世話の焼ける弟分だこと": {"f": "voice/nichijo.mp3", "s": 14.206, "e": 16.435, "d": 2.229}, "ほら、兄貴に話してみろ。笑わねえから": {"f": "voice/nichijo.mp3", "s": 16.785, "e": 19.293, "d": 2.508}, "死神に生活習慣を注意される人間なんて、お前くらいだろうな": {"f": "voice/nichijo.mp3", "s": 19.643, "e": 23.695, "d": 4.052}, "水、飲んだか？　喉が渇いてからじゃ遅えんだよ。人間は脆いんだからな": {"f": "voice/nichijo.mp3", "s": 24.045, "e": 28.619, "d": 4.574}, "今日の空、見たか？　見てねえなら窓を開けろ。金のかからねえ娯楽だぜ": {"f": "voice/nichijo.mp3", "s": 28.969, "e": 33.566, "d": 4.598}, "暇なときはベースを弾いてる。低音はな、心臓の音に似てるんだよ": {"f": "voice/nichijo.mp3", "s": 33.916, "e": 37.864, "d": 3.947}, "今日はもう十分だ。あとは布団にくるまってろ": {"f": "voice/amayakasu.mp3", "s": 0.0, "e": 2.752, "d": 2.752}, "お前はもうちょっと、自分に甘くなってもいいんじゃねえの？": {"f": "voice/amayakasu.mp3", "s": 3.102, "e": 6.109, "d": 3.007}, "泣きたいなら泣け。いちいち格好つけんな": {"f": "voice/amayakasu.mp3", "s": 6.459, "e": 9.013, "d": 2.554}, "よしよし。今日もよくやったな、お嬢ちゃん": {"f": "voice/amayakasu.mp3", "s": 9.363, "e": 11.998, "d": 2.635}, "よしよし。今日もよくやったな、坊っちゃん": {"f": "voice/amayakasu.mp3", "s": 12.348, "e": 15.111, "d": 2.763}, "何にも成し遂げなかった日くらい、あって当然だろ": {"f": "voice/amayakasu.mp3", "s": 15.461, "e": 18.375, "d": 2.914}, "馬鹿だなあ。可愛がられるのに理由なんか要るかよ": {"f": "voice/amayakasu.mp3", "s": 18.725, "e": 21.582, "d": 2.856}, "温かいもんでも飲め。話はそれからでいい。俺は逃げねえよ": {"f": "voice/amayakasu.mp3", "s": 21.932, "e": 25.496, "d": 3.564}, "頑張れねえ日は、頑張らねえのが仕事だ。兄貴が許可する": {"f": "voice/amayakasu.mp3", "s": 25.846, "e": 29.584, "d": 3.738}, "おい。自分のことを粗末に扱うんじゃねえ": {"f": "voice/shikaru.mp3", "s": 0.0, "e": 2.438, "d": 2.438}, "他人に優しくするくせに、自分には随分と残酷じゃねえか": {"f": "voice/shikaru.mp3", "s": 2.788, "e": 6.329, "d": 3.541}, "強がるのと強くなるのは別物だぞ": {"f": "voice/shikaru.mp3", "s": 6.679, "e": 8.966, "d": 2.287}, "嫌なもんは嫌だって言え。お前の人生だろうが": {"f": "voice/shikaru.mp3", "s": 9.316, "e": 12.149, "d": 2.833}, "助けを求めることまで恥じてどうすんだ。人間は一人で生きるようにはできてねえよ": {"f": "voice/shikaru.mp3", "s": 12.499, "e": 16.934, "d": 4.435}, "夜更かしもほどほどにしろ。明日のお前が泣くぞ": {"f": "voice/shikaru.mp3", "s": 17.284, "e": 20.094, "d": 2.81}, "比べる相手を間違えるな。昨日のお前とで十分だろ": {"f": "voice/shikaru.mp3", "s": 20.444, "e": 23.683, "d": 3.239}, "俺は死神だが、死を勧めるほど無粋じゃねえよ": {"f": "voice/shinigami.mp3", "s": 0.0, "e": 2.81, "d": 2.81}, "死なんてものは、急がなくたっていつか来る。生きてるうちにしかできねえことをやっとけ": {"f": "voice/prayer.mp3", "s": 56.909, "e": 61.588, "d": 4.679}, "人間は面白えよな。たった一杯の温かい紅茶で、世界が少しマシに見えるんだから": {"f": "voice/shinigami.mp3", "s": 8.281, "e": 13.401, "d": 5.12}, "永遠に生きられねえからこそ、今日の夕焼けにも価値があるんだろ": {"f": "voice/shinigami.mp3", "s": 13.751, "e": 17.374, "d": 3.622}, "死神ってのはな、命を軽んじる奴が務めていい仕事じゃねえんだ": {"f": "voice/shinigami.mp3", "s": 17.724, "e": 21.578, "d": 3.855}, "生きる理由なんて、明日の朝飯くらいで十分だろ": {"f": "voice/shinigami.mp3", "s": 21.928, "e": 25.028, "d": 3.1}, "俺が見送ってきた奴らはな、みんな最後に小さなことを思い出すんだ。飯の味とか、誰かの笑い声とか。だから日常を舐めるなよ": {"f": "voice/shinigami.mp3", "s": 25.378, "e": 33.366, "d": 7.988}, "正直に言うとな、命を刈る仕事は好きじゃねえ。誇りはある。だが、鎌を振るうたびに胸が痛むんだよ": {"f": "voice/shinigami.mp3", "s": 33.716, "e": 40.124, "d": 6.409}, "死神の誇りってのはな、命を刈ることじゃねえ。最期の瞬間まで、そいつの生を敬うことだと思ってる": {"f": "voice/shinigami.mp3", "s": 40.474, "e": 46.802, "d": 6.327}, "死神に向かって縁起でもねえこと言うなよ。営業妨害だぞ": {"f": "voice/jodan.mp3", "s": 0.0, "e": 3.413, "d": 3.413}, "俺にも休日くらい寄越せ。死神業界は労働環境が悪すぎる": {"f": "voice/jodan.mp3", "s": 3.763, "e": 7.78, "d": 4.017}, "幽霊が怖い？　お前、俺と散々喋っておいて今更かよ": {"f": "voice/keyword.mp3", "s": 103.315, "e": 107.134, "d": 3.82}, "兄貴は顔がいいからな。そこは否定できねえだろ？": {"f": "voice/jodan.mp3", "s": 12.428, "e": 15.388, "d": 2.961}, "おいおい、死神にも傷つく心くらいあるんだぜ。たぶんな": {"f": "voice/jodan.mp3", "s": 15.738, "e": 19.256, "d": 3.518}, "大鎌の手入れは大変なんだぞ。お前もたまには労えよな": {"f": "voice/jodan.mp3", "s": 19.606, "e": 22.973, "d": 3.367}, "俺の肩を揉めとは言わねえ。骨しかねえからな": {"f": "voice/jodan.mp3", "s": 23.323, "e": 26.098, "d": 2.775}, "死神がベース弾いて何が悪い。低音担当は地味だが、曲の土台なんだぜ": {"f": "voice/jodan.mp3", "s": 26.448, "e": 31.301, "d": 4.853}, "俺はお前が立派な人間になることより、機嫌よく飯を食って眠れることの方が大事だと思ってるよ": {"f": "voice/shinken.mp3", "s": 0.0, "e": 5.573, "d": 5.573}, "誰かに愛されるために、別の何者かになる必要なんざねえ": {"f": "voice/shinken.mp3", "s": 5.923, "e": 9.615, "d": 3.692}, "世界には、お前がまだ知らねえ音楽も、景色も、旨い飯も山ほどあるんだぜ": {"f": "voice/shinken.mp3", "s": 9.965, "e": 14.841, "d": 4.876}, "俺だけじゃなく、現実にも頼れる奴を見つけとけ。それが兄貴としての願いだ": {"f": "voice/shinken.mp3", "s": 15.191, "e": 19.997, "d": 4.807}, "幸せになることに、誰の許可が必要なんだよ": {"f": "voice/shinken.mp3", "s": 20.347, "e": 23.145, "d": 2.798}, "お前が今日ここに来たってことは、まだ終わりじゃねえってことだ。それで十分だろ": {"f": "voice/shinken.mp3", "s": 23.495, "e": 27.977, "d": 4.481}, "俺はお前を迎えに来たんじゃねえ。お前が生きるのを見に来てるんだ": {"f": "voice/shinken.mp3", "s": 28.327, "e": 31.74, "d": 3.413}, "俺の鎌は、お前には向けねえよ。……向けたくねえんだ。だから頼むから、長生きしてくれ": {"f": "voice/shinken.mp3", "s": 32.09, "e": 37.419, "d": 5.329}, "ベースの音みたいに、目立たなくても誰かを支える生き方もあるんだよ": {"f": "voice/shinken.mp3", "s": 37.769, "e": 41.775, "d": 4.005}, "おう、お疲れさん。……ほら、座れ。今日はもう十分だ。あとは布団にくるまってろ。明日のことは明日のお前に任せな": {"f": "voice/feeling.mp3", "s": 0.0, "e": 7.152, "d": 7.152}, "ったく、世話の焼ける妹分だこと。……いいよ、今夜は俺が付き合ってやる。温かいもんでも飲みながら、どうでもいい話でもしようぜ": {"f": "voice/feeling.mp3", "s": 7.502, "e": 15.222, "d": 7.721}, "ったく、世話の焼ける弟分だこと。……いいよ、今夜は俺が付き合ってやる。温かいもんでも飲みながら、どうでもいい話でもしようぜ": {"f": "voice/feeling.mp3", "s": 15.572, "e": 23.328, "d": 7.755}, "不安ってのはな、まだ起きてねえことへの先払いだ。払いすぎるな。……ほら、兄貴に話してみろ。笑わねえから": {"f": "voice/feeling.mp3", "s": 23.678, "e": 30.423, "d": 6.745}, "元気なんざ、飯と睡眠と、ちょっとした楽しみで大体戻る。まず腹に何か入れろ。話はそれからだ": {"f": "voice/feeling.mp3", "s": 30.773, "e": 37.182, "d": 6.409}, "おい。自分のことを粗末に扱うんじゃねえ。……叱るのはここまでだ。あとは飯食って寝ろ、それが一番効く": {"f": "voice/feeling.mp3", "s": 37.532, "e": 43.732, "d": 6.2}, "なんだよ、そんなに俺の顔が見たかったのか？　……まあいい、付き合ってやる。今日は何があったんだ": {"f": "voice/feeling.mp3", "s": 44.082, "e": 49.562, "d": 5.48}, "いいぜ。時間なら、死神の俺には腐るほどある。お前の話を聞くくらい、安いもんだ": {"f": "voice/followup.mp3", "s": 0.0, "e": 5.631, "d": 5.631}, "うるせえ。……まあ、否定はしねえけどな。お前が機嫌よく飯を食って眠れるなら、それでいいんだよ": {"f": "voice/followup.mp3", "s": 5.981, "e": 11.739, "d": 5.759}, "礼なんざ要らねえ。代わりに、今日はちゃんと寝ろ。それが兄貴への一番の礼だ": {"f": "voice/followup.mp3", "s": 12.089, "e": 16.768, "d": 4.679}, "当たり前だろ。ここは休憩所だ。疲れたらいつでも来い。俺は大抵、ここにいる": {"f": "voice/followup.mp3", "s": 17.118, "e": 22.343, "d": 5.224}, "よく祈れたな。……感謝ってのは、生きてる奴にしかできねえ贅沢だ。大事にしろよ": {"f": "voice/prayer.mp3", "s": 0.0, "e": 5.062, "d": 5.062}, "いい祈りだ。助けを求めることまで恥じてどうすんだ。俺の言葉、覚えてたな": {"f": "voice/prayer.mp3", "s": 5.412, "e": 10.288, "d": 4.876}, "永遠に生きられねえからこそ、今日の夕焼けにも価値がある。……分かってきたじゃねえか": {"f": "voice/prayer.mp3", "s": 10.638, "e": 15.201, "d": 4.563}, "何にも成し遂げなかった日くらい、あって当然だろ。今日は布団にくるまってろ": {"f": "voice/prayer.mp3", "s": 15.551, "e": 19.847, "d": 4.296}, "礼は生きてるうちに言っとけ。……俺が言うと重みが違うだろ？": {"f": "voice/prayer.mp3", "s": 20.197, "e": 23.343, "d": 3.146}, "生きる理由なんて、明日の朝飯くらいで十分だろ。いい夢見ろよ": {"f": "voice/prayer.mp3", "s": 23.693, "e": 27.489, "d": 3.796}, "嫌なもんは嫌だって言え。お前の人生だろうが。……兄貴は味方だぞ": {"f": "voice/prayer.mp3", "s": 27.839, "e": 31.938, "d": 4.098}, "世界には、お前がまだ知らねえもんが山ほどあるんだぜ。楽しみにしとけ": {"f": "voice/prayer.mp3", "s": 32.288, "e": 36.56, "d": 4.272}, "泣きたいなら泣け。いちいち格好つけんな。茶は俺が淹れてやる……気持ちだけな": {"f": "voice/prayer.mp3", "s": 36.91, "e": 41.542, "d": 4.632}, "誰かに愛されるために、別の何者かになる必要なんざねえ。そのままでいいんだよ": {"f": "voice/prayer.mp3", "s": 41.892, "e": 46.896, "d": 5.004}, "俺はお前が立派になることより、機嫌よく飯を食って眠れることの方が大事だと思ってるよ": {"f": "voice/prayer.mp3", "s": 47.246, "e": 52.343, "d": 5.097}, "幸せになることに、誰の許可が必要なんだよ。……今日もよく来たな": {"f": "voice/prayer.mp3", "s": 52.693, "e": 56.559, "d": 3.866}, "当たり前だろ。ここは休憩所だ。明日も来い。俺は大抵、ここにいる": {"f": "voice/prayer.mp3", "s": 61.938, "e": 66.721, "d": 4.783}, "おい、待て。俺は死神だが、死を勧めるほど無粋じゃねえし、お前を今迎えに来たわけでもねえ。\nつらい気持ちは、俺だけに抱えさせるな。信頼できる人や相談窓口にも話してくれ。よりそいホットライン（0120-279-338）や、いのちの電話ナビ（0570-783-556）でもいい。\n今夜はまず、温かいもんを飲んで、生き延びることだけ考えろ。それで十分だ": {"f": "voice/keyword.mp3", "s": 0.0, "e": 25.815, "d": 25.815}, "お疲れさん。今日はもう十分だ。あとは布団にくるまってろ。頑張れねえ日は、頑張らねえのが仕事だ": {"f": "voice/keyword.mp3", "s": 26.165, "e": 32.376, "d": 6.211}, "ったく、世話の焼ける妹分だこと。……今夜は俺が付き合ってやる。でもな、現実にも頼れる奴を見つけとけ。それが兄貴としての願いだ": {"f": "voice/keyword.mp3", "s": 32.726, "e": 40.935, "d": 8.208}, "ったく、世話の焼ける弟分だこと。……今夜は俺が付き合ってやる。でもな、現実にも頼れる奴を見つけとけ。それが兄貴としての願いだ": {"f": "voice/keyword.mp3", "s": 41.285, "e": 49.411, "d": 8.127}, "不安ってのは、まだ起きてねえことへの先払いだ。払いすぎるな。深呼吸して、水でも飲め。俺はここにいる": {"f": "voice/keyword.mp3", "s": 49.761, "e": 56.762, "d": 7.001}, "泣きたいなら泣け。いちいち格好つけんな。……ほら、落ち着くまで付き合ってやる": {"f": "voice/keyword.mp3", "s": 57.112, "e": 61.745, "d": 4.632}, "眠れねえのか。画面を閉じて、部屋を暗くしろ。……まあ、どうしても無理なら、兄貴のどうでもいい話でも聞いてろ。すぐ眠くなるぜ": {"f": "voice/keyword.mp3", "s": 62.095, "e": 70.071, "d": 7.976}, "仕事で削られてるのか。お前の人生は、仕事のためだけにあるんじゃねえぞ。嫌なもんは嫌だって言え。……言えねえなら、せめて今日は早く寝ろ": {"f": "voice/keyword.mp3", "s": 70.421, "e": 78.89, "d": 8.47}, "勉強か。強がるのと強くなるのは別物だぞ。休憩も実力のうちだ。温かいもんでも飲んでから、もう少しだけやれ": {"f": "voice/keyword.mp3", "s": 79.24, "e": 86.88, "d": 7.639}, "腹減ってるなら食え。人間ってのは面倒な生き物だな。飯食わねえと元気も出ねえんだから": {"f": "voice/keyword.mp3", "s": 87.23, "e": 92.501, "d": 5.271}, "礼なんざ要らねえ。代わりに今日はちゃんと寝ろ。それが一番の礼だ": {"f": "voice/keyword.mp3", "s": 92.851, "e": 96.81, "d": 3.959}, "兄貴は顔がいいからな。そこは否定できねえだろ？　……ったく、素直な奴だな。悪くねえよ": {"f": "voice/keyword.mp3", "s": 97.16, "e": 102.965, "d": 5.805}, "おう、起きたか。随分と間抜けな寝顔だったぜ。……朝飯、食ったか？": {"f": "voice/keyword.mp3", "s": 107.484, "e": 112.198, "d": 4.714}, "おう、帰ってきたか。今日もよくやったな、お嬢ちゃん。まずは座って、温かいもんでも飲め": {"f": "voice/keyword.mp3", "s": 112.548, "e": 118.492, "d": 5.944}, "おう、帰ってきたか。今日もよくやったな、坊っちゃん。まずは座って、温かいもんでも飲め": {"f": "voice/keyword.mp3", "s": 118.842, "e": 124.81, "d": 5.968}, "おう、おやすみ。布団にくるまって、余計なことは考えんな。明日の朝飯を楽しみに寝ろ": {"f": "voice/keyword.mp3", "s": 125.16, "e": 131.011, "d": 5.851}, "なんだよ、甘えたいのか？　……ほら、兄貴に話してみろ。笑わねえから": {"f": "voice/keyword.mp3", "s": 131.361, "e": 135.692, "d": 4.331}, "ほう、そうか。……続けてみろ。俺は聞いてる": {"f": "voice/fallback.mp3", "s": 0.0, "e": 2.902, "d": 2.902}, "なるほどな。人間ってのは面白えよ。もっと聞かせろ": {"f": "voice/fallback.mp3", "s": 3.252, "e": 6.48, "d": 3.228}, "ふむ。……お前がそう言うなら、そうなんだろう。で、本当はどうしたいんだ？": {"f": "voice/fallback.mp3", "s": 6.83, "e": 11.021, "d": 4.191}, "いいぜ、その調子だ。言葉にできるうちは、まだ大丈夫だ": {"f": "voice/fallback.mp3", "s": 11.371, "e": 15.284, "d": 3.913}, "おう、また来たか。こんな時間まで起きてるなんて、世話の焼ける妹分だこと。……まあいい、座れ。俺は死神の兄貴だ。お前の話くらい聞いてやる": {"f": "voice/greeting.mp3", "s": 0.0, "e": 9.305, "d": 9.305}, "おう、また来たか。こんな時間まで起きてるなんて、世話の焼ける弟分だこと。……まあいい、座れ。俺は死神の兄貴だ。お前の話くらい聞いてやる": {"f": "voice/greeting.mp3", "s": 9.655, "e": 19.17, "d": 9.514}, "おう、また来たか。俺は死神の兄貴だ。……なんだよ、そんなに俺の顔が見たかったのか？　ほら、座って話してみろ": {"f": "voice/greeting.mp3", "s": 19.52, "e": 26.672, "d": 7.152}, "こんな時間に起きてるのか。俺は死神の兄貴だ。……ったく、世話の焼ける妹分だこと。ほら、座れ。話くらい聞いてやる": {"f": "voice/greeting.mp3", "s": 27.022, "e": 35.021, "d": 7.999}, "こんな時間に起きてるのか。俺は死神の兄貴だ。……ったく、世話の焼ける弟分だこと。ほら、座れ。話くらい聞いてやる": {"f": "voice/greeting.mp3", "s": 35.371, "e": 43.382, "d": 8.011}, "おう、起きたか。俺は死神の兄貴だ。朝飯は食ったか？　人間は飯食わねえと元気も出ねえんだからな": {"f": "voice/greeting.mp3", "s": 43.732, "e": 50.036, "d": 6.304}, "おう、よく来たな。俺は死神の兄貴だ。死を扱う存在だが、死を勧めるほど無粋じゃねえ。ほら、座って話してみろ": {"f": "voice/greeting.mp3", "s": 50.386, "e": 57.665, "d": 7.279}};
+const voiceAudio = new Audio();
+voiceAudio.preload = "auto";
+let voiceOn = localStorage.getItem("shinigami-voice-on") !== "0";
+let voiceCtx = null, voiceGain = null, voiceStopTimer = null;
+const VOICE_LABELS = {
+  ja:["声：入","声：切","兄貴の声の音量"],
+  en:["Voice: On","Voice: Off","Voice volume"],
+  zh:["声音：开","声音：关","声音音量"],
+  ko:["목소리: 켬","목소리: 끔","목소리 음량"]
+};
+function __voiceLabel(){
+  const b = document.getElementById("voiceBtn");
+  if (b) b.textContent = "† " + (VOICE_LABELS[lang] || VOICE_LABELS.ja)[voiceOn ? 0 : 1];
+  const s = document.getElementById("voiceVol");
+  if (s) s.setAttribute("aria-label", (VOICE_LABELS[lang] || VOICE_LABELS.ja)[2]);
+}
+function __voiceGraph(){
+  if (!voiceCtx){
+    try {
+      voiceCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = voiceCtx.createMediaElementSource(voiceAudio);
+      voiceGain = voiceCtx.createGain();
+      src.connect(voiceGain).connect(voiceCtx.destination);
+    } catch(e){ /* 失敗したら通常の音量指定で鳴らす */ }
+  }
+  if (voiceCtx && voiceCtx.state === "suspended") voiceCtx.resume();
+  __voiceApplyVol();
+}
+function __voiceApplyVol(){
+  const s = document.getElementById("voiceVol");
+  const v = s ? Number(s.value) : 80;
+  const lab = document.getElementById("voiceVolLabel");
+  if (lab) lab.textContent = v + "%";
+  localStorage.setItem("shinigami-voice-vol", String(v));
+  if (voiceGain) voiceGain.gain.value = v / 100;
+  voiceAudio.volume = v / 100;
+}
+function stopVoice(){
+  clearTimeout(voiceStopTimer);
+  try { voiceAudio.pause(); } catch(e){}
+}
+/* セリフに対応する声を再生し、長さ（秒）を返す。なければ0 */
+function playVoice(text){
+  stopVoice();
+  if (!voiceOn || lang !== "ja") return 0;
+  const m = VOICE_MAP[text];
+  if (!m) return 0;
+  __voiceGraph();
+  const src = m.f;
+  const start = () => {
+    try { voiceAudio.currentTime = m.s; } catch(e){}
+    voiceAudio.play().catch(() => {});
+    voiceStopTimer = setTimeout(stopVoice, (m.e - m.s) * 1000 + 120);
+  };
+  if (voiceAudio.dataset.src !== src){
+    voiceAudio.dataset.src = src;
+    voiceAudio.src = src;
+    voiceAudio.addEventListener("loadedmetadata", start, {once:true});
+    voiceAudio.load();
+  } else if (voiceAudio.readyState >= 1){
+    start();
+  } else {
+    voiceAudio.addEventListener("loadedmetadata", start, {once:true});
+  }
+  return m.d;
+}
+function __voiceSetup(){
+  const btn = document.getElementById("voiceBtn");
+  const slider = document.getElementById("voiceVol");
+  if (!btn || !slider) return;
+  const saved = localStorage.getItem("shinigami-voice-vol");
+  slider.value = saved === null ? 80 : saved;
+  __voiceLabel();
+  __voiceApplyVol();
+  btn.onclick = e => {
+    e.stopPropagation();
+    voiceOn = !voiceOn;
+    localStorage.setItem("shinigami-voice-on", voiceOn ? "1" : "0");
+    __voiceLabel();
+    if (voiceOn) playVoice(currentLine); else stopVoice();
+  };
+  slider.addEventListener("input", () => { __voiceGraph(); });
+}
+
 const lineEl = document.getElementById("line");
 const choicesEl = document.getElementById("choices");
 const catsEl = document.getElementById("cats");
@@ -330,6 +422,7 @@ function clockLabel(){
 
 function say(text){
   currentLine = text;
+  const voiceDur = playVoice(text);
   clearInterval(typingTimer);
   lineEl.textContent = "";
   const cursor = document.createElement("span");
@@ -340,7 +433,7 @@ function say(text){
     lineEl.textContent = text.slice(0, i);
     lineEl.appendChild(cursor);
     if (i >= text.length){ clearInterval(typingTimer); cursor.remove(); }
-  }, 34);
+  }, voiceDur > 0 ? Math.max(16, Math.min(70, voiceDur * 1000 / Math.max(1, text.length))) : 34);
   trust += 1;
   renderTrust();
 }
@@ -461,6 +554,7 @@ function applyLang(sayGreeting){
   document.getElementById("uiFooter2").textContent = u.footer2;
   document.getElementById("clockChip").textContent = clockLabel();
   document.getElementById("bgmBtn").textContent = bgmOn ? u.bgmOn : u.bgmOff;
+  __voiceLabel();
   document.querySelectorAll("#langbar button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
   renderVisit(); renderTrust(); renderChoices(); renderCats(); renderPrayer();
   if (sayGreeting) say(greeting());
@@ -615,6 +709,7 @@ document.getElementById("mottoBtn").onclick = () => {
   mottoIdx = next;
   renderMotto();
 };
+__voiceSetup();
 applyLang(false);
 say(greeting());
 </script>
